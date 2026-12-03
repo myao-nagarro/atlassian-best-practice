@@ -84,7 +84,6 @@
   /* ---------- graph + layout (world coordinates, y down) ----------
      Progressive disclosure: root -> solutions -> (select) phases -> (select) practices.
      A shared practice is ONE node; it is placed in the column of whichever solution is active. */
-  const SOL_DIST = 1000;
   const SOL_POS = { jira: [-866, -500], jsm: [866, -500], confluence: [0, 1000], assets: [1700, 300], rovo: [-1700, 300] };
   const RING_X = 340, RING_Y = 250;   // phase ring around a solution
   const COL_X = 650;                  // practice column distance from the solution centre
@@ -104,7 +103,7 @@
   const leafNodes = {};
   const phaseNodes = {};
 
-  SOLS.forEach((sol, si) => {
+  SOLS.forEach((sol) => {
     [sol.x, sol.y] = SOL_POS[sol.id] || [0, 0];
     const mine = LEAVES.filter((l) => l.solutions.includes(sol.id));
     sol.stepCount = mine.filter((l) => l.kind === 'step').length;
@@ -196,7 +195,7 @@
      On the start screen the planets share one angular speed (rigid rotation), so their distances never change; the moon
      circles its planet. The layout was checked numerically so no two nodes overlap at any angle. */
   // planet size ~ sqrt(adoption weight); distance from the sun grows with the square root of years since the oldest launch (2002)
-  const SUN_D = 230, ROOT_S = 1.5;
+  const ROOT_S = 1.5;
   const ORB = { f: 1.58, angle: { jira: 110.84, confluence: 261.61, jsm: 30.82, rovo: 167.22 }, moon: [384, 230], base: 390, k: 95, spin: 0.042, idleMs: 2500, travel: 1100 };
   // The orbit shape adapts to the page: wide pages get flatter, wider ellipses, tall pages near-circular ones, so the system fills the space.
   // Each preset (viewport aspect w/h) was found by numeric search: no two bodies ever overlap (gap >= 45 px) at any rotation angle.
@@ -319,6 +318,11 @@
       ex -= dir * (b.el.offsetWidth / 2);
     }
     const dx = ex - sx;
+    if (b.kind === 'leaf' && Math.abs(dx) > 200) {
+      // run level out of the parent and only drop/rise in the gap just before the practice, so the curve stays clear of other phase nodes
+      const sg = Math.sign(dx), g = 70;
+      return `M${sx},${a.py} C${ex - sg * g * 1.6},${a.py} ${ex - sg * g * 0.6},${b.py} ${ex},${b.py}`;
+    }
     return `M${sx},${a.py} C${sx + dx * 0.5},${a.py} ${ex - dx * 0.5},${b.py} ${ex},${b.py}`;
   };
   function drawLinkRaw(a, b, cls, accent) {
@@ -561,7 +565,7 @@
   const setTheme = (night) => {
     if (night) document.documentElement.setAttribute('data-theme', 'night'); else document.documentElement.removeAttribute('data-theme');
     themeBtn.setAttribute('aria-pressed', night); themeBtn.title = night ? 'Day mode' : 'Night mode';
-    try { localStorage.setItem('bp-theme', night ? 'night' : 'day'); } catch (e) {}
+    try { localStorage.setItem('bp-theme', night ? 'night' : 'day'); } catch { /* storage unavailable */ }
   };
   themeBtn.addEventListener('click', () => setTheme(document.documentElement.getAttribute('data-theme') !== 'night'));
   themeBtn.setAttribute('aria-pressed', document.documentElement.getAttribute('data-theme') === 'night');
