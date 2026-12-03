@@ -385,3 +385,515 @@ Power BI / Atlassian Analytics
 7. Regular platform health reviews.
 
 Organizations that keep Jira simple generally achieve better user adoption, more reliable reporting, easier upgrades, and lower administration costs over time.
+
+---
+
+---
+
+---
+
+<!-- research:begin -->
+
+## Research addendum
+
+Additional guidance gathered from Atlassian documentation and the framework sources below (ITIL, ISO, PMI and others). Each item lists its first-hand sources. Existing sections above are unchanged.
+
+### Additions to the numbered practices above
+
+#### §1 Design the Operating Model Before Creating Projects
+
+**Why it matters.** Clear ownership and governance before configuration is a recurring Atlassian theme for scaling Jira.
+
+**Related best practices:** Use Permission Schemes Strategically; Govern Admin Access and Changes; Govern Integrations
+
+**Sources**
+
+- [Human side of scaling Jira Software: governance and custom fields for admins](https://www.atlassian.com/blog/jira/human-side-scaling-jira-software-governance-custom-fields-admins) — Atlassian (Atlassian docs)
+
+#### §2 Standardize Project Templates
+
+Review each template periodically and retire variants that no team uses.
+
+**Why it matters.** Atlassian provides templates for software and business teams so that spaces start from a consistent baseline.
+
+**Related best practices:** Design the Operating Model Before Creating Projects; Establish Naming Standards; Define Project Lifecycle Governance
+
+**Sources**
+
+- [Use Jira Cloud with other apps](https://support.atlassian.com/jira-software-cloud/docs/use-jira-cloud-with-other-applications/) — Atlassian (Atlassian docs)
+- [Learn how Jira products work](https://support.atlassian.com/jira-software-cloud/docs/learn-how-jira-products-work/) — Atlassian (Atlassian docs)
+
+#### §3 Keep Workflows Simple
+
+**Why it matters.** Atlassian advises iterating workflows with their users and testing them before rollout.
+
+**Related best practices:** Standardize Boards; Pilot Workflow Changes Safely; Define Done Together
+
+**Sources**
+
+- [Best practices for workflows in Jira](https://support.atlassian.com/jira-software-cloud/docs/best-practices-for-workflows-in-jira) — Atlassian (Atlassian docs)
+- [What is a Jira Board?](https://www.atlassian.com/software/jira/guides/boards/overview) — Atlassian (Atlassian docs)
+
+#### §4 Use Issue Types Consistently
+
+**Why it matters.** Consistent issue types keep boards, filters and hierarchy predictable across spaces.
+
+**Related best practices:** Establish a Hierarchy Strategy; Keep Workflows Simple; Minimize Custom Fields
+
+**Sources**
+
+- [Jira Admin Tips (ebook)](https://atlassian.com/dam/jcr:63b3766c-cfc2-48e6-8960-7836eb399083/Ebook-JiraAdminTips.pdf) — Atlassian (Atlassian docs)
+- [Human side of scaling Jira Software: governance and custom fields for admins](https://www.atlassian.com/blog/jira/human-side-scaling-jira-software-governance-custom-fields-admins) — Atlassian (Atlassian docs)
+
+#### §5 Establish a Hierarchy Strategy
+
+**Why it matters.** Hierarchy enables roadmaps and cross-team planning in plans.
+
+**Related best practices:** Manage Agile at Scale Carefully; Use Plans for Cross-Team Roadmaps; Use Issue Types Consistently
+
+**Sources**
+
+- [Explore Jira Cloud plans](https://support.atlassian.com/jira-cloud-administration/docs/explore-jira-cloud-plans/) — Atlassian (Atlassian docs)
+- [Planning tools in plans](https://support.atlassian.com/jira-software-cloud/docs/planning-tools-in-advanced-roadmaps/) — Atlassian (Atlassian docs)
+
+#### §6 Minimize Custom Fields
+
+When filters reference fields, use the field ID so renaming a field does not break queries.
+
+**Why it matters.** Atlassian notes that unmanaged custom fields add admin burden and can affect performance.
+
+**Related best practices:** Define Project Lifecycle Governance; Write Resilient JQL Filters; Archive Stale Work for Performance
+
+**Sources**
+
+- [Human side of scaling Jira Software: governance and custom fields for admins](https://www.atlassian.com/blog/jira/human-side-scaling-jira-software-governance-custom-fields-admins) — Atlassian (Atlassian docs)
+- [Best practices for issue archiving with Jira](https://www.atlassian.com/blog/jira-service-management/issue-archiving) — Atlassian (Atlassian docs)
+
+#### §7 Use Components and Labels Wisely
+
+**Why it matters.** Components and labels support filtering and ownership; stable filters depend on consistent values.
+
+**Related best practices:** Establish Naming Standards; Write Resilient JQL Filters; Use Issue Types Consistently
+
+**Sources**
+
+- [Unlock Advanced Search with Jira Query Language (JQL)](https://www.atlassian.com/software/jira/guides/jql/overview) — Atlassian (Atlassian docs)
+- [What is a saved search?](https://support.atlassian.com/jira-software-cloud/docs/what-is-a-saved-search/) — Atlassian (Atlassian docs)
+
+#### §8 Build a Reporting Strategy Early
+
+**Why it matters.** Saved filters feed dashboards and gadgets, so reporting depends on well-designed queries.
+
+**Related best practices:** Write Resilient JQL Filters; Run Team Health Checks; Standardize Boards
+
+**Sources**
+
+- [Unlock Advanced Search with Jira Query Language (JQL)](https://www.atlassian.com/software/jira/guides/jql/overview) — Atlassian (Atlassian docs)
+- [What is a saved search?](https://support.atlassian.com/jira-software-cloud/docs/what-is-a-saved-search/) — Atlassian (Atlassian docs)
+- [Estimate a work item](https://support.atlassian.com/jira-software-cloud/docs/estimate-an-issue/) — Atlassian (Atlassian docs)
+
+#### §9 Standardize Boards
+
+**Why it matters.** Atlassian contrasts scrum boards (time-boxed) with kanban boards (flow and WIP limits).
+
+**Related best practices:** Keep Workflows Simple; Set Sprint Goals, Protect Scope; Define Done Together
+
+**Sources**
+
+- [What is a Jira Board?](https://www.atlassian.com/software/jira/guides/boards/overview) — Atlassian (Atlassian docs)
+- [What is Kanban in Project Management?](https://www.atlassian.com/agile/kanban) — Atlassian (Atlassian docs)
+- [Comprehensive kanban tutorial with Jira](https://www.atlassian.com/agile/tutorials/how-to-do-kanban-with-jira) — Atlassian (Atlassian docs)
+
+#### §10 Use Permission Schemes Strategically
+
+**Why it matters.** Atlassian recommends group and role-based access and reserving global permissions for a few people.
+
+**Related best practices:** Govern Admin Access and Changes; Design the Operating Model Before Creating Projects; Define Project Lifecycle Governance
+
+**Sources**
+
+- [Types of permissions in Jira](https://support.atlassian.com/jira-cloud-administration/docs/types-of-permissions-in-jira/) — Atlassian (Atlassian docs)
+- [What are Jira Permissions?](https://www.atlassian.com/software/jira/guides/permissions/overview) — Atlassian (Atlassian docs)
+
+#### §11 Implement Automation Selectively
+
+**Why it matters.** Efficient triggers, narrow scope and early conditions keep rules reliable at scale.
+
+**Related best practices:** Optimize Automation Rules for Scale; Keep Workflows Simple; Govern Integrations
+
+**Sources**
+
+- [Best practices for optimizing automation flows](https://support.atlassian.com/cloud-automation/docs/best-practices-for-optimizing-automation-rules/) — Atlassian (Atlassian docs)
+
+#### §12 Define Project Lifecycle Governance
+
+**Why it matters.** Archiving finished work and auditing configuration keep the instance maintainable.
+
+**Related best practices:** Archive Stale Work for Performance; Minimize Custom Fields; Govern Admin Access and Changes
+
+**Sources**
+
+- [Best practices for issue archiving with Jira](https://www.atlassian.com/blog/jira-service-management/issue-archiving) — Atlassian (Atlassian docs)
+- [Bulk archive work items in Jira Cloud with Automation](https://support.atlassian.com/jira/kb/bulk-archive-issues-in-jira-cloud/) — Atlassian (Atlassian docs)
+
+#### §13 Establish Naming Standards
+
+**Why it matters.** Consistent names and key formats make search, filters and development linking reliable.
+
+**Related best practices:** Write Resilient JQL Filters; Link Work to Code Using Keys; Standardize Project Templates
+
+**Sources**
+
+- [Saved Filters - Best practice for preventing broken queries](https://support.atlassian.com/atlassian-cloud/kb/saved-filters-best-practice-for-preventing-broken-queries/) — Atlassian (Atlassian docs)
+- [Reference work items in your development spaces](https://support.atlassian.com/jira-software-cloud/docs/reference-issues-in-your-development-work/) — Atlassian (Atlassian docs)
+
+#### §14 Manage Agile at Scale Carefully
+
+**Why it matters.** Plans, shared cadence and common structures coordinate teams without unique per-team setups.
+
+**Related best practices:** Use Plans for Cross-Team Roadmaps; Plan Releases with Versions; Establish a Hierarchy Strategy
+
+**Sources**
+
+- [Plan and view work across multiple spaces in a plan](https://support.atlassian.com/jira-software-cloud/docs/plan-and-view-cross-project-work-with-advanced-roadmaps/) — Atlassian (Atlassian docs)
+- [Explore Jira Cloud plans](https://support.atlassian.com/jira-cloud-administration/docs/explore-jira-cloud-plans/) — Atlassian (Atlassian docs)
+- [What is Agile Project Management?](https://www.atlassian.com/agile/project-management) — Atlassian (Atlassian docs)
+
+#### §15 Govern Integrations
+
+**Why it matters.** Development tool integrations link commits, branches and pull requests to work items.
+
+**Related best practices:** Link Work to Code Using Keys; Implement Automation Selectively; Design the Operating Model Before Creating Projects
+
+**Sources**
+
+- [Integrate your work items and development tools](https://support.atlassian.com/jira-software-cloud/docs/integrate-your-issues-and-development-tools/) — Atlassian (Atlassian docs)
+- [Link GitHub development information to Jira work items](https://support.atlassian.com/jira-cloud-administration/docs/use-the-github-for-jira-app/) — Atlassian (Atlassian docs)
+- [Integrate Bitbucket with Jira](https://support.atlassian.com/jira-cloud-administration/docs/integrate-bitbucket-with-jira/) — Atlassian (Atlassian docs)
+
+### Additional best practices
+
+#### Refine the Backlog Continuously
+
+*Phase: Planning*
+
+Treat the backlog as a living, ordered list rather than a dumping ground.
+
+- Rank items by value so the top of the list is always ready for the next sprint
+- Refine a little every sprint instead of one large session
+- Keep upcoming items small enough to finish well inside a sprint
+- Add acceptance criteria and an estimate before an item is pulled in
+- Prune or close items that nobody will ever schedule
+
+### Healthy backlog traits (DEEP)
+
+```text
+Detailed appropriately | Emergent | Estimated | Prioritized
+```
+
+Use filters such as "unestimated items near the top" to spot gaps quickly.
+
+**Why it matters.** Atlassian describes refinement as ongoing review, ranking and editing so items are ready before planning; a ranked, estimated top of the backlog makes sprint planning short and predictable.
+
+**Related best practices:** Establish a Hierarchy Strategy; Standardize Boards; Define Done Together
+
+**Sources**
+
+- [Use your scrum backlog](https://support.atlassian.com/jira-software-cloud/docs/use-your-scrum-backlog/) — Atlassian (Atlassian docs)
+- [What is Backlog Refinement?](https://www.atlassian.com/agile/scrum/backlog-refinement) — Atlassian (Atlassian docs)
+- [Estimate a work item](https://support.atlassian.com/jira-software-cloud/docs/estimate-an-issue/) — Atlassian (Atlassian docs)
+
+#### Set Sprint Goals, Protect Scope
+
+*Phase: Execution*
+
+A sprint is a fixed time box with a single outcome the team commits to.
+
+- Write a sprint goal before selecting work
+- Pull items from a refined backlog only
+- Keep one active sprint per board unless parallel sprints are really needed
+- Return unfinished work to the backlog or next sprint instead of deleting it
+- Avoid adding unplanned work mid-sprint without removing something
+
+### Review at the end
+
+- Compare completed work with the goal, not only with the item count
+- Feed findings into the retrospective
+
+**Why it matters.** Atlassian frames sprints around a goal and a stable commitment; the Scrum Guide makes the Sprint Goal the anchor that keeps scope flexible but focus fixed.
+
+**Related best practices:** Standardize Boards; Manage Agile at Scale Carefully; Refine the Backlog Continuously
+
+**Sources**
+
+- [Sprints in Agile](https://www.atlassian.com/agile/tutorials/sprints) — Atlassian (Atlassian docs)
+- [The Scrum Guide](https://scrumguides.org/scrum-guide.html) — Scrum.org / Scrum Guides (Standard)
+- [Use your scrum backlog](https://support.atlassian.com/jira-software-cloud/docs/use-your-scrum-backlog/) — Atlassian (Atlassian docs)
+
+#### Define Done Together
+
+*Phase: Planning*
+
+A shared Definition of Done makes the final workflow status mean the same thing for everyone.
+
+- Agree the criteria with developers, testers, product owner and stakeholders
+- Keep the list short, verifiable and visible on the board or in Confluence
+- Map it to workflow conditions or validators only where it is stable
+- Revisit it in retrospectives as the team matures
+
+Example criteria:
+
+```text
+Code reviewed | Tests passing | Documented | Deployed to staging
+```
+
+Different issue types may carry different criteria, but avoid one definition per person.
+
+**Why it matters.** Atlassian presents the Definition of Done as criteria the whole team agrees on and keeps as a living document; it prevents ambiguous Done columns and inconsistent reporting.
+
+**Related best practices:** Keep Workflows Simple; Standardize Boards; Set Sprint Goals, Protect Scope
+
+**Sources**
+
+- [What is the Definition of Done (DoD) in Agile?](https://www.atlassian.com/agile/project-management/definition-of-done) — Atlassian (Atlassian docs)
+- [The Scrum Guide](https://scrumguides.org/scrum-guide.html) — Scrum.org / Scrum Guides (Standard)
+- [Best practices for workflows in Jira](https://support.atlassian.com/jira-software-cloud/docs/best-practices-for-workflows-in-jira) — Atlassian (Atlassian docs)
+
+#### Write Resilient JQL Filters
+
+*Phase: Execution*
+
+Saved filters feed boards, dashboards and gadgets, so a broken filter breaks reporting.
+
+- Reference projects, users and custom fields by ID rather than by name
+- Use parentheses to make AND/OR precedence explicit
+- Quote values with spaces or special characters
+- Share filters with groups or spaces, not only privately
+- Give filters an owner and a clear name
+
+### Example
+
+```text
+cf[10042] = "Platform" AND project = 10001 AND statusCategory != Done
+```
+
+Review shared filters during platform health checks and remove duplicates.
+
+**Why it matters.** Atlassian warns that renaming a project, user or field breaks name-based filters and recommends IDs; filters are a shared dependency of dashboards and boards.
+
+**Related best practices:** Build a Reporting Strategy Early; Minimize Custom Fields; Establish Naming Standards
+
+**Sources**
+
+- [Saved Filters - Best practice for preventing broken queries](https://support.atlassian.com/atlassian-cloud/kb/saved-filters-best-practice-for-preventing-broken-queries/) — Atlassian (Atlassian docs)
+- [What is advanced search in Jira Cloud?](https://support.atlassian.com/jira-software-cloud/docs/what-is-advanced-search-in-jira-cloud/) — Atlassian (Atlassian docs)
+- [What is a saved search?](https://support.atlassian.com/jira-software-cloud/docs/what-is-a-saved-search/) — Atlassian (Atlassian docs)
+
+#### Optimize Automation Rules for Scale
+
+*Phase: Execution*
+
+Well-designed rules are cheaper to run and easier to maintain.
+
+- Plan the rule on paper before building it
+- Prefer specific triggers (for example a field value change) over broad "work item updated" triggers
+- Use conditions early to stop rules that do not apply
+- Limit scope to the spaces that need the rule instead of global scope
+- Do not use rules as batch processors for large volumes
+- Name rules clearly and assign an owner
+
+Monitor execution counts and limits, as broad triggers can hit throttling.
+
+**Why it matters.** Atlassian advises specific triggers, early conditions and narrow scope because inefficient flows consume execution quota and risk throttling.
+
+**Related best practices:** Implement Automation Selectively; Define Project Lifecycle Governance; Govern Admin Access and Changes
+
+**Sources**
+
+- [Best practices for optimizing automation flows](https://support.atlassian.com/cloud-automation/docs/best-practices-for-optimizing-automation-rules/) — Atlassian (Atlassian docs)
+- [Jira Admin Tips (ebook)](https://atlassian.com/dam/jcr:63b3766c-cfc2-48e6-8960-7836eb399083/Ebook-JiraAdminTips.pdf) — Atlassian (Atlassian docs)
+
+#### Pilot Workflow Changes Safely
+
+*Phase: Execution*
+
+Workflows are never perfect on the first attempt, so change them deliberately.
+
+- Involve the people who use the workflow before designing it
+- Test in a separate space, copy or sandbox before touching production
+- Prefer native conditions and validators over app-dependent rules that stop working if the app is removed
+- Order transition rules intentionally
+- Communicate changes and release related edits together
+- Review the workflow after a few sprints and refine
+
+Record each change with its reason in the change log.
+
+**Why it matters.** Atlassian recommends treating a workflow as something refined over time, involving users and testing outside the live team space before rollout.
+
+**Related best practices:** Keep Workflows Simple; Design the Operating Model Before Creating Projects; Govern Admin Access and Changes
+
+**Sources**
+
+- [Best practices for workflows in Jira](https://support.atlassian.com/jira-software-cloud/docs/best-practices-for-workflows-in-jira) — Atlassian (Atlassian docs)
+- [Human side of scaling Jira Software: governance and custom fields for admins](https://www.atlassian.com/blog/jira/human-side-scaling-jira-software-governance-custom-fields-admins) — Atlassian (Atlassian docs)
+
+#### Link Work to Code Using Keys
+
+*Phase: Execution*
+
+Connect Jira to Bitbucket or GitHub so delivery status updates itself.
+
+- Include the work item key (uppercase) in branch names, commits and pull request titles
+- Connect repositories at the site level and link them to spaces
+- Enable smart commits only where the team understands the commands
+- Show development information on boards and cards
+- Keep the default key format consistent across spaces
+
+```text
+feature/ENG-123-login-timeout
+ENG-123 #comment fixed timeout #time 1h
+```
+
+Traceability reduces manual status updates and supports release notes.
+
+**Why it matters.** Atlassian documents that keys in branches, commits and pull requests link development activity to work items, giving traceability without manual updates.
+
+**Related best practices:** Govern Integrations; Implement Automation Selectively; Plan Releases with Versions
+
+**Sources**
+
+- [Integrate your work items and development tools](https://support.atlassian.com/jira-software-cloud/docs/integrate-your-issues-and-development-tools/) — Atlassian (Atlassian docs)
+- [Reference work items in your development spaces](https://support.atlassian.com/jira-software-cloud/docs/reference-issues-in-your-development-work/) — Atlassian (Atlassian docs)
+- [Process work items with smart commits](https://support.atlassian.com/jira-software-cloud/docs/process-issues-with-smart-commits/) — Atlassian (Atlassian docs)
+- [Link GitHub development information to Jira work items](https://support.atlassian.com/jira-cloud-administration/docs/use-the-github-for-jira-app/) — Atlassian (Atlassian docs)
+
+#### Plan Releases with Versions
+
+*Phase: Planning*
+
+Use releases (fix versions) to show what ships and when.
+
+- Create versions with consistent names and dates
+- Assign the fix version during refinement, not at the end
+- Use cross-space releases when several teams deliver one outcome
+- Keep release notes tied to the versions' items
+- Release or archive versions once shipped
+
+| Scope | Use |
+|-------|-----|
+| Single space | One team's delivery |
+| Cross-space | Coordinated multi-team release |
+
+**Why it matters.** Atlassian maps plan releases to fix versions and supports cross-space releases, which lets several teams track one release consistently.
+
+**Related best practices:** Establish a Hierarchy Strategy; Manage Agile at Scale Carefully; Use Plans for Cross-Team Roadmaps
+
+**Sources**
+
+- [What are releases in your plan?](https://support.atlassian.com/jira-software-cloud/docs/what-are-releases-in-advanced-roadmaps/) — Atlassian (Atlassian docs)
+- [Plan and view work across multiple spaces in a plan](https://support.atlassian.com/jira-software-cloud/docs/plan-and-view-cross-project-work-with-advanced-roadmaps/) — Atlassian (Atlassian docs)
+
+#### Use Plans for Cross-Team Roadmaps
+
+*Phase: Planning*
+
+When several teams share an outcome, plan them together instead of in spreadsheets.
+
+- Build a plan from shared filters or boards across spaces
+- Map dependencies explicitly between teams
+- Compare capacity (story points or hours) with scheduled work
+- Use scenarios to try changes without touching live data
+- Review the plan on a regular cadence with stakeholders
+
+Note: plans require a Premium or Enterprise subscription.
+
+**Why it matters.** Atlassian positions plans as cross-team planning of dates, capacity and dependencies on shared roadmaps, which supports the scaling advice in practice 14.
+
+**Related best practices:** Manage Agile at Scale Carefully; Establish a Hierarchy Strategy; Plan Releases with Versions
+
+**Sources**
+
+- [Explore Jira Cloud plans](https://support.atlassian.com/jira-cloud-administration/docs/explore-jira-cloud-plans/) — Atlassian (Atlassian docs)
+- [Plan and view work across multiple spaces in a plan](https://support.atlassian.com/jira-software-cloud/docs/plan-and-view-cross-project-work-with-advanced-roadmaps/) — Atlassian (Atlassian docs)
+- [Planning tools in plans](https://support.atlassian.com/jira-software-cloud/docs/planning-tools-in-advanced-roadmaps/) — Atlassian (Atlassian docs)
+
+#### Govern Admin Access and Changes
+
+*Phase: Monitoring & Controlling*
+
+Configuration power should be rare and traceable.
+
+- Limit site and Jira administrators to a few trusted people
+- Grant access through groups and roles and review membership periodically
+- Check who can delete issues and change schemes
+- Review the audit log regularly for configuration changes
+- Use the permissions helper to troubleshoot before adding exceptions
+- Document change control for schemes, workflows and fields
+
+Available audit coverage depends on your plan.
+
+**Why it matters.** Atlassian security guidance says to audit access periodically and grant admin privileges only to those who need them; audit logs make configuration changes accountable.
+
+**Related best practices:** Design the Operating Model Before Creating Projects; Use Permission Schemes Strategically; Keep Workflows Simple
+
+**Sources**
+
+- [How do I keep my organization secure?](https://support.atlassian.com/security-and-access-policies/docs/how-to-keep-my-organization-secure/) — Atlassian (Atlassian docs)
+- [What are audit logs?](https://support.atlassian.com/jira-service-management-cloud/docs/what-are-audit-logs/) — Atlassian (Atlassian docs)
+- [Types of permissions in Jira](https://support.atlassian.com/jira-cloud-administration/docs/types-of-permissions-in-jira/) — Atlassian (Atlassian docs)
+- [Human side of scaling Jira Software: governance and custom fields for admins](https://www.atlassian.com/blog/jira/human-side-scaling-jira-software-governance-custom-fields-admins) — Atlassian (Atlassian docs)
+
+#### Run Team Health Checks
+
+*Phase: Monitoring & Controlling*
+
+Metrics in Jira show output; health checks show why it changes.
+
+- Run a Health Monitor session periodically, especially when retrospectives feel stuck
+- Rate attributes with a simple green, yellow or red scale
+- Pick about three attributes to improve and assign owners
+- Track improvement actions as work items on the board
+- Compare results over time
+
+Pair this with sprint reviews and velocity trends to discuss causes, not only numbers.
+
+**Why it matters.** Atlassian Team Playbook uses a short health check to surface team problems and drive a small improvement plan that ticket-level retrospectives often miss.
+
+**Related best practices:** Build a Reporting Strategy Early; Manage Agile at Scale Carefully; Set Sprint Goals, Protect Scope
+
+**Sources**
+
+- [Team Health Monitors for Building High-Performing Teams](https://www.atlassian.com/team-playbook/health-monitor) — Atlassian (Atlassian docs)
+- [What is Agile Project Management?](https://www.atlassian.com/agile/project-management) — Atlassian (Atlassian docs)
+
+#### Archive Stale Work for Performance
+
+*Phase: Closure*
+
+Archiving old work keeps searches quick and the instance tidy.
+
+- Define criteria for archiving issues and spaces (age, status, ownership)
+- Archive in batches using filters, automation or APIs within their limits
+- Remember archived items leave the search index
+- Review unused custom fields and broad contexts, which often hurt performance more than raw issue count
+- Schedule the review alongside quarterly health checks
+
+Confirm retention and compliance needs before archiving.
+
+**Why it matters.** Atlassian reports that archiving reduces index size and speeds search, and sizing guidance notes that custom fields strongly influence performance.
+
+**Related best practices:** Define Project Lifecycle Governance; Minimize Custom Fields; Write Resilient JQL Filters
+
+**Sources**
+
+- [Best practices for issue archiving with Jira](https://www.atlassian.com/blog/jira-service-management/issue-archiving) — Atlassian (Atlassian docs)
+- [Bulk archive work items in Jira Cloud with Automation](https://support.atlassian.com/jira/kb/bulk-archive-issues-in-jira-cloud/) — Atlassian (Atlassian docs)
+- [JQL fields](https://support.atlassian.com/jira-software-cloud/docs/jql-fields/) — Atlassian (Atlassian docs)
+
+### Solution-level sources
+
+- [Human side of scaling Jira Software: governance and custom fields for admins](https://www.atlassian.com/blog/jira/human-side-scaling-jira-software-governance-custom-fields-admins) — Atlassian (Atlassian docs)
+- [Jira Admin Tips (ebook)](https://atlassian.com/dam/jcr:63b3766c-cfc2-48e6-8960-7836eb399083/Ebook-JiraAdminTips.pdf) — Atlassian (Atlassian docs)
+- [Jira Cloud Knowledge Base](https://support.atlassian.com/jira/kb/) — Atlassian (Atlassian docs)
+
+<!-- research:end -->

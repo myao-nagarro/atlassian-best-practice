@@ -82,7 +82,7 @@ const alias = new Map();    // 'jira:3' | 'jira:slug' -> leaf id
 const solutions = [];
 
 for (const cfg of SOLUTIONS) {
-  const parsed = cfg.file ? parse(readFileSync(join(root, cfg.file), 'utf8')) : { intro: '', steps: [], extras: [] };
+  const parsed = cfg.file ? parse(readFileSync(join(root, cfg.file), 'utf8').replace(/<!-- research:begin -->[\s\S]*?<!-- research:end -->/, '')) : { intro: '', steps: [], extras: [] };
   const refs = readJson(join(root, 'content', 'refs', cfg.id + '.json')) || {};
   const more = readJson(join(root, 'content', 'refs', cfg.id + '-more.json')) || {};
   refs.new = [...(refs.new || []), ...(more.new || [])];
