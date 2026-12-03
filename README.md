@@ -1,0 +1,25 @@
+# Atlassian Best Practices
+
+Static mind-map site (no backend) for Jira, Jira Service Management, Assets (which depends on JSM) and Confluence best practices.
+
+**Flow:** solution → one of five phases (Initiation, Planning, Execution, Monitoring & Controlling, Closure) → best practice.
+Each node shows why it matters, the practice itself, related practices and sources.
+Practices used by several solutions exist **once** (dashed nodes with several product logos) and are linked into every solution that uses them.
+
+Keys: `←` / `→` previous / next (depth-first through phases and practices), `Esc` up one level. Every view has a deep link, e.g. `#/jsm/s-automation`.
+
+## Content
+- `*-best-practice.md` — source practices (each `## N. Title` becomes a node).
+- `content/refs/<solution>.json` — "why it matters", related links, extra text, new practices and references.
+- `content/refs/phases.json` — phase summaries and general framework references (PMI, ITIL, ISO, ...).
+- `scripts/build-data.mjs` — phase assignment, the `SHARED` merge table and cross-links; writes `js/data.js`.
+
+    node scripts/build-data.mjs
+
+## Logos
+`img/*.svg` are the Atlassian product icons from the Apache-2.0 `@atlaskit/logo` package
+(`scripts/extract-logos.mjs`). Atlassian, Jira and Confluence are trademarks of Atlassian.
+
+## Deploy
+Push to `main`; `.github/workflows/pages.yml` rebuilds the data and publishes to GitHub Pages
+(Settings → Pages → Source: GitHub Actions).

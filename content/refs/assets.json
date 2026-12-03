@@ -1,0 +1,691 @@
+{
+ "intro": "Assets is the asset, configuration management and CMDB app available in Jira Service Management Cloud, where objects described by attributes and references are organized into object schemas. It depends on Jira Service Management for its core ITSM use: linking objects to requests, incidents, problems and changes so agents can see what is affected. This page collects practices for planning, populating and maintaining a trustworthy repository.",
+ "solution": {
+  "refs": [
+   {
+    "title": "What is Assets?",
+    "publisher": "Atlassian",
+    "type": "Atlassian docs",
+    "url": "https://support.atlassian.com/assets/docs/what-is-assets-in-jira-service-management-cloud/"
+   },
+   {
+    "title": "Building an object schema for IT Asset Management (ITAM)",
+    "publisher": "Atlassian",
+    "type": "Atlassian docs",
+    "url": "https://support.atlassian.com/assets/docs/building-an-object-schema-for-it-assets-management-itam/"
+   },
+   {
+    "title": "Learn about Assets Data Manager",
+    "publisher": "Atlassian",
+    "type": "Atlassian docs",
+    "url": "https://support.atlassian.com/assets/docs/connect-cleanse-reconcile-data-with-assets-data-manager/"
+   },
+   {
+    "title": "ITIL 4 Practitioner: Service Configuration Management",
+    "publisher": "PeopleCert",
+    "type": "ITIL",
+    "url": "https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil-4-practitioner-service-configuration-management-3800"
+   }
+  ]
+ },
+ "new": [
+  {
+   "slug": "scope-assets-to-one-problem",
+   "title": "Start Assets with One Problem",
+   "phase": "initiation",
+   "topic": "governance",
+   "body": "A configuration database fails when it tries to hold everything at once. Atlassian advises tying the first release to a single, concrete problem.\n\n- Pick one pain point, such as slow incident diagnosis or unpredictable change outcomes.\n- Map the services tied to that problem first, then add only the assets that support it.\n- Treat Assets as a \"single pane of glass\" for data you actually use, not a copy of every system.\n- Include a data item only if an ITSM practice consumes it.\n- Grow in small increments that are easy to verify, and write down the success measure for each increment.",
+   "why": "Atlassian names scope creep as a common cause of CMDB failure and recommends incremental build-up around one problem. A narrow first scope also keeps data quality reachable.",
+   "overlaps": [
+    "jsm:4"
+   ],
+   "related": [
+    "assets:name-cmdb-and-data-owners",
+    "assets:design-catalog-and-inventory-types",
+    "jsm:1"
+   ],
+   "refs": [
+    {
+     "title": "7 practical ways to avoid CMDB failure",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://www.atlassian.com/blog/jira-service-management/how-to-avoid-cmdb-failure"
+    },
+    {
+     "title": "What Is CMDB? Configuration Management Database",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://www.atlassian.com/itsm/it-asset-management/cmdb"
+    },
+    {
+     "title": "ITIL 4 Practitioner: Service Configuration Management",
+     "publisher": "PeopleCert",
+     "type": "ITIL",
+     "url": "https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil-4-practitioner-service-configuration-management-3800"
+    }
+   ]
+  },
+  {
+   "slug": "name-cmdb-and-data-owners",
+   "title": "Name a CMDB Owner and Data Owners",
+   "phase": "initiation",
+   "topic": "operating-model",
+   "body": "Accurate records need people who are accountable for them. Settle ownership before the first import.\n\n- Appoint one overall owner for the Assets practice (configuration or asset management lead).\n- Name a data owner per object type or schema, for example network, endpoints, services.\n- Consider splitting data by owner so each team maintains its own part, with references linking the parts for a combined view.\n- Record the owner of each object in an attribute; owner fields change less often than most others.\n- Agree who approves new object types, attributes and data sources.",
+   "why": "Atlassian suggests identifying contributors early and letting teams own their own data, linked together for a high-level view. Named owners keep records maintained after go-live.",
+   "overlaps": [
+    "jsm:10"
+   ],
+   "related": [
+    "assets:layer-schema-permissions-by-role",
+    "jsm:2",
+    "jsm:govern-assets-data-sources-and-access"
+   ],
+   "refs": [
+    {
+     "title": "7 practical ways to avoid CMDB failure",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://www.atlassian.com/blog/jira-service-management/how-to-avoid-cmdb-failure"
+    },
+    {
+     "title": "IT Asset Management Best Practices",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://www.atlassian.com/itsm/it-asset-management/best-practices"
+    },
+    {
+     "title": "ITIL 4 Practitioner: Service Configuration Management",
+     "publisher": "PeopleCert",
+     "type": "ITIL",
+     "url": "https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil-4-practitioner-service-configuration-management-3800"
+    }
+   ]
+  },
+  {
+   "slug": "confirm-jsm-dependency-and-usage",
+   "title": "Confirm JSM Dependency and Usage Budget",
+   "phase": "initiation",
+   "topic": "governance",
+   "body": "Assets is delivered with Jira Service Management and its value in service operations comes from linking objects to JSM work. Confirm the prerequisites before committing.\n\n- Check that your site, plan and edition include Assets and that the project you will link is a JSM project.\n- Remember that linking objects to requests, incidents, problems and changes is the capability JSM adds.\n- Estimate the object count for the planned scope; usage is measured per object, not per attribute.\n- Review included allowance, current usage and forecast in Atlassian Administration.\n- Put the cost of additional capacity into the business case.",
+   "why": "Atlassian documents Assets as available from any Jira app, with JSM adding links to requests, incidents, problems and changes, and bills extra capacity by object count. Early checks avoid surprises.",
+   "overlaps": [
+    "jsm:4"
+   ],
+   "related": [
+    "assets:scope-assets-to-one-problem",
+    "assets:watch-object-usage-and-growth",
+    "jsm:1"
+   ],
+   "refs": [
+    {
+     "title": "What is Assets?",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/assets/docs/what-is-assets-in-jira-service-management-cloud/"
+    },
+    {
+     "title": "How Assets object usage works",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/assets/docs/what-is-feature-usage-and-how-it-works/"
+    },
+    {
+     "title": "Manage Assets usage and limits",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/assets/docs/increase-the-usage-limit-for-assets/"
+    }
+   ]
+  },
+  {
+   "slug": "design-catalog-and-inventory-types",
+   "title": "Separate Catalog from Inventory Types",
+   "phase": "planning",
+   "topic": "object-schema",
+   "body": "Design the schema so every fact is stored once. Atlassian's ITAM guide uses two parent types.\n\n- A models (catalog) parent holds shared specifications that rarely change.\n- An inventory parent holds the items you own: serial number, owner, purchase date.\n- Create children (laptops, servers, printers) under each parent, and reference the model from each asset instead of copying specs.\n- Enable inheritance before creating children; it cannot be switched on later for a type that has children.\n- Mark pure grouping parents as abstract so they hold attributes but no objects.\n- Put shared attributes on the parent and specific ones on the child.\n- Use consistent names so duplicates are easy to spot.",
+   "why": "Atlassian recommends tracking only important data, never storing the same object twice, and using references to models. This keeps the schema extensible and consistent.",
+   "overlaps": [
+    "jsm:4"
+   ],
+   "related": [
+    "assets:stay-within-attribute-and-reference-limits",
+    "assets:define-object-status-lifecycle",
+    "jsm:govern-assets-data-sources-and-access"
+   ],
+   "refs": [
+    {
+     "title": "Building an object schema for IT Asset Management (ITAM)",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/assets/docs/building-an-object-schema-for-it-assets-management-itam/"
+    },
+    {
+     "title": "Recommended data structure for an Assets schema",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/assets/docs/recommended-data-structure-for-an-assets-schema/"
+    },
+    {
+     "title": "Optimize your schemas for usage",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/assets/docs/optimize-your-schemas-for-usage/"
+    }
+   ]
+  },
+  {
+   "slug": "stay-within-attribute-and-reference-limits",
+   "title": "Stay Within Recommended Schema Limits",
+   "phase": "planning",
+   "topic": "scale-performance",
+   "body": "Assets behaves like a database and performs best with a deliberate structure. Atlassian publishes recommended limits; plan the design inside them.\n\n| Element | Recommendation |\n|---|---|\n| Attributes per object type | 35 or fewer (simple types) |\n| Textarea attributes per object | 2 (5,000 characters each) |\n| User and group attributes | 1 each, up to 20 users |\n| Reference attributes per object | 3 |\n| Linked objects per reference | 10 |\n\n- Store a detail as an attribute only if it needs no owner, lifecycle or reporting of its own; otherwise make it an object type.\n- Split heavy types instead of adding attributes.\n- Fixed technical limits apply regardless of plan.",
+   "why": "Atlassian strongly recommends these limits to avoid performance and reliability problems, and notes that fixed technical limits apply to every site. Designing within them avoids later rework.",
+   "overlaps": [],
+   "related": [
+    "assets:design-catalog-and-inventory-types",
+    "assets:plan-aql-and-filter-scope",
+    "jsm:tune-automation-for-performance"
+   ],
+   "refs": [
+    {
+     "title": "Recommended data structure for an Assets schema",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/assets/docs/recommended-data-structure-for-an-assets-schema/"
+    },
+    {
+     "title": "Optimize your schemas for usage",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/assets/docs/optimize-your-schemas-for-usage/"
+    },
+    {
+     "title": "Manage Assets usage and limits",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/assets/docs/increase-the-usage-limit-for-assets/"
+    }
+   ]
+  },
+  {
+   "slug": "define-object-status-lifecycle",
+   "title": "Define Object Statuses and Lifecycle",
+   "phase": "planning",
+   "topic": "lifecycle",
+   "body": "Give every asset class a clear lifecycle so reports and automation can rely on it.\n\n- Add a status attribute to each object type that has a lifecycle (for example ordered, in use, in repair, retired).\n- Use the three status categories (active, pending, inactive) consistently so queries and rules can target a category.\n- Prefer global statuses for states shared across schemas, and schema-specific ones for local states.\n- Statuses carry a system name used in AQL and automation, so choose stable names.\n- Update an existing object when its state changes instead of creating another; model history deliberately if needed.\n- Pair status with owner, location and assignment attributes.",
+   "why": "Atlassian defines status as an object attribute with active, pending and inactive categories and recommends updating current state in place. A defined lifecycle underpins retirement and reporting.",
+   "overlaps": [
+    "jsm:govern-assets-data-sources-and-access"
+   ],
+   "related": [
+    "assets:automate-lifecycle-and-links",
+    "assets:retire-objects-deliberately",
+    "assets:design-catalog-and-inventory-types"
+   ],
+   "refs": [
+    {
+     "title": "What is a status?",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/assets/docs/what-is-a-status/"
+    },
+    {
+     "title": "Building an object schema for IT Asset Management (ITAM)",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/assets/docs/building-an-object-schema-for-it-assets-management-itam/"
+    },
+    {
+     "title": "Optimize your schemas for usage",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/assets/docs/optimize-your-schemas-for-usage/"
+    },
+    {
+     "title": "ISO/IEC 19770-1:2017 - Information technology — IT asset management — Part 1: IT asset management systems — Requirements",
+     "publisher": "ISO",
+     "type": "ISO",
+     "url": "https://www.iso.org/standard/68531.html"
+    }
+   ]
+  },
+  {
+   "slug": "layer-schema-permissions-by-role",
+   "title": "Layer Permissions by Product and Schema Role",
+   "phase": "planning",
+   "topic": "permissions",
+   "body": "Design the access model in layers rather than ad hoc grants.\n\n- Grant the product role first (Assets user, app admin), then schema roles, and use object type roles only for finer control.\n- Keep App admin to a small group; it gives manager rights on every schema.\n- Know the schema roles: object viewer, user, developer, manager. Reserve manager for owners of the schema design.\n- Check new schemas, because groups with Assets access are added as developers automatically.\n- Beware object type overrides: a type-level role can reduce a person's access to that type.\n- Jira issue permissions govern Assets object fields, so anyone who can edit an issue can change linked objects.",
+   "why": "Atlassian describes product, schema and object type roles that stack, with App admin implicitly managing every schema. A designed model limits who can change structure and data.",
+   "overlaps": [
+    "jsm:govern-assets-data-sources-and-access",
+    "jsm:10"
+   ],
+   "related": [
+    "assets:name-cmdb-and-data-owners",
+    "assets:audit-assets-access-regularly",
+    "jsm:secure-customer-access-and-intake"
+   ],
+   "refs": [
+    {
+     "title": "Assets roles and permissions",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/assets/docs/what-are-roles/"
+    },
+    {
+     "title": "Add users or groups to an object schema role",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/assets/docs/add-users-or-groups-to-an-object-schema-role/"
+    },
+    {
+     "title": "What are object schemas?",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/assets/docs/what-are-object-schemas/"
+    }
+   ]
+  },
+  {
+   "slug": "plan-aql-and-filter-scope",
+   "title": "Plan AQL and Filter Strategy",
+   "phase": "planning",
+   "topic": "search",
+   "body": "Searches, custom fields and automation all use AQL, so design attributes with the queries in mind.\n\n- Reference attributes by their schema name; AQL uses the entity name, not the display name, and an unknown attribute makes the query invalid.\n- Use dot notation to follow references, but each extra dot adds cost; keep paths short.\n- Sort by a single attribute that appears in the results.\n- Use the object key for reliable single-object lookups and == when case matters.\n- Use placeholders and functions (current user, current project) so one query serves many contexts.\n- Save the queries you reuse and document them with the schema.",
+   "why": "Atlassian explains that AQL names must match the schema exactly and that deep dot paths add cost. Planning queries up front keeps fields, automation and searches fast and predictable.",
+   "overlaps": [],
+   "related": [
+    "assets:link-objects-to-requests-incidents-changes",
+    "assets:stay-within-attribute-and-reference-limits",
+    "jsm:7"
+   ],
+   "refs": [
+    {
+     "title": "Using Assets Query Language (AQL) syntax",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/assets/docs/use-assets-query-language-aql/"
+    },
+    {
+     "title": "Assets custom field scalability",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/assets/docs/assets-custom-field-scalability/"
+    },
+    {
+     "title": "Manage object schemas",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/assets/docs/manage-object-schemas/"
+    }
+   ]
+  },
+  {
+   "slug": "import-with-stable-identifiers-and-schedules",
+   "title": "Import with Stable IDs on a Schedule",
+   "phase": "execution",
+   "topic": "migration",
+   "body": "Imports should update existing objects rather than create look-alikes.\n\n- Map a stable identifier (employee ID, vendor ID, location code, serial number) as the key so reruns update objects.\n- Clean and reconcile source data before import; if you use Data Manager, export or import the cleansed result.\n- Create a schedule from the schema's Imports settings (once, daily, weekly or monthly) and keep the owner active, since a schedule is disabled if its owner loses access.\n- Test with a small extract, then enable the full mapping.\n- Start with one authoritative source per object type.",
+   "why": "Atlassian warns that missing stable identifiers create duplicate objects and supports scheduled imports tied to an owner with permissions. Reliable keys and schedules keep data current.",
+   "overlaps": [
+    "jsm:govern-assets-data-sources-and-access"
+   ],
+   "related": [
+    "assets:reconcile-sources-with-data-manager",
+    "assets:measure-and-correct-data-quality",
+    "jsm:4"
+   ],
+   "refs": [
+    {
+     "title": "Import your data into Assets",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/assets/docs/import-your-data-into-assets/"
+    },
+    {
+     "title": "Schedule an Assets import",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/assets/docs/schedule-an-assets-import/"
+    },
+    {
+     "title": "Optimize your schemas for usage",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/assets/docs/optimize-your-schemas-for-usage/"
+    }
+   ]
+  },
+  {
+   "slug": "reconcile-sources-with-data-manager",
+   "title": "Reconcile Sources in Data Manager",
+   "phase": "execution",
+   "topic": "integration",
+   "body": "When several tools describe the same device or person, merge them before they reach Assets. Data Manager follows a staged pipeline.\n\n1. Connect each system through a data source (adapter).\n2. Transform values into consistent formats.\n3. Cleanse by removing unneeded records.\n4. Merge into one golden record per object.\n5. Import the result into an object schema.\n\n- Set data source and attribute priorities so conflicts resolve predictably.\n- Map and cleanse every source in an object class before merging; a merge covers all sources in the class.\n- Automate recurring merges with the Cleanse and Import client.\n- Check plan and permission requirements first.",
+   "why": "Atlassian describes connect, transform, cleanse, reconcile and import stages with source priorities deciding conflicts. Reconciling first yields one trusted record per object.",
+   "overlaps": [
+    "jsm:govern-assets-data-sources-and-access"
+   ],
+   "related": [
+    "assets:import-with-stable-identifiers-and-schedules",
+    "assets:measure-and-correct-data-quality",
+    "assets:discover-devices-incrementally"
+   ],
+   "refs": [
+    {
+     "title": "Learn about Assets Data Manager",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/assets/docs/connect-cleanse-reconcile-data-with-assets-data-manager/"
+    },
+    {
+     "title": "Merge your data",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/assets/docs/import-your-data/"
+    },
+    {
+     "title": "Configure Cleansing Rules",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/assets/docs/configure-cleansing-rules/"
+    }
+   ]
+  },
+  {
+   "slug": "discover-devices-incrementally",
+   "title": "Roll Out Discovery Incrementally",
+   "phase": "execution",
+   "topic": "integration",
+   "body": "Network discovery keeps hardware and software records fresh, but scans must be tuned.\n\n- Run one Discovery instance per network and begin with a few IP ranges spread across the day.\n- Widen ranges gradually and test the limits; very large ranges can exhaust memory.\n- Expect slower scans when ping is blocked, since each address is attempted.\n- Keep parallel scan threads to about two per CPU core.\n- Add agents for devices that are not always online, and a collector for remote networks.\n- Credentials are encrypted and cannot be migrated, so re-enter them on new instances.\n- Send results to Assets and reconcile them with other sources.",
+   "why": "Atlassian recommends starting small and expanding ranges and threads gradually, and notes agentless scans miss offline systems. Incremental rollout avoids overload and gaps.",
+   "overlaps": [],
+   "related": [
+    "assets:reconcile-sources-with-data-manager",
+    "assets:measure-and-correct-data-quality",
+    "jsm:4"
+   ],
+   "refs": [
+    {
+     "title": "Assets Discovery",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://confluence.atlassian.com/assetapps/assets-discovery-1168848103.html"
+    },
+    {
+     "title": "Learn about Assets Data Manager",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/assets/docs/connect-cleanse-reconcile-data-with-assets-data-manager/"
+    },
+    {
+     "title": "7 practical ways to avoid CMDB failure",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://www.atlassian.com/blog/jira-service-management/how-to-avoid-cmdb-failure"
+    }
+   ]
+  },
+  {
+   "slug": "link-objects-to-requests-incidents-changes",
+   "title": "Link Objects to Requests and Changes",
+   "phase": "execution",
+   "topic": "integration",
+   "body": "Linking assets to work is what makes the CMDB useful in JSM: agents see what is affected before they act.\n\n- Create an Assets object custom field per object type you want to link and add it to the right screens and request types.\n- Adding an object creates a two-way link, so each object shows its connected work items for impact and root cause analysis.\n- Use AQL filters so the field offers only relevant objects (for example the requester's own devices).\n- Enable multiple objects only when needed; a field holds up to 200.\n- Use the field in forms, queues, SLAs and reports, and for incidents and changes.\n- Remember Jira issue permissions control edits to linked objects.",
+   "why": "Atlassian documents two-way links between objects and work items and recommends AQL filters and narrower object types to keep fields scalable. Linked data speeds triage and risk review.",
+   "overlaps": [
+    "jsm:4"
+   ],
+   "related": [
+    "assets:plan-aql-and-filter-scope",
+    "assets:automate-lifecycle-and-links",
+    "jsm:match-change-rigor-to-risk",
+    "jsm:manage-problems-and-known-errors"
+   ],
+   "refs": [
+    {
+     "title": "Create an Assets object custom field",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/assets/docs/set-up-the-assets-object-field/"
+    },
+    {
+     "title": "Assets custom field scalability",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/assets/docs/assets-custom-field-scalability/"
+    },
+    {
+     "title": "Connect Assets schemas with changes",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/jira-service-management-cloud/docs/connect-assets-schemas-with-changes/"
+    },
+    {
+     "title": "Connect Assets schemas with incidents",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/jira-service-management-cloud/docs/connect-assets-schemas-with-incidents/"
+    }
+   ]
+  },
+  {
+   "slug": "automate-lifecycle-and-links",
+   "title": "Automate Object Lifecycle and Links",
+   "phase": "execution",
+   "topic": "automation",
+   "body": "Use Jira automation to keep objects and work aligned instead of relying on manual updates.\n\n- Use object created or updated triggers; the triggering object is available directly in the rule.\n- For scheduled or manual triggers, use a Lookup objects action with an AQL query and refer to the returned ID.\n- Build object links into notifications or work item text from the ID.\n- Update status or ownership when a related request or change closes.\n- Run as a named user with proper permissions, and stagger scheduled rules.\n- Name each rule, give it an owner and review the audit log.",
+   "why": "Atlassian shows Lookup objects with AQL for scheduled rules and direct object IDs for object triggers. Automation keeps records current but needs ownership and review.",
+   "overlaps": [
+    "jsm:8"
+   ],
+   "related": [
+    "assets:define-object-status-lifecycle",
+    "assets:link-objects-to-requests-incidents-changes",
+    "jsm:tune-automation-for-performance"
+   ],
+   "refs": [
+    {
+     "title": "Add an Assets object URL to a Jira work item with Automation",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/jira/kb/add-an-assets-object-url-to-a-jira-work-item-with-automation/"
+    },
+    {
+     "title": "Using Assets Query Language (AQL) syntax",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/assets/docs/use-assets-query-language-aql/"
+    },
+    {
+     "title": "What is a status?",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/assets/docs/what-is-a-status/"
+    }
+   ]
+  },
+  {
+   "slug": "watch-object-usage-and-growth",
+   "title": "Monitor Object Usage and Growth",
+   "phase": "monitoring",
+   "topic": "scale-performance",
+   "body": "Assets usage is metered by object count, so growth should be watched like any capacity metric.\n\n- After each schema or import change, check the count under Assets settings, App usage, or in Atlassian Administration under Usage, Meters.\n- Investigate sudden growth: duplicates from imports or over-granular object types often explain it.\n- Compare against the included allowance and your forecast, and set an owner for the review.\n- Remember attributes do not count separately, but fixed technical limits do not change with purchased capacity.\n- If the schema reflects what you truly need to track, raising the limit may be better than a redesign.",
+   "why": "Atlassian says to check object counts after schema changes and to fix structural causes before buying more capacity. Regular checks avoid cost and performance surprises.",
+   "overlaps": [],
+   "related": [
+    "assets:confirm-jsm-dependency-and-usage",
+    "assets:measure-and-correct-data-quality",
+    "jsm:tune-automation-for-performance"
+   ],
+   "refs": [
+    {
+     "title": "How Assets object usage works",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/assets/docs/what-is-feature-usage-and-how-it-works/"
+    },
+    {
+     "title": "Manage Assets usage and limits",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/assets/docs/increase-the-usage-limit-for-assets/"
+    },
+    {
+     "title": "Optimize your schemas for usage",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/assets/docs/optimize-your-schemas-for-usage/"
+    }
+   ]
+  },
+  {
+   "slug": "audit-assets-access-regularly",
+   "title": "Audit Schema Access Regularly",
+   "phase": "monitoring",
+   "topic": "security",
+   "body": "Roles drift as people and groups change; review them on a schedule.\n\n- List who holds App admin and keep it to a small group.\n- Review schema manager and developer groups per schema, including groups added automatically.\n- Check object type overrides that unintentionally lower or raise access.\n- Review who owns import schedules, since a schedule is disabled when its owner loses permission.\n- Confirm that portal users have only the view access they need.\n- Record each review with date, reviewer and changes made.",
+   "why": "Atlassian documents implicit manager rights for App admin, automatic developer grants and type-level overrides. Periodic audits catch drift before it becomes a security or data risk.",
+   "overlaps": [
+    "jsm:10"
+   ],
+   "related": [
+    "assets:layer-schema-permissions-by-role",
+    "assets:name-cmdb-and-data-owners",
+    "jsm:secure-customer-access-and-intake"
+   ],
+   "refs": [
+    {
+     "title": "Assets roles and permissions",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/assets/docs/what-are-roles/"
+    },
+    {
+     "title": "Add users or groups to an object schema role",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/assets/docs/add-users-or-groups-to-an-object-schema-role/"
+    },
+    {
+     "title": "Schedule an Assets import",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/assets/docs/schedule-an-assets-import/"
+    }
+   ]
+  },
+  {
+   "slug": "measure-and-correct-data-quality",
+   "title": "Measure and Correct Data Quality",
+   "phase": "monitoring",
+   "topic": "data-quality",
+   "body": "Aim for high accuracy rather than perfection; perfectionism often stalls CMDB projects. Measure it and fix causes.\n\n- Track completeness (owner, status, location filled), duplicates and stale records per object type.\n- Review cleansing rules and source priorities when data looks wrong; defaults exclude old or null keys and duplicate keys.\n- Compare Assets with discovery and other sources to find drift.\n- Create corrective actions and fix the source, not just the object.\n- Use automation rules to enforce standard formats.\n- Report the metrics to data owners monthly.",
+   "why": "Atlassian advises high but not perfect accuracy, corrective actions for errors and standard formats, and Data Manager adds cleansing and merge rules. Measurement shows where trust is eroding.",
+   "overlaps": [
+    "jsm:12"
+   ],
+   "related": [
+    "assets:reconcile-sources-with-data-manager",
+    "assets:import-with-stable-identifiers-and-schedules",
+    "assets:name-cmdb-and-data-owners"
+   ],
+   "refs": [
+    {
+     "title": "7 practical ways to avoid CMDB failure",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://www.atlassian.com/blog/jira-service-management/how-to-avoid-cmdb-failure"
+    },
+    {
+     "title": "Configure Cleansing Rules",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/assets/docs/configure-cleansing-rules/"
+    },
+    {
+     "title": "IT Asset Management Best Practices",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://www.atlassian.com/itsm/it-asset-management/best-practices"
+    },
+    {
+     "title": "ISO/IEC 19770-1:2017 - Information technology — IT asset management — Part 1: IT asset management systems — Requirements",
+     "publisher": "ISO",
+     "type": "ISO",
+     "url": "https://www.iso.org/standard/68531.html"
+    }
+   ]
+  },
+  {
+   "slug": "retire-objects-deliberately",
+   "title": "Retire Objects Deliberately",
+   "phase": "closure",
+   "topic": "lifecycle",
+   "body": "Assets has no archive state, so retirement needs a rule set.\n\n- Move objects to an inactive status first and keep them while the record has audit, warranty or incident-history value.\n- Define how long each object type is kept after retirement and who approves deletion.\n- Delete only after that period; deletion is permanent and reduces object count.\n- Confirm no references or open work items point to the object before deleting.\n- Deleted and sandbox objects are not counted toward usage.\n- Record the disposal in your asset process (date, method, approver).",
+   "why": "Atlassian states Assets does not offer archiving and that deletion is permanent, so decisions about purpose and retention should come first. A rule avoids losing history or keeping dead data.",
+   "overlaps": [],
+   "related": [
+    "assets:define-object-status-lifecycle",
+    "assets:review-schema-and-capture-lessons",
+    "jsm:run-blameless-post-incident-reviews"
+   ],
+   "refs": [
+    {
+     "title": "Optimize your schemas for usage",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/assets/docs/optimize-your-schemas-for-usage/"
+    },
+    {
+     "title": "What is a status?",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/assets/docs/what-is-a-status/"
+    },
+    {
+     "title": "ISO/IEC 19770-1:2017 - Information technology — IT asset management — Part 1: IT asset management systems — Requirements",
+     "publisher": "ISO",
+     "type": "ISO",
+     "url": "https://www.iso.org/standard/68531.html"
+    }
+   ]
+  },
+  {
+   "slug": "review-schema-and-capture-lessons",
+   "title": "Review Schema and Capture Lessons",
+   "phase": "closure",
+   "topic": "object-schema",
+   "body": "At the end of a phase or project, clean up the model and record what you learned.\n\n- Check each object type: if nothing references it and nobody uses it, retire or merge it.\n- Fold near-duplicate types into one, and turn details that never need their own owner into attributes.\n- Review non-IT schemas such as vendors, contracts and locations too.\n- Update the documentation of types, attributes and relationships so newcomers can onboard.\n- Hold a retrospective on imports, ownership and data quality, and log changes to the backlog.\n- Feed findings into the next increment's scope.",
+   "why": "Atlassian recommends reviewing what you track, reusing types and documenting object types, attributes and relationships. A closing review keeps the schema lean and maintainable.",
+   "overlaps": [
+    "jsm:4"
+   ],
+   "related": [
+    "assets:retire-objects-deliberately",
+    "assets:scope-assets-to-one-problem",
+    "jsm:run-blameless-post-incident-reviews"
+   ],
+   "refs": [
+    {
+     "title": "Optimize your schemas for usage",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/assets/docs/optimize-your-schemas-for-usage/"
+    },
+    {
+     "title": "Recommended data structure for an Assets schema",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/assets/docs/recommended-data-structure-for-an-assets-schema/"
+    },
+    {
+     "title": "7 practical ways to avoid CMDB failure",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://www.atlassian.com/blog/jira-service-management/how-to-avoid-cmdb-failure"
+    }
+   ]
+  }
+ ]
+}

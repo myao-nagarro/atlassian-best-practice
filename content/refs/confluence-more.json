@@ -1,0 +1,708 @@
+{
+ "enrich": {
+  "1": {
+   "addBody": "- Folders are plain containers (no content of their own) created from the content tree; use a parent page when context is needed.\n- Space admins can turn folders on or off per space, not site-wide.",
+   "refs": [
+    {
+     "title": "Use folders to organize your work",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/confluence-cloud/docs/use-folders-to-organize-your-work/"
+    },
+    {
+     "title": "Organize your space",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/confluence-cloud/docs/organize-your-space/"
+    }
+   ],
+   "related": [
+    "confluence:choose-content-types",
+    "confluence:design-space-overview"
+   ]
+  },
+  "2": {
+   "addBody": "- The audit log tracks space creation, deletion, archiving and permission changes (not edits); keep one year by default and export CSV for longer.",
+   "refs": [
+    {
+     "title": "View the audit log",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/confluence-cloud/docs/view-the-audit-log/"
+    }
+   ],
+   "related": [
+    "confluence:audit-log-review"
+   ]
+  },
+  "3": {
+   "addBody": "- Space overviews are auto-created per space; admins can set a custom overview template for new spaces, with separate templates for general and personal spaces.",
+   "refs": [
+    {
+     "title": "Create a custom space overview template",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/confluence-cloud/docs/customize-default-space-content/"
+    },
+    {
+     "title": "Customize your space's overview",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/confluence-cloud/docs/set-up-your-space-homepage/"
+    }
+   ],
+   "related": [
+    "confluence:design-space-overview"
+   ]
+  },
+  "4": {
+   "addBody": "- Embedding a database or the database macro is not enabled in Confluence templates.\n- Site admins can set custom overview templates for new spaces.",
+   "refs": [
+    {
+     "title": "Create a custom space overview template",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/confluence-cloud/docs/customize-default-space-content/"
+    },
+    {
+     "title": "Get started with Confluence databases",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/confluence-cloud/docs/get-started-with-confluence-databases/"
+    }
+   ],
+   "related": [
+    "confluence:design-space-overview"
+   ]
+  },
+  "6": {
+   "addBody": "- Watching sends daily digests for edits by default; mentions and new pages are immediate. Use watch settings so owners track critical pages.",
+   "refs": [
+    {
+     "title": "Watch pages, live docs, spaces, whiteboards, blogs, and slides",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/confluence-cloud/docs/watch-pages-spaces-and-blogs/"
+    }
+   ],
+   "related": [
+    "confluence:tune-watch-notifications"
+   ]
+  },
+  "7": {
+   "addBody": "- Labels are non-exclusive, so one page can appear under several categories; the Content by Label macro generates a label-based contents list.",
+   "refs": [
+    {
+     "title": "Organize your space",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/confluence-cloud/docs/organize-your-space/"
+    }
+   ],
+   "related": [
+    "confluence:space-navigation-shortcuts"
+   ]
+  },
+  "8": {
+   "addBody": "- Site analytics' Searches tab shows searches, unique searchers and click-through rate; trending searches and most-clicked results point to gaps.",
+   "refs": [
+    {
+     "title": "View insights on your site",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/confluence-cloud/docs/view-insights-on-your-site/"
+    }
+   ],
+   "related": [
+    "confluence:search-insights-review"
+   ]
+  },
+  "9": {
+   "addBody": "- Choose pages for versioned content and live docs for fast collaborative notes; live docs have no drafts and changes show instantly.",
+   "refs": [
+    {
+     "title": "Create and collaborate in real time with live docs",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/confluence-cloud/docs/create-and-collaborate-in-real-time-with-live-docs/"
+    },
+    {
+     "title": "Create, update, and manage written content",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/confluence-cloud/docs/create-edit-and-publish-a-page/"
+    }
+   ],
+   "related": [
+    "confluence:choose-content-types"
+   ]
+  },
+  "10": {
+   "addBody": "- Data classification labels content but is separate from restrictions; combine both. Space admins set defaults; page labels cannot go below them.",
+   "refs": [
+    {
+     "title": "What is data classification?",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/security-and-access-policies/docs/what-is-data-classification/"
+    },
+    {
+     "title": "Set a default classification level for content",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/confluence-cloud/docs/set-a-default-classification-level-for-content/"
+    }
+   ],
+   "related": [
+    "confluence:define-classification-levels",
+    "confluence:space-default-classification"
+   ]
+  },
+  "11": {
+   "addBody": "- The Jira issues macro offers basic, JQL and count view; pasting a Jira filter URL converts it to a JQL query. Smart link hover can change issue status.",
+   "refs": [
+    {
+     "title": "Display Jira work items in a list",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/confluence-cloud/docs/insert-the-jira-issues-macro/"
+    },
+    {
+     "title": "Use Smart Links to collaborate across apps",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/platform-experiences/docs/use-smart-links-to-collaborate-across-products/"
+    }
+   ],
+   "related": [
+    "confluence:jira-macros-smart-links"
+   ]
+  },
+  "13": {
+   "addBody": "- Trashed spaces are admin-only and purged after 60 days; archive a space instead if you may need it again.\n- Deleted pages can be restored by space admins until purged.",
+   "refs": [
+    {
+     "title": "Delete a space",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/confluence-cloud/docs/delete-a-space/"
+    },
+    {
+     "title": "Delete, restore, or purge a content item",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/confluence-cloud/docs/delete-restore-or-purge-a-page/"
+    },
+    {
+     "title": "Archive a space",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/confluence-cloud/docs/archive-a-space/"
+    }
+   ],
+   "related": [
+    "confluence:space-retirement"
+   ]
+  },
+  "15": {
+   "addBody": "- Site analytics tabs: Overview, Spaces, Activity, Users, Searches. Spaces and Users export to CSV; analytics show only content the viewer can access.",
+   "refs": [
+    {
+     "title": "View insights on your site",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/confluence-cloud/docs/view-insights-on-your-site/"
+    },
+    {
+     "title": "View insights on spaces",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/confluence-cloud/docs/view-insights-on-spaces/"
+    }
+   ],
+   "related": [
+    "confluence:search-insights-review",
+    "confluence:adoption-targets"
+   ]
+  }
+ },
+ "new": [
+  {
+   "slug": "define-classification-levels",
+   "title": "Define Data Classification Levels",
+   "phase": "initiation",
+   "topic": "security",
+   "body": "Agree how sensitive information is labelled before content piles up.\n\n- Org admins create the levels once in Atlassian Administration; they apply across Confluence, Jira and Jira Service Management.\n- Base the scheme on sensitivity, data type or regulation, and start from the template of common levels.\n- Set an organization default, normally the least sensitive level.\n- Write one-line handling guidance for each level; authors see it in the badge under the title.\n- Cloud use requires Atlassian Guard Premium, so confirm licensing early.\n\nPublish the scheme on a governance page so authors know which level to choose.",
+   "why": "Classification is a labelling layer that feeds data security policies, so the levels and defaults must be agreed before authors start labelling.",
+   "overlaps": [],
+   "related": [
+    "confluence:2",
+    "confluence:10",
+    "confluence:space-default-classification"
+   ],
+   "refs": [
+    {
+     "title": "What is data classification?",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/security-and-access-policies/docs/what-is-data-classification/"
+    },
+    {
+     "title": "Manage classification levels",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/security-and-access-policies/docs/manage-classification-levels"
+    },
+    {
+     "title": "Classify content",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/confluence-cloud/docs/classify-a-page-or-blogpost"
+    }
+   ]
+  },
+  {
+   "slug": "space-default-classification",
+   "title": "Set Space-Level Classification Defaults",
+   "phase": "planning",
+   "topic": "security",
+   "body": "Decide per space how sensitive its content is expected to be.\n\n- Space admins set the default in Space settings under Data protection, then Data classification.\n- The default covers new and existing content in the space.\n- Individual pages can be classified higher; they cannot go below the space or organization default.\n- A page-level label does not pass down to child pages.\n- Admins can choose whether a space may sit below the organization default.\n\nRecord the chosen level in each space's planning notes and review it when the space purpose changes.",
+   "why": "Space defaults make sure content is labelled consistently from creation, and the hierarchy prevents accidental downgrades.",
+   "overlaps": [],
+   "related": [
+    "confluence:role-based-space-access",
+    "confluence:define-classification-levels",
+    "confluence:2"
+   ],
+   "refs": [
+    {
+     "title": "Set a default classification level for content",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/confluence-cloud/docs/set-a-default-classification-level-for-content/"
+    },
+    {
+     "title": "What is data classification?",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/security-and-access-policies/docs/what-is-data-classification/"
+    }
+   ]
+  },
+  {
+   "slug": "rollout-and-training-plan",
+   "title": "Plan Rollout and Training Together",
+   "phase": "initiation",
+   "topic": "training-adoption",
+   "body": "Treat adoption as a project with people and process tracks.\n\n- Share the rollout plan and the reasoning behind decisions with the people being invited.\n- Pilot with one or two motivated teams, then widen in waves.\n- Offer layered learning: Atlassian University courses, demo sessions, short videos and the community adoption guide.\n- Name champions per team who answer questions and model good habits.\n- Provide an FAQ and a support route, and answer misinformation quickly.\n\nRe-run short refreshers whenever new features such as whiteboards or databases are enabled.",
+   "why": "Atlassian's rollout material pairs communication and training with the technical setup, since adoption rarely follows tool availability alone.",
+   "overlaps": [],
+   "related": [
+    "confluence:1",
+    "confluence:adoption-targets",
+    "confluence:15"
+   ],
+   "refs": [
+    {
+     "title": "Confluence Resource Center",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://www.atlassian.com/software/confluence/resources"
+    },
+    {
+     "title": "Confluence Adoption Guide",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://community.atlassian.com/learning/adoption/confluence"
+    }
+   ]
+  },
+  {
+   "slug": "adoption-targets",
+   "title": "Set Adoption Targets Before Launch",
+   "phase": "initiation",
+   "topic": "reporting",
+   "body": "Decide what success looks like while it is still cheap to measure.\n\n- Pick a few indicators available in site analytics: views, people viewing, content created and updated, searches and click-through rate.\n- Capture a baseline, then set targets per wave or team.\n- Agree who reviews the numbers and how often.\n- Note that analytics only show spaces and content the viewer can access, and that access to analytics is itself permission-controlled.\n- Add a qualitative check, such as a short survey after the pilot.\n\nRevisit targets after the first quarter.",
+   "why": "Site analytics expose usage and search effectiveness, so setting baselines at launch lets you show whether adoption is actually improving.",
+   "overlaps": [
+    "confluence:15"
+   ],
+   "related": [
+    "confluence:15",
+    "confluence:rollout-and-training-plan",
+    "confluence:search-insights-review"
+   ],
+   "refs": [
+    {
+     "title": "View insights on your site",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/confluence-cloud/docs/view-insights-on-your-site/"
+    },
+    {
+     "title": "View insights on spaces",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/confluence-cloud/docs/view-insights-on-spaces/"
+    }
+   ]
+  },
+  {
+   "slug": "design-space-overview",
+   "title": "Design a Useful Space Overview",
+   "phase": "planning",
+   "topic": "knowledge-base",
+   "body": "Make the space landing page answer who, what and where within seconds.\n\n- Open with the space purpose, a header image and contacts or channels.\n- Link goals, roadmaps or OKRs; use excerpt include to show highlights.\n- List key pages with smart links or a content report filtered by label.\n- Add a space-scoped search box and a recently updated feed.\n- Surface current Jira work with the Jira issues macro.\n- Start from a team homepage template, or have an admin set a custom overview template for new spaces.\n\nRemember that changing the overview changes which children appear in the sidebar; nest pages again via Reorder.",
+   "why": "A planned overview acts as the space's front door and reduces searching, especially for newcomers.",
+   "overlaps": [],
+   "related": [
+    "confluence:3",
+    "confluence:space-navigation-shortcuts",
+    "confluence:automate-space-setup"
+   ],
+   "refs": [
+    {
+     "title": "Customize your space's overview",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/confluence-cloud/docs/set-up-your-space-homepage/"
+    },
+    {
+     "title": "Create a custom space overview template",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/confluence-cloud/docs/customize-default-space-content/"
+    },
+    {
+     "title": "Change the landing page",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/confluence-cloud/docs/configure-the-site-homepage/"
+    }
+   ]
+  },
+  {
+   "slug": "space-navigation-shortcuts",
+   "title": "Tailor Sidebar Features and Shortcuts",
+   "phase": "planning",
+   "topic": "knowledge-base",
+   "body": "Shape navigation to match how the team works.\n\n- Space admins choose which items show in the sidebar under Space settings, General, Features.\n- Add shortcuts to pages people need daily, to related spaces or to external sites, and reorder them.\n- Hide features the team will not use, such as blogs or apps.\n- Agree guidelines for folders and labels and write them on the overview.\n- Labels are non-exclusive, so one page can sit under several categories; the Content by Label macro builds a topic index.\n\nReview the sidebar after reorganizations.",
+   "why": "Atlassian guidance ties findability to a deliberate sidebar and agreed labelling rules, not just page hierarchy.",
+   "overlaps": [
+    "confluence:7"
+   ],
+   "related": [
+    "confluence:1",
+    "confluence:8",
+    "confluence:design-space-overview"
+   ],
+   "refs": [
+    {
+     "title": "Organize your space",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/confluence-cloud/docs/organize-your-space/"
+    },
+    {
+     "title": "Use folders to organize your work",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/confluence-cloud/docs/use-folders-to-organize-your-work/"
+    }
+   ]
+  },
+  {
+   "slug": "choose-content-types",
+   "title": "Choose the Right Content Type",
+   "phase": "planning",
+   "topic": "collaboration",
+   "body": "Match the container to how the content will be used.\n\n- Pages: versioned, drafted, published content such as policies and documentation.\n- Live docs: real-time co-editing with no drafts, suited to meeting notes and working sessions; avoid for sensitive material.\n- Blog posts: dated news shown newest first.\n- Whiteboards: visual workshops. Databases: structured records.\n- Folders: plain containers with no content of their own; use a parent page when context is needed.\n- Space admins can switch some types on or off per space.\n\nPublish a one-page guide so authors do not guess.",
+   "why": "Different content types have different features, such as drafts, history and instant editing, so choosing deliberately avoids rework and sprawl.",
+   "overlaps": [],
+   "related": [
+    "confluence:3",
+    "confluence:4",
+    "confluence:structured-data-databases",
+    "confluence:whiteboard-to-work"
+   ],
+   "refs": [
+    {
+     "title": "Organize your space",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/confluence-cloud/docs/organize-your-space/"
+    },
+    {
+     "title": "Create and collaborate in real time with live docs",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/confluence-cloud/docs/create-and-collaborate-in-real-time-with-live-docs/"
+    },
+    {
+     "title": "Create, update, and manage written content",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/confluence-cloud/docs/create-edit-and-publish-a-page/"
+    },
+    {
+     "title": "Use folders to organize your work",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/confluence-cloud/docs/use-folders-to-organize-your-work/"
+    }
+   ]
+  },
+  {
+   "slug": "jira-macros-smart-links",
+   "title": "Use Jira Macros and Smart Links",
+   "phase": "execution",
+   "topic": "integration",
+   "body": "Keep documents and delivery data in step without copying.\n\n- Paste a Jira URL and let it convert to a smart link; hover shows details and lets you change status.\n- Use the Jira issues macro in basic or JQL mode, or count view for a single total.\n- Pasting a Jira filter or search URL converts it to a JQL query.\n- Choose columns deliberately and keep lists short to stay readable.\n- Link from Jira back to the documentation page so both sides are traversable.\n\nPrefer one JQL query per hub page over many separate lists.",
+   "why": "Live Jira data in pages avoids stale status tables and keeps Confluence for context while Jira tracks the work.",
+   "overlaps": [
+    "confluence:11"
+   ],
+   "related": [
+    "confluence:11",
+    "confluence:page-properties-reporting"
+   ],
+   "refs": [
+    {
+     "title": "Display Jira work items in a list",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/confluence-cloud/docs/insert-the-jira-issues-macro/"
+    },
+    {
+     "title": "Use Smart Links to collaborate across apps",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/platform-experiences/docs/use-smart-links-to-collaborate-across-products/"
+    },
+    {
+     "title": "Use Jira and Confluence together",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/confluence-cloud/docs/use-jira-and-confluence-together/"
+    }
+   ]
+  },
+  {
+   "slug": "whiteboard-to-work",
+   "title": "Turn Whiteboard Sessions into Work",
+   "phase": "execution",
+   "topic": "collaboration",
+   "body": "Use whiteboards for divergent thinking, then capture outcomes elsewhere.\n\n- Start from a template for retros, brainstorms or planning.\n- Place each board in a sensible spot in the space so it is not lost.\n- Convert sticky notes and shapes into Jira work items, or import existing issues by search or JQL.\n- Embed a board link in Confluence or Jira, or copy text into a page.\n- Share with the group and let people see who is editing live.\n- Check known limits first, such as collaborator and element caps, and lack of screen reader support.\n\nClose each session with an owner for follow-up actions.",
+   "why": "Whiteboards help teams ideate quickly, and Atlassian stresses organizing them and linking them to real work.",
+   "overlaps": [],
+   "related": [
+    "confluence:11",
+    "confluence:choose-content-types"
+   ],
+   "refs": [
+    {
+     "title": "Master the whiteboard",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://www.atlassian.com/software/confluence/resources/guides/best-practices/whiteboards-best-practices"
+    },
+    {
+     "title": "Collaborate with your team using whiteboards",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/confluence-cloud/docs/collaborate-with-your-team-using-whiteboards/"
+    }
+   ]
+  },
+  {
+   "slug": "structured-data-databases",
+   "title": "Model Structured Data in Databases",
+   "phase": "execution",
+   "topic": "knowledge-base",
+   "body": "Use databases for records that need fields, filters and several views.\n\n- Create from the Create button, the sidebar plus, or the database command; Rovo can draft a starting structure.\n- Choose field types deliberately and name fields clearly.\n- Define views (table, card, board) with filters and sorts; embeds inherit the view in use when the link was copied.\n- Embed or link the database wherever smart links work.\n- Deleting a field removes its data from every entry, so confirm first.\n- Large databases can load slowly; split by topic or time.\n\nAccess follows normal space permissions.",
+   "why": "Databases give structure to lists such as inventories or trackers, but design choices affect performance and data safety.",
+   "overlaps": [],
+   "related": [
+    "confluence:page-properties-reporting",
+    "confluence:choose-content-types",
+    "confluence:keep-pages-fast"
+   ],
+   "refs": [
+    {
+     "title": "Get started with Confluence databases",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/confluence-cloud/docs/get-started-with-confluence-databases/"
+    },
+    {
+     "title": "Create a database",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/confluence-cloud/docs/create-a-database/"
+    }
+   ]
+  },
+  {
+   "slug": "tune-watch-notifications",
+   "title": "Tune Watching and Notifications",
+   "phase": "execution",
+   "topic": "collaboration",
+   "body": "Keep people informed without overloading inboxes.\n\n- Anyone with view access can watch a page, live doc, blog, slides or whole space.\n- Autowatch follows content you create or edit; switch it off if mail grows noisy.\n- Mentions and new pages arrive immediately; edits default to a daily digest, with per-update emails optional.\n- Watching a whiteboard only notifies on mentions and replies.\n- Use the Watches page in your profile to prune old subscriptions.\n- Macro-only changes do not trigger alerts, so mention people for key updates.\n\nAdd watch guidance to your onboarding checklist.",
+   "why": "Predictable notification settings help owners see changes to critical pages while limiting noise that causes people to ignore mail.",
+   "overlaps": [],
+   "related": [
+    "confluence:status-and-approval-workflow",
+    "confluence:rollout-and-training-plan",
+    "confluence:9"
+   ],
+   "refs": [
+    {
+     "title": "Watch pages, live docs, spaces, whiteboards, blogs, and slides",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/confluence-cloud/docs/watch-pages-spaces-and-blogs/"
+    }
+   ]
+  },
+  {
+   "slug": "keep-pages-fast",
+   "title": "Keep Pages Light and Fast",
+   "phase": "execution",
+   "topic": "scale-performance",
+   "body": "Prevent slow-loading pages before readers complain.\n\n- Atlassian's slow-page guidance names macros that pull data, include other pages, or appear in large numbers as common causes.\n- Split very long pages into a parent with child pages.\n- Limit large tables and heavy link lists.\n- Cap list-style macros (for example Jira issues) with filters and a sensible row count.\n- Size databases sensibly, since big ones load slowly.\n- Test heavy hub pages on a normal connection.\n\nThis KB article targets Data Center, so treat its thresholds as guidance for Cloud.",
+   "why": "Page rendering time depends on content design, and the same drivers (data macros, size) apply to Cloud even where limits differ.",
+   "overlaps": [],
+   "related": [
+    "confluence:jira-macros-smart-links",
+    "confluence:structured-data-databases",
+    "confluence:9"
+   ],
+   "refs": [
+    {
+     "title": "Some pages in Confluence are slow to load",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/confluence/kb/some-pages-in-confluence-are-slow-to-load/"
+    },
+    {
+     "title": "Get started with Confluence databases",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/confluence-cloud/docs/get-started-with-confluence-databases/"
+    }
+   ]
+  },
+  {
+   "slug": "search-insights-review",
+   "title": "Review Search Insights Monthly",
+   "phase": "monitoring",
+   "topic": "search",
+   "body": "Use search data to find what people cannot find.\n\n- Open site analytics, Searches tab, and check searches, unique searchers and click-through rate.\n- Review trending searches on the Overview tab.\n- For a low-click term, inspect the most-clicked content and spaces for it.\n- Fix gaps: create the missing page, retitle, add labels, or add a shortcut.\n- Treat counts as approximations when row details differ slightly from tables.\n- Export Spaces and Users tabs to CSV for trend tracking.\n\nLog each fix so improvements are measurable next month.",
+   "why": "Search analytics show what people look for and whether they click results, which directs content and labelling fixes.",
+   "overlaps": [
+    "confluence:8"
+   ],
+   "related": [
+    "confluence:8",
+    "confluence:rovo-search-readiness",
+    "confluence:15"
+   ],
+   "refs": [
+    {
+     "title": "View insights on your site",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/confluence-cloud/docs/view-insights-on-your-site/"
+    },
+    {
+     "title": "View insights on spaces",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/confluence-cloud/docs/view-insights-on-spaces/"
+    }
+   ]
+  },
+  {
+   "slug": "audit-log-review",
+   "title": "Review the Audit Log Routinely",
+   "phase": "monitoring",
+   "topic": "security",
+   "body": "Catch risky administrative changes early.\n\n- Confluence admins can view the log (not on the Free plan).\n- It records space creation, archiving and deletion, imports and exports, user and group changes, permission and restriction changes, public link settings, template changes and trash emptying.\n- It does not log content edits; use version history for those.\n- Default retention is one year (one to twelve months); export to CSV to keep longer.\n- Filter by keyword and dates to investigate.\n\nSchedule a monthly look at permission and space-deletion events.",
+   "why": "The log gives evidence for who changed access or removed spaces, complementing permission inspection tools.",
+   "overlaps": [
+    "confluence:access-audit-routine"
+   ],
+   "related": [
+    "confluence:access-audit-routine",
+    "confluence:10",
+    "confluence:space-retirement"
+   ],
+   "refs": [
+    {
+     "title": "View the audit log",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/confluence-cloud/docs/view-the-audit-log/"
+    }
+   ]
+  },
+  {
+   "slug": "space-retirement",
+   "title": "Retire Spaces: Archive Before Trash",
+   "phase": "closure",
+   "topic": "lifecycle",
+   "body": "Choose the reversible option first when decommissioning a space.\n\n- Archiving hides the space from normal navigation; a space admin can restore it anytime.\n- Trashing means only a Confluence admin can restore or permanently delete it.\n- Review Trashed spaces under Data management; trashed spaces are permanently deleted after 60 days.\n- Permanent deletion cannot be undone and can take hours.\n- The space key stays reserved until deletion completes.\n\nConfirm owner approval and a dependency check (links, Jira references) before trashing.",
+   "why": "Atlassian recommends archiving if you may need the space again, because trashed spaces are admin-only and eventually purged.",
+   "overlaps": [
+    "confluence:13"
+   ],
+   "related": [
+    "confluence:13",
+    "confluence:bulk-content-cleanup",
+    "confluence:export-before-decommission"
+   ],
+   "refs": [
+    {
+     "title": "Delete a space",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/confluence-cloud/docs/delete-a-space/"
+    },
+    {
+     "title": "Archive a space",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/confluence-cloud/docs/archive-a-space/"
+    }
+   ]
+  },
+  {
+   "slug": "export-before-decommission",
+   "title": "Export Before You Decommission",
+   "phase": "closure",
+   "topic": "migration",
+   "body": "Keep a portable copy of anything that must outlive the space.\n\n- Export from Space settings, General, Export space.\n- Pick the format by purpose: CSV for another Cloud site, XML for Data Center, HTML for a static site, PDF for reading.\n- Note limits, for example HTML omits blog posts and page comments.\n- Store exports where records policy requires and record the location on the retirement checklist.\n- Test one export opens before deleting anything.\n\nPair this with the archive-first routine.",
+   "why": "Cloud has no routine backup restore for deleted spaces, so a verified export is the safety copy for compliance and recovery.",
+   "overlaps": [],
+   "related": [
+    "confluence:space-retirement",
+    "confluence:migration-rehearsal",
+    "confluence:13"
+   ],
+   "refs": [
+    {
+     "title": "Export a space's content as Word, PDF, or data files",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/confluence-cloud/docs/export-content-to-word-pdf-html-and-xml/"
+    },
+    {
+     "title": "Delete a space",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/confluence-cloud/docs/delete-a-space/"
+    }
+   ]
+  }
+ ]
+}

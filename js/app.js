@@ -1,0 +1,383 @@
+(() => {
+  'use strict';
+
+  const { phases: PHASES, general: GENERAL, solutions: SOLS, leaves: LEAVES } = window.BP_DATA;
+  const NS = 'http://www.w3.org/2000/svg';
+  const $ = (s) => document.querySelector(s);
+  const world = $('#world'), links = $('#links');
+  const panel = $('#panel'), panelScroll = $('#panelScroll'), panelNav = $('#panelNav');
+  const crumbs = $('#crumbs'), hint = $('#hint');
+
+  /* ---------- tiny markdown renderer (subset used by the guides) ---------- */
+  const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  const inline = (s) => esc(s).replace(/`([^`]+)`/g, '<code>$1</code>').replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+
+  function md(src, baseLevel = 3) {
+    const lines = (src || '').split('\n');
+    let out = '', i = 0;
+    while (i < lines.length) {
+      const line = lines[i];
+      if (!line.trim()) { i++; continue; }
+      if (line.trim().startsWith('```')) {
+        const lang = line.trim().slice(3).trim();
+        const buf = [];
+        i++;
+        while (i < lines.length && !lines[i].trim().startsWith('```')) buf.push(lines[i++]);
+        i++;
+        out += `<pre${lang ? ` data-lang="${esc(lang)}"` : ''}><code>${esc(buf.join('\n'))}</code></pre>`;
+        continue;
+      }
+      const h = /^(#{3,4})\s+(.*)$/.exec(line);
+      if (h) { const lv = baseLevel + h[1].length - 3; out += `<h${lv}>${inline(h[2])}</h${lv}>`; i++; continue; }
+      if (line.startsWith('>')) {
+        const buf = [];
+        while (i < lines.length && lines[i].startsWith('>')) buf.push(lines[i++].replace(/^>\s?/, ''));
+        out += `<blockquote>${inline(buf.join(' '))}</blockquote>`;
+        continue;
+      }
+      if (line.trim().startsWith('|')) {
+        const rows = [];
+        while (i < lines.length && lines[i].trim().startsWith('|')) rows.push(lines[i++]);
+        const cells = (r) => r.trim().replace(/^\||\|$/g, '').split('|').map((c) => c.trim());
+        const parsed = rows.map(cells).filter((r) => r.length > 1 && !r.every((c) => /^:?-+:?$/.test(c)));
+        if (parsed.length) {
+          const [head, ...rest] = parsed;
+          out += '<div class="table-wrap"><table><thead><tr>' + head.map((c) => `<th>${inline(c)}</th>`).join('') + '</tr></thead><tbody>' +
+            rest.map((r) => '<tr>' + r.map((c) => `<td>${inline(c)}</td>`).join('') + '</tr>').join('') + '</tbody></table></div>';
+        }
+        continue;
+      }
+      if (/^\s*([-*]|\d+\.)\s+/.test(line)) {
+        const ordered = /^\s*\d+\./.test(line);
+        const items = [];
+        while (i < lines.length && /^\s*([-*]|\d+\.)\s+/.test(lines[i])) items.push(lines[i++].replace(/^\s*([-*]|\d+\.)\s+/, ''));
+        const tag = ordered ? 'ol' : 'ul';
+        out += `<${tag}>${items.map((t) => `<li>${inline(t)}</li>`).join('')}</${tag}>`;
+        continue;
+      }
+      const buf = [];
+      while (i < lines.length && lines[i].trim() && !/^(```|#{3,4}\s|>|\||\s*([-*]|\d+\.)\s+)/.test(lines[i])) buf.push(lines[i++]);
+      if (!buf.length) buf.push(lines[i++]);
+      out += `<p>${inline(buf.join(' '))}</p>`;
+    }
+    return out;
+  }
+
+  /* ---------- references ---------- */
+  const safeUrl = (u) => (/^https?:\/\//i.test(u) ? u : '#');
+  function refList(refs, label = 'Sources') {
+    if (!refs || !refs.length) return '';
+    return `<details class="fold"><summary><span>${esc(label)}</span><b class="count">${refs.length}</b></summary><ul class="refs">` + refs.map((r) =>
+      `<li><a href="${esc(safeUrl(r.url))}" target="_blank" rel="noopener noreferrer">` +
+      `<span class="ref-type">${esc(r.type || 'Source')}</span><span class="ref-title">${esc(r.title)}</span>` +
+      `<span class="ref-pub">${esc(r.publisher || '')} ↗</span></a></li>`).join('') + '</ul></details>';
+  }
+
+
+  /* ---------- graph + layout (world coordinates, y down) ----------
+     Progressive disclosure: root -> solutions -> (select) phases -> (select) practices.
+     A shared practice is ONE node; it is placed in the column of whichever solution is active. */
+  const SOL_DIST = 1000;
+  const SOL_POS = { jira: [-866, -500], jsm: [866, -500], confluence: [0, 1000], assets: [1700, 300] };
+  const RING_X = 340, RING_Y = 250;   // phase ring around a solution
+  const COL_X = 650;                  // practice column distance from the solution centre
+  const COL2_X = 590;                 // first column when a phase needs two (compact) columns
+  const ROW = 86;                     // vertical pitch of practice nodes (node height <= 76)
+  const rad = (d) => (d * Math.PI) / 180;
+  const nodes = [];
+  const byId = {};
+  const add = (n) => { nodes.push(n); byId[n.id] = n; return n; };
+  const solById = Object.fromEntries(SOLS.map((s) => [s.id, s]));
+  const phaseIdx = Object.fromEntries(PHASES.map((p, i) => [p.key, i]));
+  const leafById = Object.fromEntries(LEAVES.map((l) => [l.id, l]));
+
+  const root = add({ id: 'root', kind: 'root', x: 0, y: 0 });
+  const leafNodes = {};
+  const phaseNodes = {};
+
+  SOLS.forEach((sol, si) => {
+    [sol.x, sol.y] = SOL_POS[sol.id] || [0, 0];
+    const mine = LEAVES.filter((l) => l.solutions.includes(sol.id));
+    sol.stepCount = mine.filter((l) => l.kind === 'step').length;
+    sol.node = add({ id: sol.id, kind: 'solution', sol, x: sol.x, y: sol.y });
+    phaseNodes[sol.id] = {};
+    sol.seq = [sol.node];
+    PHASES.forEach((p, k) => {
+      const leaves = [...mine.filter((l) => l.phase === p.key && l.solutions.length > 1), ...mine.filter((l) => l.phase === p.key && l.solutions.length === 1)];
+      if (!leaves.length) return;
+      const a = rad(-90 + 72 * k);
+      const px = sol.x + Math.cos(a) * RING_X, py = sol.y + Math.sin(a) * RING_Y;
+      const pn = add({ id: `${sol.id}/p-${p.key}`, kind: 'phase', sol, phase: p, phaseIndex: k, leaves, x: px, y: py, side: Math.cos(a) >= -1e-9 ? 1 : -1 });
+      phaseNodes[sol.id][p.key] = pn;
+      sol.seq.push(pn, ...leaves.map((l) => (leafNodes[l.id] = leafNodes[l.id] || add({ id: 'leaf/' + l.id, kind: 'leaf', leaf: l, x: sol.x, y: sol.y }))));
+    });
+  });
+  // every leaf has a node even if never reached through a phase above (defensive)
+  LEAVES.forEach((l) => { if (!leafNodes[l.id]) leafNodes[l.id] = add({ id: 'leaf/' + l.id, kind: 'leaf', leaf: l, x: 0, y: 0 }); });
+
+  // column position of a leaf inside a phase, for a given solution context
+  const colPos = (pn, leaf) => {
+    const n = pn.leaves.length, i = pn.leaves.indexOf(leaf);
+    const cols = n > 9 ? 2 : 1, rows = Math.ceil(n / cols);   // long phases use two columns
+    const c = Math.floor(i / rows), r = i % rows;
+    return cols === 1
+      ? { x: pn.sol.x + pn.side * COL_X, y: pn.y + (r - (rows - 1) / 2) * ROW }
+      : { x: pn.sol.x + pn.side * (COL2_X + c * 226), y: pn.y + (r - (rows - 1) / 2) * ROW };
+  };
+
+  /* ---------- DOM ---------- */
+  const mk = (tag, cls, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; };
+  const ACCENT_SHARED = '#8c877d';
+
+  nodes.forEach((n) => {
+    let el;
+    if (n.kind === 'root') {
+      el = mk('button', 'node node-root', '<img class="root-logo" src="img/atlassian.svg" alt="" width="52" height="52"><span class="node-title">Atlassian</span><span class="node-sub">best practices</span>');
+    } else if (n.kind === 'solution') {
+      el = mk('button', 'node node-solution',
+        `<img class="node-logo" src="${esc(n.sol.logo)}" alt="" width="40" height="40">` +
+        `<span class="node-text"><span class="node-title">${esc(n.sol.name)}</span><span class="node-sub">${esc(n.sol.subtitle)}</span>` +
+        `<span class="node-count">${n.sol.stepCount} practices</span>` +
+        (n.sol.dependsOn ? `<span class="node-dep">Requires ${esc(solById[n.sol.dependsOn].name)}</span>` : '') + '</span>');
+    } else if (n.kind === 'phase') {
+      el = mk('button', 'node node-phase', `<span class="phase-idx">${n.phaseIndex + 1}</span><span class="phase-text"><span class="phase-name">${esc(n.phase.name)}</span><span class="phase-count">${n.leaves.length} ${n.leaves.length === 1 ? 'practice' : 'practices'}</span></span>`);
+    } else {
+      const l = n.leaf;
+      const badge = l.shared
+        ? `<span class="badge-logos">${l.solutions.map((s) => `<img src="${esc(solById[s].logo)}" alt="" width="20" height="20">`).join('')}</span>`
+        : `<span class="step-num">${l.kind === 'reference' ? 'i' : ''}</span>`;
+      el = mk('button', 'node node-step' + (l.shared ? ' is-shared' : '') + (l.kind === 'reference' ? ' is-reference' : ''), `${badge}<span class="step-title">${esc(l.title)}</span>`);
+      el.title = l.title + (l.shared ? ' — shared by ' + l.solutions.map((s) => solById[s].name).join(', ') : '');
+      el.style.setProperty('--accent', l.shared ? ACCENT_SHARED : solById[l.solutions[0]].accent);
+    }
+    el.addEventListener('click', () => go(pathFor(n)));
+    if (n.sol) el.style.setProperty('--accent', n.sol.accent);
+    n.el = el;
+    place(n, n.x, n.y);
+    world.appendChild(el);
+  });
+
+  function place(n, x, y) { n.px = x; n.py = y; n.el.style.setProperty('--x', x + 'px'); n.el.style.setProperty('--y', y + 'px'); }
+
+  const ctxSol = (n) => (state.sol && (n.kind !== 'leaf' || n.leaf.solutions.includes(state.sol.id)) ? state.sol : n.kind === 'leaf' ? solById[n.leaf.solutions[0]] : n.sol);
+  function pathFor(n, sol) {
+    if (n.kind === 'root') return '/';
+    if (n.kind === 'solution') return '/' + n.sol.id;
+    if (n.kind === 'phase') return '/' + n.id;
+    return '/' + (sol || ctxSol(n)).id + '/' + n.leaf.id;
+  }
+
+  /* ---------- routing ---------- */
+  function parseHash() {
+    const m = /^#\/([a-z0-9]+)?(?:\/([a-z0-9-]+(?:\/[a-z0-9-]+)?))?/.exec(location.hash) || [];
+    const sol = solById[m[1]];
+    if (!sol) return { sol: null, node: root };
+    let seg = m[2] || '';
+    if (seg.includes('/')) seg = seg.split('/').pop();
+    let node = sol.node;
+    if (/^p-/.test(seg)) node = phaseNodes[sol.id][seg.slice(2)] || node;
+    else if (leafNodes[seg] && leafNodes[seg].leaf.solutions.includes(sol.id)) node = leafNodes[seg];
+    return { sol, node };
+  }
+  const go = (path) => { if (location.hash === '#' + path) render(); else location.hash = path; };
+  let state = { sol: null, node: root };
+  const parentOf = (n, sol) => (n.kind === 'leaf' ? phaseNodes[sol.id][n.leaf.phase] : n.kind === 'phase' ? sol.node : n.kind === 'solution' ? root : null);
+
+  /* ---------- render ---------- */
+  function drawLink(a, b, cls, accent) {
+    const p = document.createElementNS(NS, 'path');
+    const dx = b.px - a.px;
+    p.setAttribute('d', `M${a.px},${a.py} C${a.px + dx * 0.5},${a.py} ${b.px - dx * 0.5},${b.py} ${b.px},${b.py}`);
+    p.setAttribute('class', 'link ' + cls);
+    if (accent) p.style.setProperty('--accent', accent);
+    links.appendChild(p);
+    return p;
+  }
+
+  function render() {
+    state = parseHash();
+    const { sol, node } = state;
+    document.body.dataset.level = node.kind;
+    const trail = new Set();
+    if (sol) for (let n = node; n; n = parentOf(n, sol)) trail.add(n);
+    const activePhase = !sol ? null : node.kind === 'phase' ? node : node.kind === 'leaf' ? phaseNodes[sol.id][node.leaf.phase] : null;
+
+    nodes.forEach((n) => {
+      const el = n.el;
+      el.className = el.className.replace(/\bis-(active|dim|hidden|trail)\b/g, '').replace(/\s+/g, ' ').trim();
+      let cls = '', visible = true;
+      if (n.kind === 'phase') {
+        visible = !!sol && n.sol === sol;
+        if (!visible) cls = 'is-hidden'; else if (n === node) cls = 'is-active'; else if (trail.has(n)) cls = 'is-trail'; else if (node.kind !== 'solution') cls = 'is-dim';
+        if (visible) place(n, n.x, n.y); else place(n, n.sol.x, n.sol.y);
+      } else if (n.kind === 'leaf') {
+        visible = !!activePhase && n.leaf.phase === activePhase.phase.key && n.leaf.solutions.includes(sol.id);
+        if (!visible) {
+          cls = 'is-hidden';
+          const anchor = sol && n.leaf.solutions.includes(sol.id) ? phaseNodes[sol.id][n.leaf.phase] : null;
+          if (anchor) place(n, anchor.x, anchor.y);
+        } else {
+          const c = colPos(activePhase, n.leaf);
+          place(n, c.x, c.y);
+          n.el.classList.toggle('is-compact', activePhase.leaves.length > 9);
+          if (n === node) cls = 'is-active'; else if (node.kind === 'leaf') cls = 'is-dim';
+        }
+      } else if (n.kind === 'solution') {
+        if (sol && n.sol === sol) cls = node.kind === 'solution' ? 'is-active' : 'is-trail';
+        else if (sol) cls = 'is-dim';
+      } else if (sol) cls = 'is-dim';
+      if (cls) el.classList.add(cls);
+      const hidden = cls === 'is-hidden';
+      el.tabIndex = hidden ? -1 : 0;
+      el.setAttribute('aria-hidden', hidden);
+      if (n === node) el.setAttribute('aria-current', 'true'); else el.removeAttribute('aria-current');
+    });
+
+    // links are redrawn for what is currently visible
+    links.innerHTML = '';
+    if (!sol) SOLS.filter((s) => !s.dependsOn).forEach((s) => drawLink(root, s.node, 'link-root', null));
+    SOLS.filter((s) => s.dependsOn).forEach((s) => { const p = solById[s.dependsOn]; if (!sol || sol === s || sol === p) drawLink(p.node, s.node, 'link-dep' + (sol === s ? ' is-active' : ''), s.accent); });
+    if (sol) {
+      Object.values(phaseNodes[sol.id]).forEach((pn) => {
+        drawLink(sol.node, pn, 'link-phase' + (trail.has(pn) ? ' is-active' : ''), sol.accent);
+        if (pn === activePhase) pn.leaves.forEach((l) => drawLink(pn, leafNodes[l.id], 'link-leaf' + (l.shared ? ' link-shared' : '') + (leafNodes[l.id] === node ? ' is-active' : ''), sol.accent));
+      });
+    }
+
+    renderCrumbs(sol, node);
+    renderPanel(sol, node);
+    hint.textContent = node.kind === 'root' ? 'Select a solution to begin' : node.kind === 'solution' ? 'Select a phase' : node.kind === 'phase' ? 'Select a practice' : '';
+    hint.classList.toggle('show', node.kind === 'root' || node.kind === 'solution' || node.kind === 'phase');
+    document.title = (node.kind === 'root' ? '' : title(node) + ' · ') + 'Atlassian Best Practices';
+    camera();
+    panelScroll.scrollTop = 0;
+  }
+
+  const title = (n) => (n.kind === 'solution' ? n.sol.name : n.kind === 'phase' ? n.phase.name : n.leaf.title);
+  const short = (s, n = 30) => (s.length > n ? s.slice(0, n - 1) + '…' : s);
+
+  function renderCrumbs(sol, node) {
+    const parts = ['<a href="#/">Start</a>'];
+    if (sol) {
+      const chain = [];
+      for (let n = node; n; n = parentOf(n, sol)) if (n.kind !== 'root') chain.unshift(n);
+      chain.forEach((n, i) => {
+        const label = short(title(n));
+        parts.push(i === chain.length - 1 ? `<span aria-current="page">${esc(label)}</span>` : `<a href="#${pathFor(n, sol)}">${esc(label)}</a>`);
+      });
+    }
+    crumbs.innerHTML = parts.join('<i aria-hidden="true">/</i>');
+  }
+
+  /* ---------- side panel ---------- */
+  const names = (l) => l.solutions.map((s) => solById[s].name).join(' · ');
+  const itemLink = (l, sol) =>
+    `<li><a href="#/${sol.id}/${l.id}"><span class="num">${l.shared ? '⇄' : l.kind === 'reference' ? 'i' : '•'}</span><span>${esc(l.title)}</span></a></li>`;
+
+  function relatedList(l, sol) {
+    if (!l.related.length) return '';
+    return `<details class="fold"><summary><span>Related best practices</span><b class="count">${l.related.length}</b></summary><ul class="related">` + l.related.map((id) => {
+      const r = leafById[id];
+      const s = sol && r.solutions.includes(sol.id) ? sol : solById[r.solutions[0]];
+      return `<li><a href="#/${s.id}/${r.id}"><span class="rel-title">${esc(r.title)}</span><span class="rel-meta">${esc(names(r))} · ${esc(PHASES[phaseIdx[r.phase]].name)}</span></a></li>`;
+    }).join('') + '</ul></details>';
+  }
+
+  function renderPanel(sol, node) {
+    if (!sol) { panel.hidden = true; document.body.classList.remove('has-panel'); return; }
+    panel.hidden = false;
+    document.body.classList.add('has-panel');
+    panel.style.setProperty('--accent', sol.accent);
+    let html = '';
+
+    if (node.kind === 'solution') {
+      const groupsHtml = Object.values(phaseNodes[sol.id]).map((pn) =>
+        `<li class="phase-group"><a class="phase-link" href="#/${pn.id}"><span class="num">${pn.phaseIndex + 1}</span><span>${esc(pn.phase.name)}</span></a>` +
+        `<ul class="step-list">${pn.leaves.map((l) => itemLink(l, sol)).join('')}</ul></li>`).join('');
+      const dep = sol.dependsOn ? `<p class="dep-note">Depends on <a href="#/${sol.dependsOn}">${esc(solById[sol.dependsOn].name)}</a> for its core ITSM use: linking objects to requests, incidents, problems and changes.</p>` : '';
+      const kids = SOLS.filter((s) => s.dependsOn === sol.id).map((s) => `<a href="#/${s.id}">${esc(s.name)}</a>`);
+      const used = kids.length ? `<p class="dep-note">Works together with ${kids.join(', ')}, which depends on it.</p>` : '';
+      html = `<p class="eyebrow">Solution</p><h2 class="with-logo"><img src="${esc(sol.logo)}" alt="" width="36" height="36">${esc(sol.name)}</h2>` + dep + used +
+        `<div class="prose lead">${md(sol.intro)}</div>` +
+        `<h3 class="section-label">Implementation phases</h3><ol class="phase-list">${groupsHtml}</ol>` +
+        `<p class="legend"><span>⇄</span> shared with other solutions &nbsp; <span>i</span> reference</p>` +
+        refList(sol.refs, 'Product & framework sources') + refList(GENERAL, 'Foundations');
+    } else if (node.kind === 'phase') {
+      const p = node.phase;
+      html = `<p class="eyebrow">${esc(sol.name)} · Phase ${node.phaseIndex + 1} of 5</p><h2>${esc(p.name)}</h2>` +
+        (p.summary ? `<div class="prose lead"><p>${esc(p.summary)}</p></div>` : '') +
+        `<h3 class="section-label">Best practices in this phase</h3><ul class="step-list">${node.leaves.map((l) => itemLink(l, sol)).join('')}</ul>` +
+        refList(p.refs, 'Framework sources');
+    } else {
+      const l = node.leaf;
+      const shared = l.shared
+        ? `<p class="shared-note">Shared practice · ${l.solutions.map((s) => `<a href="#/${s}/${l.id}">${esc(solById[s].name)}</a>`).join(' · ')}</p>` : '';
+      html = `<p class="eyebrow">${esc(sol.name)} · ${esc(PHASES[phaseIdx[l.phase]].name)}${l.kind === 'reference' ? ' · Reference' : ''}</p><h2>${esc(l.title)}</h2>` + shared +
+        (l.why ? `<div class="why"><span>Why it matters</span>${l.why.split('\n').map((t) => `<p>${esc(t)}</p>`).join('')}</div>` : '') +
+        `<div class="prose">${md(l.body) || '<p>No further details.</p>'}</div>` + relatedList(l, sol) + refList(l.refs);
+    }
+    panelScroll.innerHTML = html;
+
+    const seq = sol.seq, idx = seq.indexOf(node);
+    const prev = seq[idx - 1], next = seq[idx + 1];
+    const lbl = (n) => esc(n.kind === 'solution' ? 'Overview' : short(title(n), 42));
+    panelNav.innerHTML =
+      (prev ? `<a class="btn ghost" href="#${pathFor(prev, sol)}"><span>← ${lbl(prev)}</span></a>` : `<a class="btn ghost" href="#/"><span>← All solutions</span></a>`) +
+      (next ? `<a class="btn primary" href="#${pathFor(next, sol)}"><span>${lbl(next)} →</span></a>` : `<a class="btn primary" href="#/${sol.id}"><span>Finish · overview →</span></a>`);
+  }
+
+  /* ---------- camera ---------- */
+  const isNarrow = () => innerWidth < 820;
+  function viewport() {
+    const W = innerWidth, H = innerHeight, top = 56, foot = 64; // foot: room for the hint line
+    if (!document.body.classList.contains('has-panel')) return { cx: W / 2, cy: top + (H - top - foot) / 2, w: W, h: H - top - foot };
+    if (isNarrow()) { const sheet = Math.round(H * 0.5); return { cx: W / 2, cy: top + (H - sheet - top) / 2, w: W, h: H - sheet - top }; }
+    const pw = Math.min(480, Math.round(W * 0.38));
+    return { cx: (W - pw) / 2, cy: top + (H - top - foot) / 2, w: W - pw, h: H - top - foot };
+  }
+  // scale so that every point in `pts` stays on screen while `node` is centred
+  const fitAround = (node, pts, v, max, min) => {
+    const dx = Math.max(...pts.map((o) => Math.abs(o.x - node.x)), 1) + 130;
+    const dy = Math.max(...pts.map((o) => Math.abs(o.y - node.y)), 1) + 50;
+    return Math.max(min, Math.min((v.w / 2) / dx, (v.h / 2) / dy, max));
+  };
+
+  function camera() {
+    const { sol, node } = state;
+    const v = viewport();
+    let fx = node.px, fy = node.py, s = 1;
+    if (node.kind === 'root') {
+      const xs = SOLS.map((d) => d.x), ys = SOLS.map((d) => d.y);
+      const minx = Math.min(...xs, 0) - 260, maxx = Math.max(...xs, 0) + 260, miny = Math.min(...ys, 0) - 140, maxy = Math.max(...ys, 0) + 140;
+      fx = (minx + maxx) / 2; fy = (miny + maxy) / 2;
+      s = Math.min(v.w / (maxx - minx), v.h / (maxy - miny), 1);
+    } else if (node.kind === 'solution') {
+      s = fitAround(node, Object.values(phaseNodes[sol.id]).map((p) => ({ x: p.x, y: p.y })), v, 1, 0.5);
+    } else if (node.kind === 'phase') {
+      s = fitAround(node, [...node.leaves.map((l) => colPos(node, l)), sol.node], v, 1, 0.5);
+    } else {
+      s = isNarrow() ? 0.85 : 1;
+    }
+    world.style.transform = `translate(${v.cx - fx * s}px, ${v.cy - fy * s}px) scale(${s})`;
+  }
+
+  /* ---------- keyboard ---------- */
+  addEventListener('keydown', (e) => {
+    if (e.altKey || e.ctrlKey || e.metaKey) return;
+    if (/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName)) return;
+    const { sol, node } = state;
+    if (!sol) return;
+    const i = sol.seq.indexOf(node);
+    if (e.key === 'ArrowRight' || e.key === 'j') { if (sol.seq[i + 1]) go(pathFor(sol.seq[i + 1], sol)); }
+    else if (e.key === 'ArrowLeft' || e.key === 'k') { if (sol.seq[i - 1]) go(pathFor(sol.seq[i - 1], sol)); }
+    else if (e.key === 'Escape') go(pathFor(parentOf(node, sol), sol));
+    else return;
+    e.preventDefault();
+  });
+
+  addEventListener('hashchange', render);
+  let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(camera, 80); });
+  document.body.classList.add('no-anim');
+  render();
+  requestAnimationFrame(() => requestAnimationFrame(() => document.body.classList.remove('no-anim')));
+})();

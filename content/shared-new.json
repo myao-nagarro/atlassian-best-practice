@@ -1,0 +1,20 @@
+[
+ {
+  "id": "asset-model",
+  "title": "Model Services and Assets in an Object Schema",
+  "phase": "planning",
+  "members": [
+   "jsm:4",
+   "assets:design-catalog-and-inventory-types"
+  ]
+ },
+ {
+  "id": "asset-data-sources",
+  "title": "Control Asset Data Sources and Reconciliation",
+  "phase": "execution",
+  "members": [
+   "jsm:govern-assets-data-sources-and-access",
+   "assets:reconcile-sources-with-data-manager"
+  ]
+ }
+]

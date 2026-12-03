@@ -1,0 +1,809 @@
+{
+ "solution": {
+  "refs": [
+   {
+    "title": "Human side of scaling Jira Software: governance and custom fields for admins",
+    "publisher": "Atlassian",
+    "type": "Atlassian docs",
+    "url": "https://www.atlassian.com/blog/jira/human-side-scaling-jira-software-governance-custom-fields-admins"
+   },
+   {
+    "title": "Jira Admin Tips (ebook)",
+    "publisher": "Atlassian",
+    "type": "Atlassian docs",
+    "url": "https://atlassian.com/dam/jcr:63b3766c-cfc2-48e6-8960-7836eb399083/Ebook-JiraAdminTips.pdf"
+   },
+   {
+    "title": "Jira Cloud Knowledge Base",
+    "publisher": "Atlassian",
+    "type": "Atlassian docs",
+    "url": "https://support.atlassian.com/jira/kb/"
+   }
+  ]
+ },
+ "enrich": {
+  "1": {
+   "why": "Clear ownership and governance before configuration is a recurring Atlassian theme for scaling Jira.",
+   "related": [
+    "jira:10",
+    "jira:govern-admin-access-and-changes",
+    "jira:15"
+   ],
+   "refs": [
+    {
+     "title": "Human side of scaling Jira Software: governance and custom fields for admins",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://www.atlassian.com/blog/jira/human-side-scaling-jira-software-governance-custom-fields-admins"
+    }
+   ]
+  },
+  "2": {
+   "addBody": "Review each template periodically and retire variants that no team uses.",
+   "why": "Atlassian provides templates for software and business teams so that spaces start from a consistent baseline.",
+   "related": [
+    "jira:1",
+    "jira:13",
+    "jira:12"
+   ],
+   "refs": [
+    {
+     "title": "Use Jira Cloud with other apps",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/jira-software-cloud/docs/use-jira-cloud-with-other-applications/"
+    },
+    {
+     "title": "Learn how Jira products work",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/jira-software-cloud/docs/learn-how-jira-products-work/"
+    }
+   ]
+  },
+  "3": {
+   "why": "Atlassian advises iterating workflows with their users and testing them before rollout.",
+   "related": [
+    "jira:9",
+    "jira:pilot-workflow-changes-safely",
+    "jira:define-done-together"
+   ],
+   "refs": [
+    {
+     "title": "Best practices for workflows in Jira",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/jira-software-cloud/docs/best-practices-for-workflows-in-jira"
+    },
+    {
+     "title": "What is a Jira Board?",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://www.atlassian.com/software/jira/guides/boards/overview"
+    }
+   ]
+  },
+  "4": {
+   "why": "Consistent issue types keep boards, filters and hierarchy predictable across spaces.",
+   "related": [
+    "jira:5",
+    "jira:3",
+    "jira:6"
+   ],
+   "refs": [
+    {
+     "title": "Jira Admin Tips (ebook)",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://atlassian.com/dam/jcr:63b3766c-cfc2-48e6-8960-7836eb399083/Ebook-JiraAdminTips.pdf"
+    },
+    {
+     "title": "Human side of scaling Jira Software: governance and custom fields for admins",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://www.atlassian.com/blog/jira/human-side-scaling-jira-software-governance-custom-fields-admins"
+    }
+   ]
+  },
+  "5": {
+   "why": "Hierarchy enables roadmaps and cross-team planning in plans.",
+   "related": [
+    "jira:14",
+    "jira:use-plans-for-cross-team-roadmaps",
+    "jira:4"
+   ],
+   "refs": [
+    {
+     "title": "Explore Jira Cloud plans",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/jira-cloud-administration/docs/explore-jira-cloud-plans/"
+    },
+    {
+     "title": "Planning tools in plans",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/jira-software-cloud/docs/planning-tools-in-advanced-roadmaps/"
+    }
+   ]
+  },
+  "6": {
+   "addBody": "When filters reference fields, use the field ID so renaming a field does not break queries.",
+   "why": "Atlassian notes that unmanaged custom fields add admin burden and can affect performance.",
+   "related": [
+    "jira:12",
+    "jira:write-resilient-jql-filters",
+    "jira:archive-stale-work-for-performance"
+   ],
+   "refs": [
+    {
+     "title": "Human side of scaling Jira Software: governance and custom fields for admins",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://www.atlassian.com/blog/jira/human-side-scaling-jira-software-governance-custom-fields-admins"
+    },
+    {
+     "title": "Best practices for issue archiving with Jira",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://www.atlassian.com/blog/jira-service-management/issue-archiving"
+    }
+   ]
+  },
+  "7": {
+   "why": "Components and labels support filtering and ownership; stable filters depend on consistent values.",
+   "related": [
+    "jira:13",
+    "jira:write-resilient-jql-filters",
+    "jira:4"
+   ],
+   "refs": [
+    {
+     "title": "Unlock Advanced Search with Jira Query Language (JQL)",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://www.atlassian.com/software/jira/guides/jql/overview"
+    },
+    {
+     "title": "What is a saved search?",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/jira-software-cloud/docs/what-is-a-saved-search/"
+    }
+   ]
+  },
+  "8": {
+   "why": "Saved filters feed dashboards and gadgets, so reporting depends on well-designed queries.",
+   "related": [
+    "jira:write-resilient-jql-filters",
+    "jira:run-team-health-checks",
+    "jira:9"
+   ],
+   "refs": [
+    {
+     "title": "Unlock Advanced Search with Jira Query Language (JQL)",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://www.atlassian.com/software/jira/guides/jql/overview"
+    },
+    {
+     "title": "What is a saved search?",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/jira-software-cloud/docs/what-is-a-saved-search/"
+    },
+    {
+     "title": "Estimate a work item",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/jira-software-cloud/docs/estimate-an-issue/"
+    }
+   ]
+  },
+  "9": {
+   "why": "Atlassian contrasts scrum boards (time-boxed) with kanban boards (flow and WIP limits).",
+   "related": [
+    "jira:3",
+    "jira:set-sprint-goals-and-protect-scope",
+    "jira:define-done-together"
+   ],
+   "refs": [
+    {
+     "title": "What is a Jira Board?",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://www.atlassian.com/software/jira/guides/boards/overview"
+    },
+    {
+     "title": "What is Kanban in Project Management?",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://www.atlassian.com/agile/kanban"
+    },
+    {
+     "title": "Comprehensive kanban tutorial with Jira",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://www.atlassian.com/agile/tutorials/how-to-do-kanban-with-jira"
+    }
+   ]
+  },
+  "10": {
+   "why": "Atlassian recommends group and role-based access and reserving global permissions for a few people.",
+   "related": [
+    "jira:govern-admin-access-and-changes",
+    "jira:1",
+    "jira:12"
+   ],
+   "refs": [
+    {
+     "title": "Types of permissions in Jira",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/jira-cloud-administration/docs/types-of-permissions-in-jira/"
+    },
+    {
+     "title": "What are Jira Permissions?",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://www.atlassian.com/software/jira/guides/permissions/overview"
+    }
+   ]
+  },
+  "11": {
+   "why": "Efficient triggers, narrow scope and early conditions keep rules reliable at scale.",
+   "related": [
+    "jira:optimize-automation-rules",
+    "jira:3",
+    "jira:15"
+   ],
+   "refs": [
+    {
+     "title": "Best practices for optimizing automation flows",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/cloud-automation/docs/best-practices-for-optimizing-automation-rules/"
+    }
+   ]
+  },
+  "12": {
+   "why": "Archiving finished work and auditing configuration keep the instance maintainable.",
+   "related": [
+    "jira:archive-stale-work-for-performance",
+    "jira:6",
+    "jira:govern-admin-access-and-changes"
+   ],
+   "refs": [
+    {
+     "title": "Best practices for issue archiving with Jira",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://www.atlassian.com/blog/jira-service-management/issue-archiving"
+    },
+    {
+     "title": "Bulk archive work items in Jira Cloud with Automation",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/jira/kb/bulk-archive-issues-in-jira-cloud/"
+    }
+   ]
+  },
+  "13": {
+   "why": "Consistent names and key formats make search, filters and development linking reliable.",
+   "related": [
+    "jira:write-resilient-jql-filters",
+    "jira:link-work-to-code-with-keys",
+    "jira:2"
+   ],
+   "refs": [
+    {
+     "title": "Saved Filters - Best practice for preventing broken queries",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/atlassian-cloud/kb/saved-filters-best-practice-for-preventing-broken-queries/"
+    },
+    {
+     "title": "Reference work items in your development spaces",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/jira-software-cloud/docs/reference-issues-in-your-development-work/"
+    }
+   ]
+  },
+  "14": {
+   "why": "Plans, shared cadence and common structures coordinate teams without unique per-team setups.",
+   "related": [
+    "jira:use-plans-for-cross-team-roadmaps",
+    "jira:plan-releases-with-versions",
+    "jira:5"
+   ],
+   "refs": [
+    {
+     "title": "Plan and view work across multiple spaces in a plan",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/jira-software-cloud/docs/plan-and-view-cross-project-work-with-advanced-roadmaps/"
+    },
+    {
+     "title": "Explore Jira Cloud plans",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/jira-cloud-administration/docs/explore-jira-cloud-plans/"
+    },
+    {
+     "title": "What is Agile Project Management?",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://www.atlassian.com/agile/project-management"
+    }
+   ]
+  },
+  "15": {
+   "why": "Development tool integrations link commits, branches and pull requests to work items.",
+   "related": [
+    "jira:link-work-to-code-with-keys",
+    "jira:11",
+    "jira:1"
+   ],
+   "refs": [
+    {
+     "title": "Integrate your work items and development tools",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/jira-software-cloud/docs/integrate-your-issues-and-development-tools/"
+    },
+    {
+     "title": "Link GitHub development information to Jira work items",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/jira-cloud-administration/docs/use-the-github-for-jira-app/"
+    },
+    {
+     "title": "Integrate Bitbucket with Jira",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/jira-cloud-administration/docs/integrate-bitbucket-with-jira/"
+    }
+   ]
+  }
+ },
+ "extras": {
+  "Recommended Enterprise Architecture": {
+   "why": "Atlassian documents Jira integrations with development tools and planning features that this architecture connects.",
+   "refs": [
+    {
+     "title": "Integrate your work items and development tools",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/jira-software-cloud/docs/integrate-your-issues-and-development-tools/"
+    },
+    {
+     "title": "Explore Jira Cloud plans",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/jira-cloud-administration/docs/explore-jira-cloud-plans/"
+    }
+   ]
+  },
+  "Common Mistakes to Avoid": {
+   "why": "Atlassian admin guidance warns about over-broad permissions, unmanaged fields and untested workflow changes.",
+   "refs": [
+    {
+     "title": "Human side of scaling Jira Software: governance and custom fields for admins",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://www.atlassian.com/blog/jira/human-side-scaling-jira-software-governance-custom-fields-admins"
+    },
+    {
+     "title": "Best practices for workflows in Jira",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/jira-software-cloud/docs/best-practices-for-workflows-in-jira"
+    },
+    {
+     "title": "How do I keep my organization secure?",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/security-and-access-policies/docs/how-to-keep-my-organization-secure/"
+    }
+   ]
+  },
+  "Key Success Factors": {
+   "why": "Governance, simplicity and regular reviews match Atlassian recommendations for scaling Jira.",
+   "refs": [
+    {
+     "title": "Human side of scaling Jira Software: governance and custom fields for admins",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://www.atlassian.com/blog/jira/human-side-scaling-jira-software-governance-custom-fields-admins"
+    }
+   ]
+  }
+ },
+ "new": [
+  {
+   "slug": "refine-the-backlog-continuously",
+   "title": "Refine the Backlog Continuously",
+   "phase": "planning",
+   "topic": "backlog",
+   "body": "Treat the backlog as a living, ordered list rather than a dumping ground.\n\n- Rank items by value so the top of the list is always ready for the next sprint\n- Refine a little every sprint instead of one large session\n- Keep upcoming items small enough to finish well inside a sprint\n- Add acceptance criteria and an estimate before an item is pulled in\n- Prune or close items that nobody will ever schedule\n\n### Healthy backlog traits (DEEP)\n\n```text\nDetailed appropriately | Emergent | Estimated | Prioritized\n```\n\nUse filters such as \"unestimated items near the top\" to spot gaps quickly.",
+   "why": "Atlassian describes refinement as ongoing review, ranking and editing so items are ready before planning; a ranked, estimated top of the backlog makes sprint planning short and predictable.",
+   "related": [
+    "jira:5",
+    "jira:9",
+    "jira:define-done-together"
+   ],
+   "refs": [
+    {
+     "title": "Use your scrum backlog",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/jira-software-cloud/docs/use-your-scrum-backlog/"
+    },
+    {
+     "title": "What is Backlog Refinement?",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://www.atlassian.com/agile/scrum/backlog-refinement"
+    },
+    {
+     "title": "Estimate a work item",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/jira-software-cloud/docs/estimate-an-issue/"
+    }
+   ]
+  },
+  {
+   "slug": "set-sprint-goals-and-protect-scope",
+   "title": "Set Sprint Goals, Protect Scope",
+   "phase": "execution",
+   "topic": "collaboration",
+   "body": "A sprint is a fixed time box with a single outcome the team commits to.\n\n- Write a sprint goal before selecting work\n- Pull items from a refined backlog only\n- Keep one active sprint per board unless parallel sprints are really needed\n- Return unfinished work to the backlog or next sprint instead of deleting it\n- Avoid adding unplanned work mid-sprint without removing something\n\n### Review at the end\n\n- Compare completed work with the goal, not only with the item count\n- Feed findings into the retrospective",
+   "why": "Atlassian frames sprints around a goal and a stable commitment; the Scrum Guide makes the Sprint Goal the anchor that keeps scope flexible but focus fixed.",
+   "related": [
+    "jira:9",
+    "jira:14",
+    "jira:refine-the-backlog-continuously"
+   ],
+   "refs": [
+    {
+     "title": "Sprints in Agile",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://www.atlassian.com/agile/tutorials/sprints"
+    },
+    {
+     "title": "The Scrum Guide",
+     "publisher": "Scrum.org / Scrum Guides",
+     "type": "Standard",
+     "url": "https://scrumguides.org/scrum-guide.html"
+    },
+    {
+     "title": "Use your scrum backlog",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/jira-software-cloud/docs/use-your-scrum-backlog/"
+    }
+   ]
+  },
+  {
+   "slug": "define-done-together",
+   "title": "Define Done Together",
+   "phase": "planning",
+   "topic": "workflows",
+   "body": "A shared Definition of Done makes the final workflow status mean the same thing for everyone.\n\n- Agree the criteria with developers, testers, product owner and stakeholders\n- Keep the list short, verifiable and visible on the board or in Confluence\n- Map it to workflow conditions or validators only where it is stable\n- Revisit it in retrospectives as the team matures\n\nExample criteria:\n\n```text\nCode reviewed | Tests passing | Documented | Deployed to staging\n```\n\nDifferent issue types may carry different criteria, but avoid one definition per person.",
+   "why": "Atlassian presents the Definition of Done as criteria the whole team agrees on and keeps as a living document; it prevents ambiguous Done columns and inconsistent reporting.",
+   "related": [
+    "jira:3",
+    "jira:9",
+    "jira:set-sprint-goals-and-protect-scope"
+   ],
+   "refs": [
+    {
+     "title": "What is the Definition of Done (DoD) in Agile?",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://www.atlassian.com/agile/project-management/definition-of-done"
+    },
+    {
+     "title": "The Scrum Guide",
+     "publisher": "Scrum.org / Scrum Guides",
+     "type": "Standard",
+     "url": "https://scrumguides.org/scrum-guide.html"
+    },
+    {
+     "title": "Best practices for workflows in Jira",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/jira-software-cloud/docs/best-practices-for-workflows-in-jira"
+    }
+   ]
+  },
+  {
+   "slug": "write-resilient-jql-filters",
+   "title": "Write Resilient JQL Filters",
+   "phase": "execution",
+   "topic": "search",
+   "body": "Saved filters feed boards, dashboards and gadgets, so a broken filter breaks reporting.\n\n- Reference projects, users and custom fields by ID rather than by name\n- Use parentheses to make AND/OR precedence explicit\n- Quote values with spaces or special characters\n- Share filters with groups or spaces, not only privately\n- Give filters an owner and a clear name\n\n### Example\n\n```text\ncf[10042] = \"Platform\" AND project = 10001 AND statusCategory != Done\n```\n\nReview shared filters during platform health checks and remove duplicates.",
+   "why": "Atlassian warns that renaming a project, user or field breaks name-based filters and recommends IDs; filters are a shared dependency of dashboards and boards.",
+   "related": [
+    "jira:8",
+    "jira:6",
+    "jira:13"
+   ],
+   "refs": [
+    {
+     "title": "Saved Filters - Best practice for preventing broken queries",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/atlassian-cloud/kb/saved-filters-best-practice-for-preventing-broken-queries/"
+    },
+    {
+     "title": "What is advanced search in Jira Cloud?",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/jira-software-cloud/docs/what-is-advanced-search-in-jira-cloud/"
+    },
+    {
+     "title": "What is a saved search?",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/jira-software-cloud/docs/what-is-a-saved-search/"
+    }
+   ]
+  },
+  {
+   "slug": "optimize-automation-rules",
+   "title": "Optimize Automation Rules for Scale",
+   "phase": "execution",
+   "topic": "automation",
+   "body": "Well-designed rules are cheaper to run and easier to maintain.\n\n- Plan the rule on paper before building it\n- Prefer specific triggers (for example a field value change) over broad \"work item updated\" triggers\n- Use conditions early to stop rules that do not apply\n- Limit scope to the spaces that need the rule instead of global scope\n- Do not use rules as batch processors for large volumes\n- Name rules clearly and assign an owner\n\nMonitor execution counts and limits, as broad triggers can hit throttling.",
+   "why": "Atlassian advises specific triggers, early conditions and narrow scope because inefficient flows consume execution quota and risk throttling.",
+   "related": [
+    "jira:11",
+    "jira:12",
+    "jira:govern-admin-access-and-changes"
+   ],
+   "refs": [
+    {
+     "title": "Best practices for optimizing automation flows",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/cloud-automation/docs/best-practices-for-optimizing-automation-rules/"
+    },
+    {
+     "title": "Jira Admin Tips (ebook)",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://atlassian.com/dam/jcr:63b3766c-cfc2-48e6-8960-7836eb399083/Ebook-JiraAdminTips.pdf"
+    }
+   ]
+  },
+  {
+   "slug": "pilot-workflow-changes-safely",
+   "title": "Pilot Workflow Changes Safely",
+   "phase": "execution",
+   "topic": "workflows",
+   "body": "Workflows are never perfect on the first attempt, so change them deliberately.\n\n- Involve the people who use the workflow before designing it\n- Test in a separate space, copy or sandbox before touching production\n- Prefer native conditions and validators over app-dependent rules that stop working if the app is removed\n- Order transition rules intentionally\n- Communicate changes and release related edits together\n- Review the workflow after a few sprints and refine\n\nRecord each change with its reason in the change log.",
+   "why": "Atlassian recommends treating a workflow as something refined over time, involving users and testing outside the live team space before rollout.",
+   "related": [
+    "jira:3",
+    "jira:1",
+    "jira:govern-admin-access-and-changes"
+   ],
+   "refs": [
+    {
+     "title": "Best practices for workflows in Jira",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/jira-software-cloud/docs/best-practices-for-workflows-in-jira"
+    },
+    {
+     "title": "Human side of scaling Jira Software: governance and custom fields for admins",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://www.atlassian.com/blog/jira/human-side-scaling-jira-software-governance-custom-fields-admins"
+    }
+   ]
+  },
+  {
+   "slug": "link-work-to-code-with-keys",
+   "title": "Link Work to Code Using Keys",
+   "phase": "execution",
+   "topic": "integration",
+   "body": "Connect Jira to Bitbucket or GitHub so delivery status updates itself.\n\n- Include the work item key (uppercase) in branch names, commits and pull request titles\n- Connect repositories at the site level and link them to spaces\n- Enable smart commits only where the team understands the commands\n- Show development information on boards and cards\n- Keep the default key format consistent across spaces\n\n```text\nfeature/ENG-123-login-timeout\nENG-123 #comment fixed timeout #time 1h\n```\n\nTraceability reduces manual status updates and supports release notes.",
+   "why": "Atlassian documents that keys in branches, commits and pull requests link development activity to work items, giving traceability without manual updates.",
+   "related": [
+    "jira:15",
+    "jira:11",
+    "jira:plan-releases-with-versions"
+   ],
+   "refs": [
+    {
+     "title": "Integrate your work items and development tools",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/jira-software-cloud/docs/integrate-your-issues-and-development-tools/"
+    },
+    {
+     "title": "Reference work items in your development spaces",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/jira-software-cloud/docs/reference-issues-in-your-development-work/"
+    },
+    {
+     "title": "Process work items with smart commits",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/jira-software-cloud/docs/process-issues-with-smart-commits/"
+    },
+    {
+     "title": "Link GitHub development information to Jira work items",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/jira-cloud-administration/docs/use-the-github-for-jira-app/"
+    }
+   ]
+  },
+  {
+   "slug": "plan-releases-with-versions",
+   "title": "Plan Releases with Versions",
+   "phase": "planning",
+   "topic": "lifecycle",
+   "body": "Use releases (fix versions) to show what ships and when.\n\n- Create versions with consistent names and dates\n- Assign the fix version during refinement, not at the end\n- Use cross-space releases when several teams deliver one outcome\n- Keep release notes tied to the versions' items\n- Release or archive versions once shipped\n\n| Scope | Use |\n|-------|-----|\n| Single space | One team's delivery |\n| Cross-space | Coordinated multi-team release |",
+   "why": "Atlassian maps plan releases to fix versions and supports cross-space releases, which lets several teams track one release consistently.",
+   "related": [
+    "jira:5",
+    "jira:14",
+    "jira:use-plans-for-cross-team-roadmaps"
+   ],
+   "refs": [
+    {
+     "title": "What are releases in your plan?",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/jira-software-cloud/docs/what-are-releases-in-advanced-roadmaps/"
+    },
+    {
+     "title": "Plan and view work across multiple spaces in a plan",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/jira-software-cloud/docs/plan-and-view-cross-project-work-with-advanced-roadmaps/"
+    }
+   ]
+  },
+  {
+   "slug": "use-plans-for-cross-team-roadmaps",
+   "title": "Use Plans for Cross-Team Roadmaps",
+   "phase": "planning",
+   "topic": "scale-performance",
+   "body": "When several teams share an outcome, plan them together instead of in spreadsheets.\n\n- Build a plan from shared filters or boards across spaces\n- Map dependencies explicitly between teams\n- Compare capacity (story points or hours) with scheduled work\n- Use scenarios to try changes without touching live data\n- Review the plan on a regular cadence with stakeholders\n\nNote: plans require a Premium or Enterprise subscription.",
+   "why": "Atlassian positions plans as cross-team planning of dates, capacity and dependencies on shared roadmaps, which supports the scaling advice in practice 14.",
+   "related": [
+    "jira:14",
+    "jira:5",
+    "jira:plan-releases-with-versions"
+   ],
+   "refs": [
+    {
+     "title": "Explore Jira Cloud plans",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/jira-cloud-administration/docs/explore-jira-cloud-plans/"
+    },
+    {
+     "title": "Plan and view work across multiple spaces in a plan",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/jira-software-cloud/docs/plan-and-view-cross-project-work-with-advanced-roadmaps/"
+    },
+    {
+     "title": "Planning tools in plans",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/jira-software-cloud/docs/planning-tools-in-advanced-roadmaps/"
+    }
+   ]
+  },
+  {
+   "slug": "govern-admin-access-and-changes",
+   "title": "Govern Admin Access and Changes",
+   "phase": "monitoring",
+   "topic": "security",
+   "body": "Configuration power should be rare and traceable.\n\n- Limit site and Jira administrators to a few trusted people\n- Grant access through groups and roles and review membership periodically\n- Check who can delete issues and change schemes\n- Review the audit log regularly for configuration changes\n- Use the permissions helper to troubleshoot before adding exceptions\n- Document change control for schemes, workflows and fields\n\nAvailable audit coverage depends on your plan.",
+   "why": "Atlassian security guidance says to audit access periodically and grant admin privileges only to those who need them; audit logs make configuration changes accountable.",
+   "related": [
+    "jira:1",
+    "jira:10",
+    "jira:3"
+   ],
+   "refs": [
+    {
+     "title": "How do I keep my organization secure?",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/security-and-access-policies/docs/how-to-keep-my-organization-secure/"
+    },
+    {
+     "title": "What are audit logs?",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/jira-service-management-cloud/docs/what-are-audit-logs/"
+    },
+    {
+     "title": "Types of permissions in Jira",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/jira-cloud-administration/docs/types-of-permissions-in-jira/"
+    },
+    {
+     "title": "Human side of scaling Jira Software: governance and custom fields for admins",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://www.atlassian.com/blog/jira/human-side-scaling-jira-software-governance-custom-fields-admins"
+    }
+   ]
+  },
+  {
+   "slug": "run-team-health-checks",
+   "title": "Run Team Health Checks",
+   "phase": "monitoring",
+   "topic": "training-adoption",
+   "body": "Metrics in Jira show output; health checks show why it changes.\n\n- Run a Health Monitor session periodically, especially when retrospectives feel stuck\n- Rate attributes with a simple green, yellow or red scale\n- Pick about three attributes to improve and assign owners\n- Track improvement actions as work items on the board\n- Compare results over time\n\nPair this with sprint reviews and velocity trends to discuss causes, not only numbers.",
+   "why": "Atlassian Team Playbook uses a short health check to surface team problems and drive a small improvement plan that ticket-level retrospectives often miss.",
+   "related": [
+    "jira:8",
+    "jira:14",
+    "jira:set-sprint-goals-and-protect-scope"
+   ],
+   "refs": [
+    {
+     "title": "Team Health Monitors for Building High-Performing Teams",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://www.atlassian.com/team-playbook/health-monitor"
+    },
+    {
+     "title": "What is Agile Project Management?",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://www.atlassian.com/agile/project-management"
+    }
+   ]
+  },
+  {
+   "slug": "archive-stale-work-for-performance",
+   "title": "Archive Stale Work for Performance",
+   "phase": "closure",
+   "topic": "scale-performance",
+   "body": "Archiving old work keeps searches quick and the instance tidy.\n\n- Define criteria for archiving issues and spaces (age, status, ownership)\n- Archive in batches using filters, automation or APIs within their limits\n- Remember archived items leave the search index\n- Review unused custom fields and broad contexts, which often hurt performance more than raw issue count\n- Schedule the review alongside quarterly health checks\n\nConfirm retention and compliance needs before archiving.",
+   "why": "Atlassian reports that archiving reduces index size and speeds search, and sizing guidance notes that custom fields strongly influence performance.",
+   "related": [
+    "jira:12",
+    "jira:6",
+    "jira:write-resilient-jql-filters"
+   ],
+   "refs": [
+    {
+     "title": "Best practices for issue archiving with Jira",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://www.atlassian.com/blog/jira-service-management/issue-archiving"
+    },
+    {
+     "title": "Bulk archive work items in Jira Cloud with Automation",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/jira/kb/bulk-archive-issues-in-jira-cloud/"
+    },
+    {
+     "title": "JQL fields",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/jira-software-cloud/docs/jql-fields/"
+    }
+   ]
+  }
+ ]
+}

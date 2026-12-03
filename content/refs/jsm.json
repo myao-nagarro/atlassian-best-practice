@@ -1,0 +1,829 @@
+{
+ "solution": {
+  "refs": [
+   {
+    "title": "Best practices for IT teams using Jira Service Management",
+    "publisher": "Atlassian",
+    "type": "Atlassian docs",
+    "url": "https://support.atlassian.com/jira-service-management-cloud/docs/best-practices-for-jira-service-management/"
+   },
+   {
+    "title": "Jira Service Management Cloud documentation",
+    "publisher": "Atlassian",
+    "type": "Atlassian docs",
+    "url": "https://support.atlassian.com/jira-service-management-cloud/resources/"
+   },
+   {
+    "title": "ITIL 4 Management Practices 2023",
+    "publisher": "PeopleCert",
+    "type": "ITIL",
+    "url": "https://www.peoplecert.org/news-and-announcements/2023/itil-4-management-practices-2023"
+   },
+   {
+    "title": "ISO/IEC 20000-1:2018 - Information technology — Service management — Part 1: Service management system requirements",
+    "publisher": "ISO",
+    "type": "ISO",
+    "url": "https://www.iso.org/standard/70636.html"
+   }
+  ]
+ },
+ "enrich": {
+  "1": {
+   "why": "Atlassian frames JSM around ITIL practices and a connected set of processes, so a service hierarchy comes before portal configuration. Starting from services gives incident, change and request data a common anchor.",
+   "related": [
+    "jsm:2",
+    "jsm:5",
+    "jsm:4",
+    "jsm:align-itil-and-iso-20000"
+   ],
+   "refs": [
+    {
+     "title": "Best practices for IT teams using Jira Service Management",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/jira-service-management-cloud/docs/best-practices-for-jira-service-management/"
+    },
+    {
+     "title": "ITIL 4 Management Practices 2023",
+     "publisher": "PeopleCert",
+     "type": "ITIL",
+     "url": "https://www.peoplecert.org/news-and-announcements/2023/itil-4-management-practices-2023"
+    },
+    {
+     "title": "Atlassian's guide to ITSM best practices",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://www.atlassian.com/whitepapers/complete-guide-itsm"
+    }
+   ]
+  },
+  "2": {
+   "why": "Atlassian guidance repeatedly assumes defined teams, escalation owners and on-call coverage. Unclear responsibilities cannot be fixed by workflow design.",
+   "related": [
+    "jsm:10",
+    "jsm:define-escalation-paths",
+    "jsm:plan-on-call-coverage"
+   ],
+   "refs": [
+    {
+     "title": "Best practices for managing escalations",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/jira-service-management-cloud/docs/best-practices-for-managing-escalations/"
+    },
+    {
+     "title": "Best practices for managing on-call schedules",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/jira-service-management-cloud/docs/best-practices-for-managing-on-call-schedules/"
+    },
+    {
+     "title": "Best practices for IT teams using Jira Service Management",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/jira-service-management-cloud/docs/best-practices-for-jira-service-management/"
+    }
+   ]
+  },
+  "3": {
+   "why": "Atlassian recommends starting from default ITIL-aligned workflows and adapting them gradually. Variation is better handled with request types, labels and automation than with extra workflows.",
+   "related": [
+    "jsm:8",
+    "jsm:5",
+    "jsm:match-change-rigor-to-risk"
+   ],
+   "refs": [
+    {
+     "title": "Best practices for IT teams using Jira Service Management",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/jira-service-management-cloud/docs/best-practices-for-jira-service-management/"
+    },
+    {
+     "title": "Best practices for problem management",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/jira-service-management-cloud/docs/best-practises-for-problem-management/"
+    },
+    {
+     "title": "Best practices for change management",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/jira-service-management-cloud/docs/best-practices-for-change-management/"
+    }
+   ]
+  },
+  "4": {
+   "why": "Assets schemas should be built around the objects you actually manage, with clear permissions and controlled imports. Starting small keeps the schema maintainable.",
+   "related": [
+    "jsm:1",
+    "jsm:10",
+    "jsm:govern-assets-data-sources-and-access"
+   ],
+   "refs": [
+    {
+     "title": "Building an object schema for IT Asset Management (ITAM)",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/assets/docs/building-an-object-schema-for-it-assets-management-itam/"
+    },
+    {
+     "title": "Import your data into Assets",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/assets/docs/import-your-data-into-assets/"
+    },
+    {
+     "title": "Allow other schemas to reference objects from a schema",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/assets/docs/allow-other-schemas-to-reference-objects-from-a-schema/"
+    }
+   ]
+  },
+  "5": {
+   "why": "Request types and tailored forms collect the needed details at intake and reduce back-and-forth. Atlassian also advises using request types to drive queues and routing.",
+   "related": [
+    "jsm:1",
+    "jsm:9",
+    "jsm:7"
+   ],
+   "refs": [
+    {
+     "title": "Best practices for serving external customers",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/jira-service-management-cloud/docs/best-practices-for-serving-external-customers/"
+    },
+    {
+     "title": "Best practices for managing queues at scale",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/jira-service-management-cloud/docs/best-practices-for-managing-queues-at-scale/"
+    },
+    {
+     "title": "Best practices for IT teams using Jira Service Management",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/jira-service-management-cloud/docs/best-practices-for-jira-service-management/"
+    }
+   ]
+  },
+  "6": {
+   "why": "SLAs and escalation rules work together: Atlassian suggests SLAs or automation that notify the escalation owner. Fewer, clearer SLAs make breach handling simple to act on.",
+   "related": [
+    "jsm:7",
+    "jsm:define-escalation-paths",
+    "jsm:12"
+   ],
+   "refs": [
+    {
+     "title": "Best practices for managing escalations",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/jira-service-management-cloud/docs/best-practices-for-managing-escalations/"
+    },
+    {
+     "title": "Best practices for managing queues at scale",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/jira-service-management-cloud/docs/best-practices-for-managing-queues-at-scale/"
+    },
+    {
+     "title": "Best practices for IT teams using Jira Service Management",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/jira-service-management-cloud/docs/best-practices-for-jira-service-management/"
+    }
+   ]
+  },
+  "7": {
+   "why": "Atlassian advises several simple, personalized queues over one complex queue, with limited result sets and priority groups when teams share a project. This directly supports agent productivity.",
+   "related": [
+    "jsm:5",
+    "jsm:6",
+    "jsm:tune-automation-for-performance"
+   ],
+   "refs": [
+    {
+     "title": "Best practices for managing queues at scale",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/jira-service-management-cloud/docs/best-practices-for-managing-queues-at-scale/"
+    },
+    {
+     "title": "Use queues to triage requests for your agents",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/jira-service-management-cloud/docs/triage-customer-requests-for-your-agents-with-queues/"
+    },
+    {
+     "title": "Prioritize your queues using groups",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/jira-service-management-cloud/docs/prioritize-your-queues-by-using-groups/"
+    }
+   ],
+   "addBody": "### Scale tips\n- Limit queues to recent items (for example the last 14 days).\n- Use request types, components or labels set by automation instead of keyword queues.\n- Group queues by priority when several teams share a project."
+  },
+  "8": {
+   "why": "Atlassian documents automation for priority assignment, standard change approval and escalation, but also warns about rule load. Automate stable processes and monitor rule performance.",
+   "related": [
+    "jsm:3",
+    "jsm:tune-automation-for-performance",
+    "jsm:match-change-rigor-to-risk"
+   ],
+   "refs": [
+    {
+     "title": "Best practices for automatically prioritizing requests",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/jira-service-management-cloud/docs/automatically-prioritize-incident-requests/"
+    },
+    {
+     "title": "How to Optimize Automation in Jira Cloud for Improved Efficiency",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/jira/kb/how-to-optimize-automation-in-jira-cloud-for-improved-efficiency/"
+    },
+    {
+     "title": "Best practices for change management",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/jira-service-management-cloud/docs/best-practices-for-change-management/"
+    }
+   ]
+  },
+  "9": {
+   "why": "Atlassian stresses self-service with a customer service space, focused request types and a knowledge base. A simple portal reduces effort for requesters and agents.",
+   "related": [
+    "jsm:5",
+    "jsm:curate-knowledge-for-self-service",
+    "jsm:tune-customer-notifications"
+   ],
+   "refs": [
+    {
+     "title": "Best practices for serving external customers",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/jira-service-management-cloud/docs/best-practices-for-serving-external-customers/"
+    },
+    {
+     "title": "About the virtual service agent",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/jira-service-management-cloud/docs/about-the-virtual-agent/"
+    },
+    {
+     "title": "Best practices for configuring your customer notifications",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/jira-service-management-cloud/docs/best-practices-for-configuring-your-customer-notifications/"
+    }
+   ]
+  },
+  "10": {
+   "why": "Governance covers who may change workflows, schemas and automations. Atlassian documentation ties schema permissions, project roles and access control to named owners.",
+   "related": [
+    "jsm:2",
+    "jsm:11",
+    "jsm:govern-assets-data-sources-and-access",
+    "jsm:secure-customer-access-and-intake"
+   ],
+   "refs": [
+    {
+     "title": "How to Manage Access to Jira Service Management Projects and Requests",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/jira/kb/manage-access-jira-service-management-projects-requests/"
+    },
+    {
+     "title": "Building an object schema for IT Asset Management (ITAM)",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/assets/docs/building-an-object-schema-for-it-assets-management-itam/"
+    },
+    {
+     "title": "Atlassian's guide to ITSM best practices",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://www.atlassian.com/whitepapers/complete-guide-itsm"
+    }
+   ]
+  },
+  "11": {
+   "why": "Atlassian advises a separate customer-facing space for external customers and careful access control. Segregation should follow contractual or security needs, not departmental structure.",
+   "related": [
+    "jsm:10",
+    "jsm:secure-customer-access-and-intake",
+    "jsm:2"
+   ],
+   "refs": [
+    {
+     "title": "Best practices for serving external customers",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/jira-service-management-cloud/docs/best-practices-for-serving-external-customers/"
+    },
+    {
+     "title": "How to Manage Access to Jira Service Management Projects and Requests",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/jira/kb/manage-access-jira-service-management-projects-requests/"
+    },
+    {
+     "title": "Best practices for IT teams using Jira Service Management",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/jira-service-management-cloud/docs/best-practices-for-jira-service-management/"
+    }
+   ]
+  },
+  "12": {
+   "why": "Atlassian ties queues, SLAs, incident and change data back into improvement, for example using incident data to tune change risk. Reporting should serve those decisions.",
+   "related": [
+    "jsm:6",
+    "jsm:run-blameless-post-incident-reviews",
+    "jsm:match-change-rigor-to-risk"
+   ],
+   "refs": [
+    {
+     "title": "10 IT Change Management Best Practices",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://www.atlassian.com/itsm/change-management/best-practices"
+    },
+    {
+     "title": "Best practices for problem management",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/jira-service-management-cloud/docs/best-practises-for-problem-management/"
+    },
+    {
+     "title": "How to use modern incident management",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/jira-service-management-cloud/docs/learn-how-to-use-modern-incident-management/"
+    }
+   ],
+   "addBody": "### Feed reviews with data\n- Use incident trends to decide which changes need more scrutiny.\n- Track problem records to show whether improvements are delivered."
+  }
+ },
+ "extras": {
+  "Recommended Enterprise Architecture": {
+   "why": "Atlassian presents JSM as connected workflows for requests, incidents, problems, changes, assets and knowledge, which this architecture mirrors.",
+   "refs": [
+    {
+     "title": "Best practices for IT teams using Jira Service Management",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/jira-service-management-cloud/docs/best-practices-for-jira-service-management/"
+    },
+    {
+     "title": "Atlassian's guide to ITSM best practices",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://www.atlassian.com/whitepapers/complete-guide-itsm"
+    }
+   ]
+  },
+  "Common Mistakes to Avoid": {
+   "why": "Atlassian cautions that recommendations are starting points and that queues, escalations and automation grow unmanageable without design and review.",
+   "refs": [
+    {
+     "title": "Best practices for managing queues at scale",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/jira-service-management-cloud/docs/best-practices-for-managing-queues-at-scale/"
+    },
+    {
+     "title": "Best practices for managing escalations",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/jira-service-management-cloud/docs/best-practices-for-managing-escalations/"
+    },
+    {
+     "title": "How to Optimize Automation in Jira Cloud for Improved Efficiency",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/jira/kb/how-to-optimize-automation-in-jira-cloud-for-improved-efficiency/"
+    }
+   ]
+  },
+  "Key Priorities for a Multi-Department Service Provider": {
+   "why": "Atlassian guidance for external customers and ITIL-based practices supports prioritizing catalog, access segregation and governance early.",
+   "refs": [
+    {
+     "title": "Best practices for serving external customers",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/jira-service-management-cloud/docs/best-practices-for-serving-external-customers/"
+    },
+    {
+     "title": "How to Manage Access to Jira Service Management Projects and Requests",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/jira/kb/manage-access-jira-service-management-projects-requests/"
+    },
+    {
+     "title": "Building an object schema for IT Asset Management (ITAM)",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/assets/docs/building-an-object-schema-for-it-assets-management-itam/"
+    }
+   ]
+  }
+ },
+ "new": [
+  {
+   "slug": "align-itil-and-iso-20000",
+   "title": "Align Practices with ITIL and ISO",
+   "phase": "initiation",
+   "topic": "governance",
+   "body": "Atlassian positions JSM as an ITIL-based platform and presents its workflows as a starting point, not a fixed rulebook. Decide up front which framework your organization reports against.\n\n- Map each JSM capability (requests, incidents, problems, changes, assets, knowledge) to an ITIL 4 practice.\n- Name an owner per practice and record who approves deviations.\n- If certification is planned, use ISO/IEC 20000-1 requirements for planning, operation and improvement as the audit baseline.\n- Treat tool defaults as a draft and adapt them to your risk and maturity.\n\n| Framework | Use in JSM |\n|---|---|\n| ITIL 4 | Practice vocabulary and process design |\n| ISO/IEC 20000-1 | Service management system requirements |",
+   "why": "Atlassian bases JSM on ITIL and expects adaptation. ISO/IEC 20000-1 sets the requirements an organization must meet to run and improve a service management system.",
+   "related": [
+    "jsm:1",
+    "jsm:2",
+    "jsm:10"
+   ],
+   "refs": [
+    {
+     "title": "Best practices for IT teams using Jira Service Management",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/jira-service-management-cloud/docs/best-practices-for-jira-service-management/"
+    },
+    {
+     "title": "ITIL 4 Management Practices 2023",
+     "publisher": "PeopleCert",
+     "type": "ITIL",
+     "url": "https://www.peoplecert.org/news-and-announcements/2023/itil-4-management-practices-2023"
+    },
+    {
+     "title": "ISO/IEC 20000-1:2018 - Information technology — Service management — Part 1: Service management system requirements",
+     "publisher": "ISO",
+     "type": "ISO",
+     "url": "https://www.iso.org/standard/70636.html"
+    }
+   ]
+  },
+  {
+   "slug": "define-major-incident-criteria",
+   "title": "Define Major Incident Criteria Early",
+   "phase": "planning",
+   "topic": "incident-management",
+   "body": "Atlassian describes major incidents as disruptions to core business operations that need an urgent, often all-hands response. Each organization sets its own threshold before the first outage.\n\n- Define the trigger, for example a critical service down or a set number of users affected.\n- Assign roles: incident manager, communications lead and responders.\n- Prepare communication templates and a status channel for stakeholders.\n- Link related customer requests to the major incident so updates reach everyone.\n- Rehearse with drills.\n\nCheck your plan tier: advanced incident features such as major incidents and post-incident reviews are available on higher plans.",
+   "why": "Atlassian says each organization defines its own major incident threshold and recommends templates and rehearsal. Agreed criteria prevent debate during an outage.",
+   "related": [
+    "jsm:2",
+    "jsm:6",
+    "jsm:plan-on-call-coverage"
+   ],
+   "refs": [
+    {
+     "title": "What are major incidents?",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/jira-service-management-cloud/docs/what-are-major-incidents/"
+    },
+    {
+     "title": "Incidents",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/jira-service-management-cloud/docs/incidents/"
+    },
+    {
+     "title": "How to use modern incident management",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/jira-service-management-cloud/docs/learn-how-to-use-modern-incident-management/"
+    }
+   ]
+  },
+  {
+   "slug": "run-blameless-post-incident-reviews",
+   "title": "Run Blameless Post-Incident Reviews",
+   "phase": "closure",
+   "topic": "lessons-learned",
+   "body": "A review turns an incident into lasting improvement. Atlassian recommends blameless analysis and tracking follow-up through problem records.\n\n- Hold a review for every major incident, soon after resolution.\n- Consider all contributing factors, not only the immediate cause.\n- Record the timeline, impact and decisions made.\n- Create follow-up actions with owners and due dates.\n- Link actions to a problem record so progress and delivery of improvements can be measured.\n- Store lessons in the knowledge base for future responders.",
+   "why": "Atlassian notes a problem record lets teams track a review and measure whether service improvements are delivered. Blameless analysis surfaces systemic causes.",
+   "related": [
+    "jsm:12",
+    "jsm:manage-problems-and-known-errors",
+    "jsm:define-major-incident-criteria"
+   ],
+   "refs": [
+    {
+     "title": "Best practices for problem management",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/jira-service-management-cloud/docs/best-practises-for-problem-management/"
+    },
+    {
+     "title": "How to use modern incident management",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/jira-service-management-cloud/docs/learn-how-to-use-modern-incident-management/"
+    },
+    {
+     "title": "What are major incidents?",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/jira-service-management-cloud/docs/what-are-major-incidents/"
+    }
+   ]
+  },
+  {
+   "slug": "manage-problems-and-known-errors",
+   "title": "Manage Problems and Known Errors",
+   "phase": "execution",
+   "topic": "problem-management",
+   "body": "Problem management reduces recurrence by finding root causes rather than repeatedly closing the same incidents. Start from the default process and adapt it.\n\n- Prioritize problems affecting mission-critical services.\n- Follow the stages: detect, investigate, record a known error with a workaround, then resolve and close.\n- Link incidents to the problem so impact is visible.\n- Publish workarounds to agents, for example in a restricted knowledge space.\n- Keep root cause analysis broad and blameless.",
+   "why": "Atlassian defines a known error as a problem with a documented root cause and workaround, and recommends focusing first on critical services. Linked incidents show true impact.",
+   "related": [
+    "jsm:3",
+    "jsm:run-blameless-post-incident-reviews",
+    "jsm:curate-knowledge-for-self-service"
+   ],
+   "refs": [
+    {
+     "title": "Best practices for problem management",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/jira-service-management-cloud/docs/best-practises-for-problem-management/"
+    },
+    {
+     "title": "Incident Management and AIOps Guide",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://www.atlassian.com/collections/service/guides/incident-management-aiops"
+    },
+    {
+     "title": "Incidents",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/jira-service-management-cloud/docs/incidents/"
+    }
+   ]
+  },
+  {
+   "slug": "match-change-rigor-to-risk",
+   "title": "Match Change Rigor to Risk",
+   "phase": "planning",
+   "topic": "change-management",
+   "body": "Not every change deserves the same scrutiny. Atlassian advises understanding your risk tolerance and using incident data to decide where to focus.\n\n- Separate standard, normal and emergency changes.\n- Auto-approve proven standard changes with automation.\n- Use CAB or approver steps only for higher-risk normal changes.\n- Set time limits for reviews and send reviewer reminders.\n- Use the change calendar to avoid conflicts between scheduled changes.\n- Review trends and expand pre-approvals as confidence grows.\n\nSome change capabilities depend on plan tier.",
+   "why": "Atlassian recommends matching rigor to risk, using data and pre-approvals to speed low-risk changes without raising failure rates.",
+   "related": [
+    "jsm:8",
+    "jsm:3",
+    "jsm:12"
+   ],
+   "refs": [
+    {
+     "title": "Best practices for change management",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/jira-service-management-cloud/docs/best-practices-for-change-management/"
+    },
+    {
+     "title": "10 IT Change Management Best Practices",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://www.atlassian.com/itsm/change-management/best-practices"
+    },
+    {
+     "title": "ITIL 4 Practice Certifications",
+     "publisher": "PeopleCert",
+     "type": "ITIL",
+     "url": "https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1"
+    }
+   ]
+  },
+  {
+   "slug": "define-escalation-paths",
+   "title": "Define Explicit Escalation Paths",
+   "phase": "planning",
+   "topic": "operating-model",
+   "body": "Escalation should be a designed route, not an ad hoc message. Atlassian describes several mechanisms; pick one and apply it consistently.\n\n- Use an escalation field or label feeding a dedicated queue.\n- Add an Escalated status, or tier-specific statuses such as Escalated to Tier 2.\n- Notify the escalation owner through SLAs or automation.\n- Link work items for development teams rather than reassigning the request.\n- Document tier ownership in the RACI.",
+   "why": "Atlassian lists field, status, SLA and automation options for escalation. Choosing one pattern keeps queues, reporting and ownership consistent.",
+   "related": [
+    "jsm:2",
+    "jsm:6",
+    "jsm:7"
+   ],
+   "refs": [
+    {
+     "title": "Best practices for managing escalations",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/jira-service-management-cloud/docs/best-practices-for-managing-escalations/"
+    },
+    {
+     "title": "Best practices for managing queues at scale",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/jira-service-management-cloud/docs/best-practices-for-managing-queues-at-scale/"
+    },
+    {
+     "title": "Best practices for IT teams using Jira Service Management",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/jira-service-management-cloud/docs/best-practices-for-jira-service-management/"
+    }
+   ]
+  },
+  {
+   "slug": "plan-on-call-coverage",
+   "title": "Plan On-Call Coverage Deliberately",
+   "phase": "planning",
+   "topic": "operating-model",
+   "body": "Reliable incident response depends on knowing who is reachable. Atlassian offers guidance on structuring on-call teams and schedules.\n\n- Create a separate team for each operational unit.\n- Organize schedules by time zone or region for follow-the-sun coverage.\n- Use a \"No one\" participant for periods without required coverage.\n- Use overrides for temporary replacements instead of editing the base rotation.\n- Connect escalation of serious incidents to the on-call tool so responders are alerted.",
+   "why": "Atlassian recommends team-per-unit schedules, regional rotations and overrides. This keeps coverage accurate and reduces missed alerts.",
+   "related": [
+    "jsm:2",
+    "jsm:define-major-incident-criteria",
+    "jsm:define-escalation-paths"
+   ],
+   "refs": [
+    {
+     "title": "Best practices for managing on-call schedules",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/jira-service-management-cloud/docs/best-practices-for-managing-on-call-schedules/"
+    },
+    {
+     "title": "Escalate an incident to Opsgenie",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/jira-service-management-cloud/docs/escalate-an-incident/"
+    },
+    {
+     "title": "How to use modern incident management",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/jira-service-management-cloud/docs/learn-how-to-use-modern-incident-management/"
+    }
+   ]
+  },
+  {
+   "slug": "tune-customer-notifications",
+   "title": "Tune Customer Notifications",
+   "phase": "execution",
+   "topic": "templates",
+   "body": "Notifications are part of the customer experience and can create noise or compliance risk if left at defaults.\n\n- Customize templates with clear public-comment wording and a privacy footer.\n- Remember customers are notified only when the request has a request type and they are reporter, participant, organization member or approver.\n- Enable safe notification settings where sensitive data must not appear in email.\n- Review the notification log and suppressed addresses when delivery fails.\n- Keep internal and customer messages distinct.",
+   "why": "Atlassian documents who receives which notification and how to adapt templates and compliance settings. Deliberate configuration avoids confusion and data leakage.",
+   "related": [
+    "jsm:9",
+    "jsm:secure-customer-access-and-intake",
+    "jsm:5"
+   ],
+   "refs": [
+    {
+     "title": "Best practices for configuring your customer notifications",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/jira-service-management-cloud/docs/best-practices-for-configuring-your-customer-notifications/"
+    },
+    {
+     "title": "What notifications do my customers and team receive?",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/jira-service-management-cloud/docs/what-notifications-do-my-customers-and-service-desk-team-receive/"
+    },
+    {
+     "title": "Best practices for serving external customers",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/jira-service-management-cloud/docs/best-practices-for-serving-external-customers/"
+    }
+   ]
+  },
+  {
+   "slug": "secure-customer-access-and-intake",
+   "title": "Secure Customer Access and Intake",
+   "phase": "execution",
+   "topic": "security",
+   "body": "Opening a portal to customers needs deliberate access settings. Atlassian guidance covers who can raise, view and share requests.\n\n- Require accounts on your site rather than open sign-up where practical.\n- Use a dedicated intake email domain, filtering automatic sender names.\n- Include the reporter and the customer portal access group in issue security levels, or customers cannot see their requests.\n- Limit who can add participants, and use organizations for sharing.\n- Review customer permissions per project.",
+   "why": "Atlassian advises restricting sign-up, filtering intake email and aligning security levels with customer groups. This prevents spam and accidental exposure.",
+   "related": [
+    "jsm:11",
+    "jsm:10",
+    "jsm:tune-customer-notifications"
+   ],
+   "refs": [
+    {
+     "title": "How to Manage Access to Jira Service Management Projects and Requests",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/jira/kb/manage-access-jira-service-management-projects-requests/"
+    },
+    {
+     "title": "Best practices for serving external customers",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/jira-service-management-cloud/docs/best-practices-for-serving-external-customers/"
+    },
+    {
+     "title": "Best practices for IT teams using Jira Service Management",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/jira-service-management-cloud/docs/best-practices-for-jira-service-management/"
+    }
+   ]
+  },
+  {
+   "slug": "curate-knowledge-for-self-service",
+   "title": "Curate Knowledge for Self-Service and AI",
+   "phase": "execution",
+   "topic": "knowledge-base",
+   "body": "Knowledge deflects requests only when it is findable and current. Atlassian notes the virtual service agent depends on knowledge base accuracy.\n\n- Link a Confluence space and keep it visible to all logged-in users.\n- Write articles in plain text; AI answers do not read images and handle tables poorly.\n- Create articles from resolved requests and review them regularly.\n- Define intents for frequent problems such as VPN or software access.\n- Offer an easy path to a human agent.",
+   "why": "Atlassian states AI answers rely on knowledge base quality and format. Current, well-structured articles improve deflection.",
+   "related": [
+    "jsm:9",
+    "jsm:manage-problems-and-known-errors",
+    "jsm:5"
+   ],
+   "refs": [
+    {
+     "title": "About the virtual service agent",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/jira-service-management-cloud/docs/about-the-virtual-agent/"
+    },
+    {
+     "title": "Create knowledge for request resolver",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/jira-service-management-cloud/docs/create-knowledge-for-request-resolver/"
+    }
+   ]
+  },
+  {
+   "slug": "govern-assets-data-sources-and-access",
+   "title": "Control Assets Data Sources and Access",
+   "phase": "execution",
+   "topic": "integration",
+   "body": "A trusted asset repository needs controlled inputs and permissions. Atlassian documents imports, schema permissions and cross-schema references.\n\n- Choose an authoritative source per object type and import from it (CSV, JSON, discovery tools) on a schedule.\n- Set permissions per schema; restrict schema management to a small group.\n- Allow cross-schema references only where needed.\n- Build ITAM schemas around lifecycle: status, owner, location and assignment.\n- Cleanse data before merging sources.",
+   "why": "Atlassian provides per-schema permissions and several import paths. Defining sources and access early keeps data trusted.",
+   "related": [
+    "jsm:4",
+    "jsm:10",
+    "jsm:1"
+   ],
+   "refs": [
+    {
+     "title": "Building an object schema for IT Asset Management (ITAM)",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/assets/docs/building-an-object-schema-for-it-assets-management-itam/"
+    },
+    {
+     "title": "Import your data into Assets",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/assets/docs/import-your-data-into-assets/"
+    },
+    {
+     "title": "Allow other schemas to reference objects from a schema",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/assets/docs/allow-other-schemas-to-reference-objects-from-a-schema/"
+    }
+   ]
+  },
+  {
+   "slug": "tune-automation-for-performance",
+   "title": "Tune Automation for Performance",
+   "phase": "monitoring",
+   "topic": "scale-performance",
+   "body": "Aggressive automation needs oversight. Atlassian advises keeping rule load manageable as volume grows.\n\n- Review the automation audit log regularly for slow or failing rules.\n- Stagger scheduled rules with CRON expressions to avoid peak load.\n- Combine or trim overlapping rules.\n- Use workflow post functions when the action belongs to a transition.\n- Name rules and assign an owner for each.",
+   "why": "Atlassian suggests staggering rules, auditing logs and using post functions to improve efficiency. Monitoring prevents automation from degrading the site.",
+   "related": [
+    "jsm:8",
+    "jsm:10",
+    "jsm:7"
+   ],
+   "refs": [
+    {
+     "title": "How to Optimize Automation in Jira Cloud for Improved Efficiency",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/jira/kb/how-to-optimize-automation-in-jira-cloud-for-improved-efficiency/"
+    },
+    {
+     "title": "Best practices for automatically prioritizing requests",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/jira-service-management-cloud/docs/automatically-prioritize-incident-requests/"
+    },
+    {
+     "title": "Best practices for change management",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/jira-service-management-cloud/docs/best-practices-for-change-management/"
+    }
+   ]
+  }
+ ]
+}

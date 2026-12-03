@@ -1,0 +1,4086 @@
+window.BP_DATA = {
+ "phases": [
+  {
+   "key": "initiation",
+   "name": "Initiation",
+   "pmi": "Initiating",
+   "summary": "Initiation authorizes the work and decides whether it is worth doing. For an Atlassian rollout this means defining the operating model, governance, ownership and admin roles before configuring anything.",
+   "refs": [
+    {
+     "title": "The 5 Project Management Phases",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://www.atlassian.com/work-management/project-management/phases"
+    },
+    {
+     "title": "Project Management Skills for Life",
+     "publisher": "PMI",
+     "type": "PMI",
+     "url": "https://www.pmi.org/-/media/pmi/documents/public/pdf/pmief/skills-for-life-english.pdf"
+    },
+    {
+     "title": "The human side to scaling Jira: governance, change control, and more",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://www.atlassian.com/blog/jira/human-side-scaling-jira-software-governance-custom-fields-admins"
+    }
+   ]
+  },
+  {
+   "key": "planning",
+   "name": "Planning",
+   "pmi": "Planning",
+   "summary": "Planning defines scope and a course of action in more detail. For Atlassian tools this covers workflow, scheme and field design, service catalog and request types, naming conventions and information architecture.",
+   "refs": [
+    {
+     "title": "Best practices for creating workflows in Jira",
+     "publisher": "Atlassian Learning",
+     "type": "Atlassian docs",
+     "url": "https://community.atlassian.com/learning/lesson/jira-workflow-best-practices"
+    },
+    {
+     "title": "Streamline Jira administration with effective governance",
+     "publisher": "Atlassian Learning",
+     "type": "Atlassian docs",
+     "url": "https://community.atlassian.com/learning/course/streamline-jira-administration-with-effective-governance"
+    },
+    {
+     "title": "Best practices for teams using Jira Service Management",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/jira-service-management-cloud/docs/best-practices-for-jira-service-management/"
+    },
+    {
+     "title": "Bringing the PMBOK guide to life",
+     "publisher": "PMI",
+     "type": "PMI",
+     "url": "https://www.pmi.org/learning/library/bringing-pmbok-guide-life-practical-8009"
+    }
+   ]
+  },
+  {
+   "key": "execution",
+   "name": "Execution",
+   "pmi": "Executing",
+   "summary": "Execution performs the planned work. For Atlassian tools this means configuring projects and spaces, building automation and integrations, training users and rolling out in phases with hypercare.",
+   "refs": [
+    {
+     "title": "Best practices for teams using Jira Service Management",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/jira-service-management-cloud/docs/best-practices-for-jira-service-management/"
+    },
+    {
+     "title": "ITIL 4 Foundation",
+     "publisher": "PeopleCert",
+     "type": "ITIL",
+     "url": "https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil-4-foundation-2565"
+    },
+    {
+     "title": "Project Management Skills for Life",
+     "publisher": "PMI",
+     "type": "PMI",
+     "url": "https://www.pmi.org/-/media/pmi/documents/public/pdf/pmief/skills-for-life-english.pdf"
+    }
+   ]
+  },
+  {
+   "key": "monitoring",
+   "name": "Monitoring & Controlling",
+   "pmi": "Monitoring & Controlling",
+   "summary": "Monitoring and controlling tracks, reviews and regulates progress and manages change continuously. For Atlassian tools this means dashboards, SLAs and KPIs, change control, governance reviews and oversight of integrations.",
+   "refs": [
+    {
+     "title": "4 ways to implement ITSM best practices with Jira Dashboards",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://www.atlassian.com/blog/jira-service-management/how-to-implement-itsm-best-practices-with-jira-dashboards"
+    },
+    {
+     "title": "The human side to scaling Jira: governance, change control, and more",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://www.atlassian.com/blog/jira/human-side-scaling-jira-software-governance-custom-fields-admins"
+    },
+    {
+     "title": "ITIL 4 Practitioner: Continual Improvement",
+     "publisher": "PeopleCert",
+     "type": "ITIL",
+     "url": "https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil-4-practitioner-continual-improvement-3871"
+    },
+    {
+     "title": "ISO 21502:2020 - Project, programme and portfolio management — Guidance on project management",
+     "publisher": "ISO",
+     "type": "ISO",
+     "url": "https://www.iso.org/standard/74947.html"
+    }
+   ]
+  },
+  {
+   "key": "closure",
+   "name": "Closure",
+   "pmi": "Closing",
+   "summary": "Closing formally wraps up the work with acceptance, handover and lessons learned. For Atlassian tools this means archiving projects and spaces, applying retention rules, managing lifecycle and running retrospectives.",
+   "refs": [
+    {
+     "title": "What is Project Closure? How to End on a Good Note",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://www.atlassian.com/work-management/project-closure"
+    },
+    {
+     "title": "Clean up your Confluence instance",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://confluence.atlassian.com/clean/clean-up-your-confluence-instance-1026047969.html"
+    },
+    {
+     "title": "Set retention rules to delete unwanted data",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://confluence.atlassian.com/conf720/set-retention-rules-to-delete-unwanted-data-1168862283.html"
+    }
+   ]
+  }
+ ],
+ "general": [
+  {
+   "title": "Project Management Skills for Life",
+   "publisher": "PMI",
+   "type": "PMI",
+   "url": "https://www.pmi.org/-/media/pmi/documents/public/pdf/pmief/skills-for-life-english.pdf"
+  },
+  {
+   "title": "ISO 21502:2020 - Project, programme and portfolio management — Guidance on project management",
+   "publisher": "ISO",
+   "type": "ISO",
+   "url": "https://www.iso.org/standard/74947.html"
+  },
+  {
+   "title": "ISO/IEC 20000-1:2018 - Information technology — Service management — Part 1: Service management system requirements",
+   "publisher": "ISO/IEC",
+   "type": "ISO",
+   "url": "https://www.iso.org/standard/70636.html"
+  },
+  {
+   "title": "ISO 30401:2018(en), Knowledge management systems — Requirements",
+   "publisher": "ISO",
+   "type": "ISO",
+   "url": "https://www.iso.org/obp/ui/#!iso:std:68683:en"
+  },
+  {
+   "title": "ITIL 4 Foundation",
+   "publisher": "PeopleCert",
+   "type": "ITIL",
+   "url": "https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil-4-foundation-2565"
+  },
+  {
+   "title": "COBIT 7 IT Enterprise Governance Framework",
+   "publisher": "ISACA",
+   "type": "Standard",
+   "url": "https://www.isaca.org/resources/cobit"
+  },
+  {
+   "title": "Best practices for teams using Jira Service Management",
+   "publisher": "Atlassian",
+   "type": "Atlassian docs",
+   "url": "https://support.atlassian.com/jira-service-management-cloud/docs/best-practices-for-jira-service-management/"
+  },
+  {
+   "title": "Streamline Jira administration with effective governance",
+   "publisher": "Atlassian Learning",
+   "type": "Atlassian docs",
+   "url": "https://community.atlassian.com/learning/course/streamline-jira-administration-with-effective-governance"
+  }
+ ],
+ "solutions": [
+  {
+   "id": "jira",
+   "name": "Jira",
+   "subtitle": "Software & Work Management",
+   "accent": "#6f8fa8",
+   "logo": "img/jira.svg",
+   "dependsOn": null,
+   "intro": "Successful Jira implementations are driven by process governance, data quality, and user adoption rather than complex configurations. Whether using Jira Software for product delivery or Jira Work Management (formerly Jira Core) for business teams, the goal should be to keep the platform simple, scalable, and maintainable.",
+   "refs": [
+    {
+     "title": "Human side of scaling Jira Software: governance and custom fields for admins",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://www.atlassian.com/blog/jira/human-side-scaling-jira-software-governance-custom-fields-admins"
+    },
+    {
+     "title": "Jira Admin Tips (ebook)",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://atlassian.com/dam/jcr:63b3766c-cfc2-48e6-8960-7836eb399083/Ebook-JiraAdminTips.pdf"
+    },
+    {
+     "title": "Jira Cloud Knowledge Base",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/jira/kb/"
+    }
+   ]
+  },
+  {
+   "id": "jsm",
+   "name": "Jira Service Management",
+   "subtitle": "Service design & operations",
+   "accent": "#7f9f8a",
+   "logo": "img/jsm.svg",
+   "dependsOn": null,
+   "intro": "For a Jira Service Management (JSM) Cloud implementation, the biggest differentiator between successful and failed projects is usually service design and governance, not the tool configuration itself.",
+   "refs": [
+    {
+     "title": "Best practices for IT teams using Jira Service Management",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/jira-service-management-cloud/docs/best-practices-for-jira-service-management/"
+    },
+    {
+     "title": "Jira Service Management Cloud documentation",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/jira-service-management-cloud/resources/"
+    },
+    {
+     "title": "ITIL 4 Management Practices 2023",
+     "publisher": "PeopleCert",
+     "type": "ITIL",
+     "url": "https://www.peoplecert.org/news-and-announcements/2023/itil-4-management-practices-2023"
+    },
+    {
+     "title": "ISO/IEC 20000-1:2018 - Information technology — Service management — Part 1: Service management system requirements",
+     "publisher": "ISO",
+     "type": "ISO",
+     "url": "https://www.iso.org/standard/70636.html"
+    }
+   ]
+  },
+  {
+   "id": "confluence",
+   "name": "Confluence",
+   "subtitle": "Knowledge management",
+   "accent": "#b49a7c",
+   "logo": "img/confluence.svg",
+   "dependsOn": null,
+   "intro": "A successful Confluence implementation is built around knowledge management, content governance, and user adoption. Confluence should serve as the organization's single source of truth, not simply as a document repository.",
+   "refs": [
+    {
+     "title": "Confluence Best Practices",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://www.atlassian.com/software/confluence/resources/guides/get-started/best-practices"
+    },
+    {
+     "title": "Clutter-Free Confluence",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://www.atlassian.com/team-playbook/plays/clutter-free-confluence"
+    },
+    {
+     "title": "ISO 30401:2018, Knowledge management systems - Requirements",
+     "publisher": "ISO",
+     "type": "ISO",
+     "url": "https://www.iso.org/obp/ui/#!iso:std:68683:en"
+    }
+   ]
+  },
+  {
+   "id": "assets",
+   "name": "Assets",
+   "subtitle": "Asset & configuration management",
+   "accent": "#a88a9c",
+   "logo": "img/assets.svg",
+   "dependsOn": "jsm",
+   "intro": "Assets is the asset, configuration management and CMDB app available in Jira Service Management Cloud, where objects described by attributes and references are organized into object schemas. It depends on Jira Service Management for its core ITSM use: linking objects to requests, incidents, problems and changes so agents can see what is affected. This page collects practices for planning, populating and maintaining a trustworthy repository.",
+   "refs": [
+    {
+     "title": "What is Assets?",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/assets/docs/what-is-assets-in-jira-service-management-cloud/"
+    },
+    {
+     "title": "Building an object schema for IT Asset Management (ITAM)",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/assets/docs/building-an-object-schema-for-it-assets-management-itam/"
+    },
+    {
+     "title": "Learn about Assets Data Manager",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/assets/docs/connect-cleanse-reconcile-data-with-assets-data-manager/"
+    },
+    {
+     "title": "ITIL 4 Practitioner: Service Configuration Management",
+     "publisher": "PeopleCert",
+     "type": "ITIL",
+     "url": "https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil-4-practitioner-service-configuration-management-3800"
+    }
+   ]
+  }
+ ],
+ "leaves": [
+  {
+   "id": "jira-4",
+   "kind": "step",
+   "title": "Use Issue Types Consistently",
+   "phase": "planning",
+   "solutions": [
+    "jira"
+   ],
+   "body": "### Jira Software\n\n- Epic\n- Story\n- Task\n- Bug\n- Sub-task\n\n### Jira Work Management\n\n- Initiative\n- Project Task\n- Approval\n- Risk\n- Action Item\n\nAvoid creating issue types for every department.\n\nIssue types should represent work categories, not teams.",
+   "why": "Consistent issue types keep boards, filters and hierarchy predictable across spaces.",
+   "refs": [
+    {
+     "title": "Jira Admin Tips (ebook)",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://atlassian.com/dam/jcr:63b3766c-cfc2-48e6-8960-7836eb399083/Ebook-JiraAdminTips.pdf"
+    },
+    {
+     "title": "Human side of scaling Jira Software: governance and custom fields for admins",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://www.atlassian.com/blog/jira/human-side-scaling-jira-software-governance-custom-fields-admins"
+    }
+   ],
+   "related": [
+    "jira-5",
+    "s-workflows",
+    "jira-6",
+    "jira-7"
+   ]
+  },
+  {
+   "id": "jira-5",
+   "kind": "step",
+   "title": "Establish a Hierarchy Strategy",
+   "phase": "planning",
+   "solutions": [
+    "jira"
+   ],
+   "body": "Example:\n\n```text\nInitiative\n   │\n   └── Epic\n          │\n          └── Story/Task\n                    │\n                    └── Sub-task\n```\n\nBenefits:\n\n- Portfolio reporting\n- Dependency visibility\n- Roadmap planning\n- Executive reporting",
+   "why": "Hierarchy enables roadmaps and cross-team planning in plans.",
+   "refs": [
+    {
+     "title": "Explore Jira Cloud plans",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/jira-cloud-administration/docs/explore-jira-cloud-plans/"
+    },
+    {
+     "title": "Planning tools in plans",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/jira-software-cloud/docs/planning-tools-in-advanced-roadmaps/"
+    }
+   ],
+   "related": [
+    "jira-14",
+    "jira-use-plans-for-cross-team-roadmaps",
+    "jira-4",
+    "jira-refine-the-backlog-continuously",
+    "jira-plan-releases-with-versions"
+   ]
+  },
+  {
+   "id": "jira-6",
+   "kind": "step",
+   "title": "Minimize Custom Fields",
+   "phase": "monitoring",
+   "solutions": [
+    "jira"
+   ],
+   "body": "Common fields:\n\n- Priority\n- Component\n- Team\n- Target Release\n- Business Unit\n- Risk Rating\n\nAvoid:\n\n- Duplicate fields\n- Team-specific copies\n- Unused reporting fields\n\nReview custom fields quarterly.\n\nWhen filters reference fields, use the field ID so renaming a field does not break queries.",
+   "why": "Atlassian notes that unmanaged custom fields add admin burden and can affect performance.",
+   "refs": [
+    {
+     "title": "Human side of scaling Jira Software: governance and custom fields for admins",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://www.atlassian.com/blog/jira/human-side-scaling-jira-software-governance-custom-fields-admins"
+    },
+    {
+     "title": "Best practices for issue archiving with Jira",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://www.atlassian.com/blog/jira-service-management/issue-archiving"
+    }
+   ],
+   "related": [
+    "s-lifecycle",
+    "jira-write-resilient-jql-filters",
+    "jira-4"
+   ]
+  },
+  {
+   "id": "jira-7",
+   "kind": "step",
+   "title": "Use Components and Labels Wisely",
+   "phase": "execution",
+   "solutions": [
+    "jira"
+   ],
+   "body": "### Components\n\nUse for:\n\n- Applications\n- Products\n- Services\n- Functional ownership\n\n### Labels\n\nUse for:\n\n- Temporary categorization\n- Ad-hoc grouping\n\nDo not use labels as permanent taxonomy.",
+   "why": "Components and labels support filtering and ownership; stable filters depend on consistent values.",
+   "refs": [
+    {
+     "title": "Unlock Advanced Search with Jira Query Language (JQL)",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://www.atlassian.com/software/jira/guides/jql/overview"
+    },
+    {
+     "title": "What is a saved search?",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/jira-software-cloud/docs/what-is-a-saved-search/"
+    }
+   ],
+   "related": [
+    "s-naming",
+    "jira-write-resilient-jql-filters",
+    "jira-4"
+   ]
+  },
+  {
+   "id": "jira-9",
+   "kind": "step",
+   "title": "Standardize Boards",
+   "phase": "execution",
+   "solutions": [
+    "jira"
+   ],
+   "body": "### Scrum Boards\n\nColumns:\n\n```text\nTo Do\nIn Progress\nReview\nDone\n```\n\n### Kanban Boards\n\nColumns:\n\n```text\nBacklog\nSelected\nIn Progress\nReview\nDone\n```\n\nLimit work-in-progress where appropriate.",
+   "why": "Atlassian contrasts scrum boards (time-boxed) with kanban boards (flow and WIP limits).",
+   "refs": [
+    {
+     "title": "What is a Jira Board?",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://www.atlassian.com/software/jira/guides/boards/overview"
+    },
+    {
+     "title": "What is Kanban in Project Management?",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://www.atlassian.com/agile/kanban"
+    },
+    {
+     "title": "Comprehensive kanban tutorial with Jira",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://www.atlassian.com/agile/tutorials/how-to-do-kanban-with-jira"
+    }
+   ],
+   "related": [
+    "s-workflows",
+    "jira-set-sprint-goals-and-protect-scope",
+    "jira-define-done-together",
+    "jira-refine-the-backlog-continuously",
+    "s-reporting"
+   ]
+  },
+  {
+   "id": "jira-14",
+   "kind": "step",
+   "title": "Manage Agile at Scale Carefully",
+   "phase": "execution",
+   "solutions": [
+    "jira"
+   ],
+   "body": "When multiple delivery teams exist:\n\n- Standardize workflows\n- Standardize issue hierarchy\n- Standardize sprint cadence where practical\n- Introduce dependency management\n- Use shared reporting structures\n\nAvoid creating unique practices for every team.",
+   "why": "Plans, shared cadence and common structures coordinate teams without unique per-team setups.",
+   "refs": [
+    {
+     "title": "Plan and view work across multiple spaces in a plan",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/jira-software-cloud/docs/plan-and-view-cross-project-work-with-advanced-roadmaps/"
+    },
+    {
+     "title": "Explore Jira Cloud plans",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/jira-cloud-administration/docs/explore-jira-cloud-plans/"
+    },
+    {
+     "title": "What is Agile Project Management?",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://www.atlassian.com/agile/project-management"
+    }
+   ],
+   "related": [
+    "jira-use-plans-for-cross-team-roadmaps",
+    "jira-plan-releases-with-versions",
+    "jira-5",
+    "jira-set-sprint-goals-and-protect-scope",
+    "jira-run-team-health-checks"
+   ]
+  },
+  {
+   "id": "jira-refine-the-backlog-continuously",
+   "kind": "step",
+   "title": "Refine the Backlog Continuously",
+   "phase": "planning",
+   "solutions": [
+    "jira"
+   ],
+   "body": "Treat the backlog as a living, ordered list rather than a dumping ground.\n\n- Rank items by value so the top of the list is always ready for the next sprint\n- Refine a little every sprint instead of one large session\n- Keep upcoming items small enough to finish well inside a sprint\n- Add acceptance criteria and an estimate before an item is pulled in\n- Prune or close items that nobody will ever schedule\n\n### Healthy backlog traits (DEEP)\n\n```text\nDetailed appropriately | Emergent | Estimated | Prioritized\n```\n\nUse filters such as \"unestimated items near the top\" to spot gaps quickly.",
+   "why": "Atlassian describes refinement as ongoing review, ranking and editing so items are ready before planning; a ranked, estimated top of the backlog makes sprint planning short and predictable.",
+   "refs": [
+    {
+     "title": "Use your scrum backlog",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/jira-software-cloud/docs/use-your-scrum-backlog/"
+    },
+    {
+     "title": "What is Backlog Refinement?",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://www.atlassian.com/agile/scrum/backlog-refinement"
+    },
+    {
+     "title": "Estimate a work item",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/jira-software-cloud/docs/estimate-an-issue/"
+    }
+   ],
+   "related": [
+    "jira-5",
+    "jira-9",
+    "jira-define-done-together",
+    "jira-set-sprint-goals-and-protect-scope"
+   ],
+   "topic": "backlog"
+  },
+  {
+   "id": "jira-set-sprint-goals-and-protect-scope",
+   "kind": "step",
+   "title": "Set Sprint Goals, Protect Scope",
+   "phase": "execution",
+   "solutions": [
+    "jira"
+   ],
+   "body": "A sprint is a fixed time box with a single outcome the team commits to.\n\n- Write a sprint goal before selecting work\n- Pull items from a refined backlog only\n- Keep one active sprint per board unless parallel sprints are really needed\n- Return unfinished work to the backlog or next sprint instead of deleting it\n- Avoid adding unplanned work mid-sprint without removing something\n\n### Review at the end\n\n- Compare completed work with the goal, not only with the item count\n- Feed findings into the retrospective",
+   "why": "Atlassian frames sprints around a goal and a stable commitment; the Scrum Guide makes the Sprint Goal the anchor that keeps scope flexible but focus fixed.",
+   "refs": [
+    {
+     "title": "Sprints in Agile",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://www.atlassian.com/agile/tutorials/sprints"
+    },
+    {
+     "title": "The Scrum Guide",
+     "publisher": "Scrum.org / Scrum Guides",
+     "type": "Standard",
+     "url": "https://scrumguides.org/scrum-guide.html"
+    },
+    {
+     "title": "Use your scrum backlog",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/jira-software-cloud/docs/use-your-scrum-backlog/"
+    }
+   ],
+   "related": [
+    "jira-9",
+    "jira-14",
+    "jira-refine-the-backlog-continuously",
+    "jira-define-done-together",
+    "jira-run-team-health-checks"
+   ],
+   "topic": "collaboration"
+  },
+  {
+   "id": "jira-define-done-together",
+   "kind": "step",
+   "title": "Define Done Together",
+   "phase": "planning",
+   "solutions": [
+    "jira"
+   ],
+   "body": "A shared Definition of Done makes the final workflow status mean the same thing for everyone.\n\n- Agree the criteria with developers, testers, product owner and stakeholders\n- Keep the list short, verifiable and visible on the board or in Confluence\n- Map it to workflow conditions or validators only where it is stable\n- Revisit it in retrospectives as the team matures\n\nExample criteria:\n\n```text\nCode reviewed | Tests passing | Documented | Deployed to staging\n```\n\nDifferent issue types may carry different criteria, but avoid one definition per person.",
+   "why": "Atlassian presents the Definition of Done as criteria the whole team agrees on and keeps as a living document; it prevents ambiguous Done columns and inconsistent reporting.",
+   "refs": [
+    {
+     "title": "What is the Definition of Done (DoD) in Agile?",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://www.atlassian.com/agile/project-management/definition-of-done"
+    },
+    {
+     "title": "The Scrum Guide",
+     "publisher": "Scrum.org / Scrum Guides",
+     "type": "Standard",
+     "url": "https://scrumguides.org/scrum-guide.html"
+    },
+    {
+     "title": "Best practices for workflows in Jira",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/jira-software-cloud/docs/best-practices-for-workflows-in-jira"
+    }
+   ],
+   "related": [
+    "s-workflows",
+    "jira-9",
+    "jira-set-sprint-goals-and-protect-scope",
+    "confluence-9",
+    "jira-refine-the-backlog-continuously"
+   ],
+   "topic": "workflows"
+  },
+  {
+   "id": "jira-write-resilient-jql-filters",
+   "kind": "step",
+   "title": "Write Resilient JQL Filters",
+   "phase": "execution",
+   "solutions": [
+    "jira"
+   ],
+   "body": "Saved filters feed boards, dashboards and gadgets, so a broken filter breaks reporting.\n\n- Reference projects, users and custom fields by ID rather than by name\n- Use parentheses to make AND/OR precedence explicit\n- Quote values with spaces or special characters\n- Share filters with groups or spaces, not only privately\n- Give filters an owner and a clear name\n\n### Example\n\n```text\ncf[10042] = \"Platform\" AND project = 10001 AND statusCategory != Done\n```\n\nReview shared filters during platform health checks and remove duplicates.",
+   "why": "Atlassian warns that renaming a project, user or field breaks name-based filters and recommends IDs; filters are a shared dependency of dashboards and boards.",
+   "refs": [
+    {
+     "title": "Saved Filters - Best practice for preventing broken queries",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/atlassian-cloud/kb/saved-filters-best-practice-for-preventing-broken-queries/"
+    },
+    {
+     "title": "What is advanced search in Jira Cloud?",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/jira-software-cloud/docs/what-is-advanced-search-in-jira-cloud/"
+    },
+    {
+     "title": "What is a saved search?",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/jira-software-cloud/docs/what-is-a-saved-search/"
+    }
+   ],
+   "related": [
+    "s-reporting",
+    "jira-6",
+    "s-naming",
+    "jira-7",
+    "s-lifecycle"
+   ],
+   "topic": "search"
+  },
+  {
+   "id": "jira-pilot-workflow-changes-safely",
+   "kind": "step",
+   "title": "Pilot Workflow Changes Safely",
+   "phase": "execution",
+   "solutions": [
+    "jira"
+   ],
+   "body": "Workflows are never perfect on the first attempt, so change them deliberately.\n\n- Involve the people who use the workflow before designing it\n- Test in a separate space, copy or sandbox before touching production\n- Prefer native conditions and validators over app-dependent rules that stop working if the app is removed\n- Order transition rules intentionally\n- Communicate changes and release related edits together\n- Review the workflow after a few sprints and refine\n\nRecord each change with its reason in the change log.",
+   "why": "Atlassian recommends treating a workflow as something refined over time, involving users and testing outside the live team space before rollout.",
+   "refs": [
+    {
+     "title": "Best practices for workflows in Jira",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/jira-software-cloud/docs/best-practices-for-workflows-in-jira"
+    },
+    {
+     "title": "Human side of scaling Jira Software: governance and custom fields for admins",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://www.atlassian.com/blog/jira/human-side-scaling-jira-software-governance-custom-fields-admins"
+    }
+   ],
+   "related": [
+    "s-workflows",
+    "s-operating-model",
+    "s-permissions"
+   ],
+   "topic": "workflows"
+  },
+  {
+   "id": "jira-link-work-to-code-with-keys",
+   "kind": "step",
+   "title": "Link Work to Code Using Keys",
+   "phase": "execution",
+   "solutions": [
+    "jira"
+   ],
+   "body": "Connect Jira to Bitbucket or GitHub so delivery status updates itself.\n\n- Include the work item key (uppercase) in branch names, commits and pull request titles\n- Connect repositories at the site level and link them to spaces\n- Enable smart commits only where the team understands the commands\n- Show development information on boards and cards\n- Keep the default key format consistent across spaces\n\n```text\nfeature/ENG-123-login-timeout\nENG-123 #comment fixed timeout #time 1h\n```\n\nTraceability reduces manual status updates and supports release notes.",
+   "why": "Atlassian documents that keys in branches, commits and pull requests link development activity to work items, giving traceability without manual updates.",
+   "refs": [
+    {
+     "title": "Integrate your work items and development tools",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/jira-software-cloud/docs/integrate-your-issues-and-development-tools/"
+    },
+    {
+     "title": "Reference work items in your development spaces",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/jira-software-cloud/docs/reference-issues-in-your-development-work/"
+    },
+    {
+     "title": "Process work items with smart commits",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/jira-software-cloud/docs/process-issues-with-smart-commits/"
+    },
+    {
+     "title": "Link GitHub development information to Jira work items",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/jira-cloud-administration/docs/use-the-github-for-jira-app/"
+    }
+   ],
+   "related": [
+    "s-integration",
+    "s-automation",
+    "jira-plan-releases-with-versions",
+    "s-naming"
+   ],
+   "topic": "integration"
+  },
+  {
+   "id": "jira-plan-releases-with-versions",
+   "kind": "step",
+   "title": "Plan Releases with Versions",
+   "phase": "planning",
+   "solutions": [
+    "jira"
+   ],
+   "body": "Use releases (fix versions) to show what ships and when.\n\n- Create versions with consistent names and dates\n- Assign the fix version during refinement, not at the end\n- Use cross-space releases when several teams deliver one outcome\n- Keep release notes tied to the versions' items\n- Release or archive versions once shipped\n\n| Scope | Use |\n|-------|-----|\n| Single space | One team's delivery |\n| Cross-space | Coordinated multi-team release |",
+   "why": "Atlassian maps plan releases to fix versions and supports cross-space releases, which lets several teams track one release consistently.",
+   "refs": [
+    {
+     "title": "What are releases in your plan?",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/jira-software-cloud/docs/what-are-releases-in-advanced-roadmaps/"
+    },
+    {
+     "title": "Plan and view work across multiple spaces in a plan",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/jira-software-cloud/docs/plan-and-view-cross-project-work-with-advanced-roadmaps/"
+    }
+   ],
+   "related": [
+    "jira-5",
+    "jira-14",
+    "jira-use-plans-for-cross-team-roadmaps",
+    "s-integration",
+    "jira-link-work-to-code-with-keys"
+   ],
+   "topic": "lifecycle"
+  },
+  {
+   "id": "jira-use-plans-for-cross-team-roadmaps",
+   "kind": "step",
+   "title": "Use Plans for Cross-Team Roadmaps",
+   "phase": "planning",
+   "solutions": [
+    "jira"
+   ],
+   "body": "When several teams share an outcome, plan them together instead of in spreadsheets.\n\n- Build a plan from shared filters or boards across spaces\n- Map dependencies explicitly between teams\n- Compare capacity (story points or hours) with scheduled work\n- Use scenarios to try changes without touching live data\n- Review the plan on a regular cadence with stakeholders\n\nNote: plans require a Premium or Enterprise subscription.",
+   "why": "Atlassian positions plans as cross-team planning of dates, capacity and dependencies on shared roadmaps, which supports the scaling advice in practice 14.",
+   "refs": [
+    {
+     "title": "Explore Jira Cloud plans",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/jira-cloud-administration/docs/explore-jira-cloud-plans/"
+    },
+    {
+     "title": "Plan and view work across multiple spaces in a plan",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/jira-software-cloud/docs/plan-and-view-cross-project-work-with-advanced-roadmaps/"
+    },
+    {
+     "title": "Planning tools in plans",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/jira-software-cloud/docs/planning-tools-in-advanced-roadmaps/"
+    }
+   ],
+   "related": [
+    "jira-14",
+    "jira-5",
+    "jira-plan-releases-with-versions"
+   ],
+   "topic": "scale-performance"
+  },
+  {
+   "id": "jira-run-team-health-checks",
+   "kind": "step",
+   "title": "Run Team Health Checks",
+   "phase": "monitoring",
+   "solutions": [
+    "jira"
+   ],
+   "body": "Metrics in Jira show output; health checks show why it changes.\n\n- Run a Health Monitor session periodically, especially when retrospectives feel stuck\n- Rate attributes with a simple green, yellow or red scale\n- Pick about three attributes to improve and assign owners\n- Track improvement actions as work items on the board\n- Compare results over time\n\nPair this with sprint reviews and velocity trends to discuss causes, not only numbers.",
+   "why": "Atlassian Team Playbook uses a short health check to surface team problems and drive a small improvement plan that ticket-level retrospectives often miss.",
+   "refs": [
+    {
+     "title": "Team Health Monitors for Building High-Performing Teams",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://www.atlassian.com/team-playbook/health-monitor"
+    },
+    {
+     "title": "What is Agile Project Management?",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://www.atlassian.com/agile/project-management"
+    }
+   ],
+   "related": [
+    "s-reporting",
+    "jira-14",
+    "jira-set-sprint-goals-and-protect-scope"
+   ],
+   "topic": "training-adoption"
+  },
+  {
+   "id": "jira-x1",
+   "kind": "reference",
+   "title": "Recommended Enterprise Architecture",
+   "phase": "planning",
+   "solutions": [
+    "jira"
+   ],
+   "body": "```text\nUsers\n  │\n  ▼\nJira Software / Jira Work Management\n  │\n ┌───────────────┬───────────────┬───────────────┐\n ▼               ▼               ▼\nAutomation    Confluence    Source Control\n  │                              │\n  ▼                              ▼\nNotifications                CI/CD\n  │\n  ▼\nPower BI / Atlassian Analytics\n```",
+   "why": "Atlassian documents Jira integrations with development tools and planning features that this architecture connects.",
+   "refs": [
+    {
+     "title": "Integrate your work items and development tools",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/jira-software-cloud/docs/integrate-your-issues-and-development-tools/"
+    },
+    {
+     "title": "Explore Jira Cloud plans",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/jira-cloud-administration/docs/explore-jira-cloud-plans/"
+    }
+   ],
+   "related": [
+    "s-integration"
+   ]
+  },
+  {
+   "id": "jira-x2",
+   "kind": "reference",
+   "title": "Common Mistakes to Avoid",
+   "phase": "monitoring",
+   "solutions": [
+    "jira"
+   ],
+   "body": "1. Creating a workflow per team.\n2. Creating excessive custom fields.\n3. Excessive issue types.\n4. No project governance.\n5. Direct user permissions.\n6. Too many boards.\n7. Uncontrolled project creation.\n8. Poor naming conventions.\n9. No archival strategy.\n10. Reporting requirements defined too late.",
+   "why": "Atlassian admin guidance warns about over-broad permissions, unmanaged fields and untested workflow changes.",
+   "refs": [
+    {
+     "title": "Human side of scaling Jira Software: governance and custom fields for admins",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://www.atlassian.com/blog/jira/human-side-scaling-jira-software-governance-custom-fields-admins"
+    },
+    {
+     "title": "Best practices for workflows in Jira",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/jira-software-cloud/docs/best-practices-for-workflows-in-jira"
+    },
+    {
+     "title": "How do I keep my organization secure?",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/security-and-access-policies/docs/how-to-keep-my-organization-secure/"
+    }
+   ],
+   "related": [
+    "s-lifecycle"
+   ]
+  },
+  {
+   "id": "jira-x3",
+   "kind": "reference",
+   "title": "Key Success Factors",
+   "phase": "closure",
+   "solutions": [
+    "jira"
+   ],
+   "body": "1. Governance before configuration.\n2. Standardization before customization.\n3. Simplicity before automation.\n4. Reporting by design.\n5. Consistent project templates.\n6. Controlled administration model.\n7. Regular platform health reviews.\n\nOrganizations that keep Jira simple generally achieve better user adoption, more reliable reporting, easier upgrades, and lower administration costs over time.",
+   "why": "Governance, simplicity and regular reviews match Atlassian recommendations for scaling Jira.",
+   "refs": [
+    {
+     "title": "Human side of scaling Jira Software: governance and custom fields for admins",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://www.atlassian.com/blog/jira/human-side-scaling-jira-software-governance-custom-fields-admins"
+    }
+   ],
+   "related": [
+    "s-operating-model"
+   ]
+  },
+  {
+   "id": "jsm-1",
+   "kind": "step",
+   "title": "Start with Service Design, Not Request Types",
+   "phase": "initiation",
+   "solutions": [
+    "jsm"
+   ],
+   "body": "Many implementations begin by creating portals and request types immediately.\n\n### Define\n\n| Level | Example |\n|---------|---------|\n| Service Provider | IT Services |\n| Service | End User Support |\n| Service Offering | Standard Workplace Support |\n| Request | Laptop Issue |\n\nThis follows ITIL 4 service hierarchy principles.\n\n**Outcome:** Better reporting, ownership, and scalability.",
+   "why": "Atlassian frames JSM around ITIL practices and a connected set of processes, so a service hierarchy comes before portal configuration. Starting from services gives incident, change and request data a common anchor.",
+   "refs": [
+    {
+     "title": "Best practices for IT teams using Jira Service Management",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/jira-service-management-cloud/docs/best-practices-for-jira-service-management/"
+    },
+    {
+     "title": "ITIL 4 Management Practices 2023",
+     "publisher": "PeopleCert",
+     "type": "ITIL",
+     "url": "https://www.peoplecert.org/news-and-announcements/2023/itil-4-management-practices-2023"
+    },
+    {
+     "title": "Atlassian's guide to ITSM best practices",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://www.atlassian.com/whitepapers/complete-guide-itsm"
+    }
+   ],
+   "related": [
+    "s-operating-model",
+    "jsm-5",
+    "s-asset-model",
+    "s-governance",
+    "assets-scope-assets-to-one-problem",
+    "assets-confirm-jsm-dependency-and-usage",
+    "s-asset-data-sources"
+   ]
+  },
+  {
+   "id": "jsm-5",
+   "kind": "step",
+   "title": "Standardize Request Types",
+   "phase": "planning",
+   "solutions": [
+    "jsm"
+   ],
+   "body": "Create service catalogs before implementation.\n\n### Employee IT Service Catalog\n\n#### Access\n\n- New System Access\n- Modify Access\n- Remove Access\n\n#### Hardware\n\n- New Laptop\n- Replace Laptop\n- Mobile Device\n\n#### Software\n\n- Software Installation\n- License Request\n\n#### Support\n\n- Incident\n- Service Request\n\nA common target is **30–80 request types per service desk** instead of several hundred.",
+   "why": "Request types and tailored forms collect the needed details at intake and reduce back-and-forth. Atlassian also advises using request types to drive queues and routing.",
+   "refs": [
+    {
+     "title": "Best practices for serving external customers",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/jira-service-management-cloud/docs/best-practices-for-serving-external-customers/"
+    },
+    {
+     "title": "Best practices for managing queues at scale",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/jira-service-management-cloud/docs/best-practices-for-managing-queues-at-scale/"
+    },
+    {
+     "title": "Best practices for IT teams using Jira Service Management",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/jira-service-management-cloud/docs/best-practices-for-jira-service-management/"
+    }
+   ],
+   "related": [
+    "jsm-1",
+    "jsm-9",
+    "jsm-7",
+    "jsm-tune-customer-notifications",
+    "jsm-curate-knowledge-for-self-service",
+    "s-workflows"
+   ]
+  },
+  {
+   "id": "jsm-6",
+   "kind": "step",
+   "title": "Implement SLAs Carefully",
+   "phase": "planning",
+   "solutions": [
+    "jsm"
+   ],
+   "body": "Most organizations create too many SLAs.\n\nStart with:\n\n### Incident\n\n- First Response\n- Resolution Time\n\n### Service Request\n\n- Fulfillment Time\n\n### Major Incident\n\n- Acknowledgement Time\n- Resolution Time\n\n| Priority | First Response |\n|------------|---------------|\n| P1 | 15 min |\n| P2 | 1 hr |\n| P3 | 4 hr |\n| P4 | 1 business day |\n\nKeep SLA reporting understandable for management.",
+   "why": "SLAs and escalation rules work together: Atlassian suggests SLAs or automation that notify the escalation owner. Fewer, clearer SLAs make breach handling simple to act on.",
+   "refs": [
+    {
+     "title": "Best practices for managing escalations",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/jira-service-management-cloud/docs/best-practices-for-managing-escalations/"
+    },
+    {
+     "title": "Best practices for managing queues at scale",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/jira-service-management-cloud/docs/best-practices-for-managing-queues-at-scale/"
+    },
+    {
+     "title": "Best practices for IT teams using Jira Service Management",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/jira-service-management-cloud/docs/best-practices-for-jira-service-management/"
+    }
+   ],
+   "related": [
+    "jsm-7",
+    "jsm-define-escalation-paths",
+    "s-reporting",
+    "jsm-define-major-incident-criteria"
+   ]
+  },
+  {
+   "id": "jsm-7",
+   "kind": "step",
+   "title": "Use Queues, Not Custom Dashboards",
+   "phase": "execution",
+   "solutions": [
+    "jsm"
+   ],
+   "body": "Agents live in queues.\n\n### Tier 1 Queue\n\n```JQL\nstatus = New\n```\n\n### My Team Queue\n\n```JQL\nassignee in membersOf(\"support-team\")\n```\n\n### Breaching Queue\n\n```JQL\n\"SLA\" = breached()\n```\n\nWell-designed queues improve productivity more than complex dashboards.\n\n### Scale tips\n- Limit queues to recent items (for example the last 14 days).\n- Use request types, components or labels set by automation instead of keyword queues.\n- Group queues by priority when several teams share a project.",
+   "why": "Atlassian advises several simple, personalized queues over one complex queue, with limited result sets and priority groups when teams share a project. This directly supports agent productivity.",
+   "refs": [
+    {
+     "title": "Best practices for managing queues at scale",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/jira-service-management-cloud/docs/best-practices-for-managing-queues-at-scale/"
+    },
+    {
+     "title": "Use queues to triage requests for your agents",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/jira-service-management-cloud/docs/triage-customer-requests-for-your-agents-with-queues/"
+    },
+    {
+     "title": "Prioritize your queues using groups",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/jira-service-management-cloud/docs/prioritize-your-queues-by-using-groups/"
+    }
+   ],
+   "related": [
+    "jsm-5",
+    "jsm-6",
+    "s-automation",
+    "jsm-define-escalation-paths",
+    "assets-plan-aql-and-filter-scope"
+   ]
+  },
+  {
+   "id": "jsm-9",
+   "kind": "step",
+   "title": "Keep Customer Portal Simple",
+   "phase": "execution",
+   "solutions": [
+    "jsm"
+   ],
+   "body": "Rule:\n\n> If users need training to use the portal, it is too complicated.\n\nBest practice:\n\n### Portal Home\n\n- Hardware\n- Software\n- Access\n- Business Applications\n- Facilities\n- HR Services\n- Report an Issue\n\nUse 5–10 categories maximum.",
+   "why": "Atlassian stresses self-service with a customer service space, focused request types and a knowledge base. A simple portal reduces effort for requesters and agents.",
+   "refs": [
+    {
+     "title": "Best practices for serving external customers",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/jira-service-management-cloud/docs/best-practices-for-serving-external-customers/"
+    },
+    {
+     "title": "About the virtual service agent",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/jira-service-management-cloud/docs/about-the-virtual-agent/"
+    },
+    {
+     "title": "Best practices for configuring your customer notifications",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/jira-service-management-cloud/docs/best-practices-for-configuring-your-customer-notifications/"
+    }
+   ],
+   "related": [
+    "jsm-5",
+    "jsm-curate-knowledge-for-self-service",
+    "jsm-tune-customer-notifications"
+   ]
+  },
+  {
+   "id": "jsm-11",
+   "kind": "step",
+   "title": "Use Separate Projects Strategically",
+   "phase": "initiation",
+   "solutions": [
+    "jsm"
+   ],
+   "body": "### One Shared Project\n\nUse when:\n\n- Shared support team\n- Same process\n- Same SLAs\n\n### Separate Projects\n\nUse when:\n\n- Different contract terms\n- Different SLAs\n- Different approval chains\n- Data segregation requirements\n\nDo not create a project per customer unless there is a clear security or contractual requirement.",
+   "why": "Atlassian advises a separate customer-facing space for external customers and careful access control. Segregation should follow contractual or security needs, not departmental structure.",
+   "refs": [
+    {
+     "title": "Best practices for serving external customers",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/jira-service-management-cloud/docs/best-practices-for-serving-external-customers/"
+    },
+    {
+     "title": "How to Manage Access to Jira Service Management Projects and Requests",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/jira/kb/manage-access-jira-service-management-projects-requests/"
+    },
+    {
+     "title": "Best practices for IT teams using Jira Service Management",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/jira-service-management-cloud/docs/best-practices-for-jira-service-management/"
+    }
+   ],
+   "related": [
+    "s-governance",
+    "s-permissions",
+    "s-operating-model"
+   ]
+  },
+  {
+   "id": "jsm-define-major-incident-criteria",
+   "kind": "step",
+   "title": "Define Major Incident Criteria Early",
+   "phase": "planning",
+   "solutions": [
+    "jsm"
+   ],
+   "body": "Atlassian describes major incidents as disruptions to core business operations that need an urgent, often all-hands response. Each organization sets its own threshold before the first outage.\n\n- Define the trigger, for example a critical service down or a set number of users affected.\n- Assign roles: incident manager, communications lead and responders.\n- Prepare communication templates and a status channel for stakeholders.\n- Link related customer requests to the major incident so updates reach everyone.\n- Rehearse with drills.\n\nCheck your plan tier: advanced incident features such as major incidents and post-incident reviews are available on higher plans.",
+   "why": "Atlassian says each organization defines its own major incident threshold and recommends templates and rehearsal. Agreed criteria prevent debate during an outage.",
+   "refs": [
+    {
+     "title": "What are major incidents?",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/jira-service-management-cloud/docs/what-are-major-incidents/"
+    },
+    {
+     "title": "Incidents",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/jira-service-management-cloud/docs/incidents/"
+    },
+    {
+     "title": "How to use modern incident management",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/jira-service-management-cloud/docs/learn-how-to-use-modern-incident-management/"
+    }
+   ],
+   "related": [
+    "s-operating-model",
+    "jsm-6",
+    "jsm-plan-on-call-coverage",
+    "jsm-run-blameless-post-incident-reviews"
+   ],
+   "topic": "incident-management"
+  },
+  {
+   "id": "jsm-run-blameless-post-incident-reviews",
+   "kind": "step",
+   "title": "Run Blameless Post-Incident Reviews",
+   "phase": "closure",
+   "solutions": [
+    "jsm"
+   ],
+   "body": "A review turns an incident into lasting improvement. Atlassian recommends blameless analysis and tracking follow-up through problem records.\n\n- Hold a review for every major incident, soon after resolution.\n- Consider all contributing factors, not only the immediate cause.\n- Record the timeline, impact and decisions made.\n- Create follow-up actions with owners and due dates.\n- Link actions to a problem record so progress and delivery of improvements can be measured.\n- Store lessons in the knowledge base for future responders.",
+   "why": "Atlassian notes a problem record lets teams track a review and measure whether service improvements are delivered. Blameless analysis surfaces systemic causes.",
+   "refs": [
+    {
+     "title": "Best practices for problem management",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/jira-service-management-cloud/docs/best-practises-for-problem-management/"
+    },
+    {
+     "title": "How to use modern incident management",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/jira-service-management-cloud/docs/learn-how-to-use-modern-incident-management/"
+    },
+    {
+     "title": "What are major incidents?",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/jira-service-management-cloud/docs/what-are-major-incidents/"
+    }
+   ],
+   "related": [
+    "s-reporting",
+    "jsm-manage-problems-and-known-errors",
+    "jsm-define-major-incident-criteria",
+    "s-templates",
+    "assets-review-schema-and-capture-lessons",
+    "s-lifecycle"
+   ],
+   "topic": "lessons-learned"
+  },
+  {
+   "id": "jsm-manage-problems-and-known-errors",
+   "kind": "step",
+   "title": "Manage Problems and Known Errors",
+   "phase": "execution",
+   "solutions": [
+    "jsm"
+   ],
+   "body": "Problem management reduces recurrence by finding root causes rather than repeatedly closing the same incidents. Start from the default process and adapt it.\n\n- Prioritize problems affecting mission-critical services.\n- Follow the stages: detect, investigate, record a known error with a workaround, then resolve and close.\n- Link incidents to the problem so impact is visible.\n- Publish workarounds to agents, for example in a restricted knowledge space.\n- Keep root cause analysis broad and blameless.",
+   "why": "Atlassian defines a known error as a problem with a documented root cause and workaround, and recommends focusing first on critical services. Linked incidents show true impact.",
+   "refs": [
+    {
+     "title": "Best practices for problem management",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/jira-service-management-cloud/docs/best-practises-for-problem-management/"
+    },
+    {
+     "title": "Incident Management and AIOps Guide",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://www.atlassian.com/collections/service/guides/incident-management-aiops"
+    },
+    {
+     "title": "Incidents",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/jira-service-management-cloud/docs/incidents/"
+    }
+   ],
+   "related": [
+    "s-workflows",
+    "jsm-run-blameless-post-incident-reviews",
+    "jsm-curate-knowledge-for-self-service",
+    "confluence-6",
+    "assets-link-objects-to-requests-incidents-changes"
+   ],
+   "topic": "problem-management"
+  },
+  {
+   "id": "jsm-match-change-rigor-to-risk",
+   "kind": "step",
+   "title": "Match Change Rigor to Risk",
+   "phase": "planning",
+   "solutions": [
+    "jsm"
+   ],
+   "body": "Not every change deserves the same scrutiny. Atlassian advises understanding your risk tolerance and using incident data to decide where to focus.\n\n- Separate standard, normal and emergency changes.\n- Auto-approve proven standard changes with automation.\n- Use CAB or approver steps only for higher-risk normal changes.\n- Set time limits for reviews and send reviewer reminders.\n- Use the change calendar to avoid conflicts between scheduled changes.\n- Review trends and expand pre-approvals as confidence grows.\n\nSome change capabilities depend on plan tier.",
+   "why": "Atlassian recommends matching rigor to risk, using data and pre-approvals to speed low-risk changes without raising failure rates.",
+   "refs": [
+    {
+     "title": "Best practices for change management",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/jira-service-management-cloud/docs/best-practices-for-change-management/"
+    },
+    {
+     "title": "10 IT Change Management Best Practices",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://www.atlassian.com/itsm/change-management/best-practices"
+    },
+    {
+     "title": "ITIL 4 Practice Certifications",
+     "publisher": "PeopleCert",
+     "type": "ITIL",
+     "url": "https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1"
+    }
+   ],
+   "related": [
+    "s-automation",
+    "s-workflows",
+    "s-reporting",
+    "confluence-12",
+    "assets-link-objects-to-requests-incidents-changes"
+   ],
+   "topic": "change-management"
+  },
+  {
+   "id": "jsm-define-escalation-paths",
+   "kind": "step",
+   "title": "Define Explicit Escalation Paths",
+   "phase": "planning",
+   "solutions": [
+    "jsm"
+   ],
+   "body": "Escalation should be a designed route, not an ad hoc message. Atlassian describes several mechanisms; pick one and apply it consistently.\n\n- Use an escalation field or label feeding a dedicated queue.\n- Add an Escalated status, or tier-specific statuses such as Escalated to Tier 2.\n- Notify the escalation owner through SLAs or automation.\n- Link work items for development teams rather than reassigning the request.\n- Document tier ownership in the RACI.",
+   "why": "Atlassian lists field, status, SLA and automation options for escalation. Choosing one pattern keeps queues, reporting and ownership consistent.",
+   "refs": [
+    {
+     "title": "Best practices for managing escalations",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/jira-service-management-cloud/docs/best-practices-for-managing-escalations/"
+    },
+    {
+     "title": "Best practices for managing queues at scale",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/jira-service-management-cloud/docs/best-practices-for-managing-queues-at-scale/"
+    },
+    {
+     "title": "Best practices for IT teams using Jira Service Management",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/jira-service-management-cloud/docs/best-practices-for-jira-service-management/"
+    }
+   ],
+   "related": [
+    "s-operating-model",
+    "jsm-6",
+    "jsm-7",
+    "jsm-plan-on-call-coverage"
+   ],
+   "topic": "operating-model"
+  },
+  {
+   "id": "jsm-plan-on-call-coverage",
+   "kind": "step",
+   "title": "Plan On-Call Coverage Deliberately",
+   "phase": "planning",
+   "solutions": [
+    "jsm"
+   ],
+   "body": "Reliable incident response depends on knowing who is reachable. Atlassian offers guidance on structuring on-call teams and schedules.\n\n- Create a separate team for each operational unit.\n- Organize schedules by time zone or region for follow-the-sun coverage.\n- Use a \"No one\" participant for periods without required coverage.\n- Use overrides for temporary replacements instead of editing the base rotation.\n- Connect escalation of serious incidents to the on-call tool so responders are alerted.",
+   "why": "Atlassian recommends team-per-unit schedules, regional rotations and overrides. This keeps coverage accurate and reduces missed alerts.",
+   "refs": [
+    {
+     "title": "Best practices for managing on-call schedules",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/jira-service-management-cloud/docs/best-practices-for-managing-on-call-schedules/"
+    },
+    {
+     "title": "Escalate an incident to Opsgenie",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/jira-service-management-cloud/docs/escalate-an-incident/"
+    },
+    {
+     "title": "How to use modern incident management",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/jira-service-management-cloud/docs/learn-how-to-use-modern-incident-management/"
+    }
+   ],
+   "related": [
+    "s-operating-model",
+    "jsm-define-major-incident-criteria",
+    "jsm-define-escalation-paths"
+   ],
+   "topic": "operating-model"
+  },
+  {
+   "id": "jsm-tune-customer-notifications",
+   "kind": "step",
+   "title": "Tune Customer Notifications",
+   "phase": "execution",
+   "solutions": [
+    "jsm"
+   ],
+   "body": "Notifications are part of the customer experience and can create noise or compliance risk if left at defaults.\n\n- Customize templates with clear public-comment wording and a privacy footer.\n- Remember customers are notified only when the request has a request type and they are reporter, participant, organization member or approver.\n- Enable safe notification settings where sensitive data must not appear in email.\n- Review the notification log and suppressed addresses when delivery fails.\n- Keep internal and customer messages distinct.",
+   "why": "Atlassian documents who receives which notification and how to adapt templates and compliance settings. Deliberate configuration avoids confusion and data leakage.",
+   "refs": [
+    {
+     "title": "Best practices for configuring your customer notifications",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/jira-service-management-cloud/docs/best-practices-for-configuring-your-customer-notifications/"
+    },
+    {
+     "title": "What notifications do my customers and team receive?",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/jira-service-management-cloud/docs/what-notifications-do-my-customers-and-service-desk-team-receive/"
+    },
+    {
+     "title": "Best practices for serving external customers",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/jira-service-management-cloud/docs/best-practices-for-serving-external-customers/"
+    }
+   ],
+   "related": [
+    "jsm-9",
+    "s-permissions",
+    "jsm-5"
+   ],
+   "topic": "templates"
+  },
+  {
+   "id": "jsm-curate-knowledge-for-self-service",
+   "kind": "step",
+   "title": "Curate Knowledge for Self-Service and AI",
+   "phase": "execution",
+   "solutions": [
+    "jsm"
+   ],
+   "body": "Knowledge deflects requests only when it is findable and current. Atlassian notes the virtual service agent depends on knowledge base accuracy.\n\n- Link a Confluence space and keep it visible to all logged-in users.\n- Write articles in plain text; AI answers do not read images and handle tables poorly.\n- Create articles from resolved requests and review them regularly.\n- Define intents for frequent problems such as VPN or software access.\n- Offer an easy path to a human agent.",
+   "why": "Atlassian states AI answers rely on knowledge base quality and format. Current, well-structured articles improve deflection.",
+   "refs": [
+    {
+     "title": "About the virtual service agent",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/jira-service-management-cloud/docs/about-the-virtual-agent/"
+    },
+    {
+     "title": "Create knowledge for request resolver",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/jira-service-management-cloud/docs/create-knowledge-for-request-resolver/"
+    }
+   ],
+   "related": [
+    "jsm-9",
+    "jsm-manage-problems-and-known-errors",
+    "jsm-5",
+    "confluence-14",
+    "confluence-8"
+   ],
+   "topic": "knowledge-base"
+  },
+  {
+   "id": "jsm-x1",
+   "kind": "reference",
+   "title": "Recommended Enterprise Architecture",
+   "phase": "planning",
+   "solutions": [
+    "jsm"
+   ],
+   "body": "```text\nJSM Portal\n     │\n     ▼\nCatalog Request\n     │\n     ▼\nJSM Project\n     │\n ┌───┼───┐\n ▼   ▼   ▼\nAssets\nAutomation\nKnowledge Base\n     │\n     ▼\nConfluence\n     │\n     ▼\nPower BI / Atlassian Analytics\n```",
+   "why": "Atlassian presents JSM as connected workflows for requests, incidents, problems, changes, assets and knowledge, which this architecture mirrors.",
+   "refs": [
+    {
+     "title": "Best practices for IT teams using Jira Service Management",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/jira-service-management-cloud/docs/best-practices-for-jira-service-management/"
+    },
+    {
+     "title": "Atlassian's guide to ITSM best practices",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://www.atlassian.com/whitepapers/complete-guide-itsm"
+    }
+   ],
+   "related": [
+    "s-asset-model"
+   ]
+  },
+  {
+   "id": "jsm-x2",
+   "kind": "reference",
+   "title": "Common Mistakes to Avoid",
+   "phase": "monitoring",
+   "solutions": [
+    "jsm"
+   ],
+   "body": "1. Creating a workflow for every team.\n2. Creating hundreds of custom fields.\n3. Using projects as departments.\n4. Building CMDB relationships before service ownership exists.\n5. Creating too many SLAs.\n6. Automating broken processes.\n7. Implementing without service catalog design.\n8. Allowing unrestricted admin access.\n9. No governance board.\n10. No reporting strategy.",
+   "why": "Atlassian cautions that recommendations are starting points and that queues, escalations and automation grow unmanageable without design and review.",
+   "refs": [
+    {
+     "title": "Best practices for managing queues at scale",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/jira-service-management-cloud/docs/best-practices-for-managing-queues-at-scale/"
+    },
+    {
+     "title": "Best practices for managing escalations",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/jira-service-management-cloud/docs/best-practices-for-managing-escalations/"
+    },
+    {
+     "title": "How to Optimize Automation in Jira Cloud for Improved Efficiency",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/jira/kb/how-to-optimize-automation-in-jira-cloud-for-improved-efficiency/"
+    }
+   ],
+   "related": [
+    "s-governance"
+   ]
+  },
+  {
+   "id": "jsm-x3",
+   "kind": "reference",
+   "title": "Key Priorities for a Multi-Department Service Provider",
+   "phase": "closure",
+   "solutions": [
+    "jsm"
+   ],
+   "body": "1. Service catalog design.\n2. Assets data model.\n3. Customer segregation model.\n4. SLA model.\n5. Automation framework.\n6. Governance and reporting.\n\nThese six decisions will have more impact on long-term success than any workflow or portal configuration.",
+   "why": "Atlassian guidance for external customers and ITIL-based practices supports prioritizing catalog, access segregation and governance early.",
+   "refs": [
+    {
+     "title": "Best practices for serving external customers",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/jira-service-management-cloud/docs/best-practices-for-serving-external-customers/"
+    },
+    {
+     "title": "How to Manage Access to Jira Service Management Projects and Requests",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/jira/kb/manage-access-jira-service-management-projects-requests/"
+    },
+    {
+     "title": "Building an object schema for IT Asset Management (ITAM)",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/assets/docs/building-an-object-schema-for-it-assets-management-itam/"
+    }
+   ],
+   "related": [
+    "s-operating-model"
+   ]
+  },
+  {
+   "id": "confluence-1",
+   "kind": "step",
+   "title": "Design an Information Architecture First",
+   "phase": "initiation",
+   "solutions": [
+    "confluence"
+   ],
+   "body": "Before creating spaces, define:\n\n- Business domains\n- Team structure\n- Ownership model\n- Knowledge lifecycle\n- Search requirements\n\nRecommended hierarchy:\n\n```text\nOrganization\n├── Corporate\n├── IT\n├── HR\n├── Finance\n├── Sales\n├── Engineering\n└── Operations\n```\n\nAvoid creating spaces without a clear purpose.\n\n- Folders are plain containers (no content of their own) created from the content tree; use a parent page when context is needed.\n- Space admins can turn folders on or off per space, not site-wide.",
+   "why": "Atlassian advises planning the site and space structure before content grows, so people can find and trust what they need.",
+   "refs": [
+    {
+     "title": "Set up Your Confluence site and spaces",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://www.atlassian.com/software/confluence/resources/guides/get-started/set-up"
+    },
+    {
+     "title": "Organize and customize your Confluence space",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://www.atlassian.com/software/confluence/resources/guides/get-started/organize-customize"
+    },
+    {
+     "title": "Confluence use cases",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://www.atlassian.com/software/confluence/resources/guides/best-practices/use-cases"
+    },
+    {
+     "title": "Use folders to organize your work",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/confluence-cloud/docs/use-folders-to-organize-your-work/"
+    },
+    {
+     "title": "Organize your space",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/confluence-cloud/docs/organize-your-space/"
+    }
+   ],
+   "related": [
+    "confluence-3",
+    "confluence-8",
+    "confluence-14",
+    "confluence-choose-content-types",
+    "confluence-design-space-overview",
+    "confluence-x3",
+    "confluence-migration-rehearsal",
+    "confluence-rollout-and-training-plan",
+    "confluence-space-navigation-shortcuts"
+   ]
+  },
+  {
+   "id": "confluence-3",
+   "kind": "step",
+   "title": "Standardize Space Types",
+   "phase": "planning",
+   "solutions": [
+    "confluence"
+   ],
+   "body": "### Team Space\n\nPurpose:\n\n- Team documentation\n- Meeting notes\n- Procedures\n\n### Project Space\n\nPurpose:\n\n- Project documentation\n- Decisions\n- Status reporting\n\n### Knowledge Base Space\n\nPurpose:\n\n- Support articles\n- User guides\n- FAQs\n\n### Corporate Space\n\nPurpose:\n\n- Policies\n- Processes\n- Governance\n\n- Space overviews are auto-created per space; admins can set a custom overview template for new spaces, with separate templates for general and personal spaces.",
+   "why": "Matching space type to purpose keeps spaces focused and easier to navigate, as the Atlassian space guidance describes.",
+   "refs": [
+    {
+     "title": "Organize and customize your Confluence space",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://www.atlassian.com/software/confluence/resources/guides/get-started/organize-customize"
+    },
+    {
+     "title": "Set up Your Confluence site and spaces",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://www.atlassian.com/software/confluence/resources/guides/get-started/set-up"
+    },
+    {
+     "title": "Confluence use cases",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://www.atlassian.com/software/confluence/resources/guides/best-practices/use-cases"
+    },
+    {
+     "title": "Create a custom space overview template",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/confluence-cloud/docs/customize-default-space-content/"
+    },
+    {
+     "title": "Customize your space's overview",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/confluence-cloud/docs/set-up-your-space-homepage/"
+    }
+   ],
+   "related": [
+    "confluence-1",
+    "s-templates",
+    "confluence-14",
+    "confluence-design-space-overview",
+    "confluence-choose-content-types"
+   ]
+  },
+  {
+   "id": "confluence-6",
+   "kind": "step",
+   "title": "Build a Knowledge Management Process",
+   "phase": "planning",
+   "solutions": [
+    "confluence"
+   ],
+   "body": "Define ownership for:\n\n- Creation\n- Approval\n- Review\n- Archiving\n\nSuggested lifecycle:\n\n```text\nDraft\n ↓\nReview\n ↓\nApproved\n ↓\nPublished\n ↓\nArchived\n```\n\nKnowledge without ownership quickly becomes outdated.\n\n- Watching sends daily digests for edits by default; mentions and new pages are immediate. Use watch settings so owners track critical pages.",
+   "why": "Knowledge management is treated as a lifecycle with owners, not a one-off effort, in both Atlassian guidance and ISO 30401.",
+   "refs": [
+    {
+     "title": "Knowledge management for teams",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://www.atlassian.com/software/confluence/resources/guides/best-practices/knowledge-management"
+    },
+    {
+     "title": "ISO 30401:2018, Knowledge management systems - Requirements",
+     "publisher": "ISO",
+     "type": "ISO",
+     "url": "https://www.iso.org/obp/ui/#!iso:std:68683:en"
+    },
+    {
+     "title": "Watch pages, live docs, spaces, whiteboards, blogs, and slides",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/confluence-cloud/docs/watch-pages-spaces-and-blogs/"
+    }
+   ],
+   "related": [
+    "s-lifecycle",
+    "confluence-status-and-approval-workflow",
+    "confluence-9",
+    "confluence-tune-watch-notifications",
+    "jsm-manage-problems-and-known-errors",
+    "confluence-12",
+    "confluence-14"
+   ]
+  },
+  {
+   "id": "confluence-7",
+   "kind": "step",
+   "title": "Use Labels Strategically",
+   "phase": "execution",
+   "solutions": [
+    "confluence"
+   ],
+   "body": "Labels should support discovery.\n\nExamples:\n\n- onboarding\n- security\n- jira\n- confluence\n- infrastructure\n\nAvoid:\n\n- Duplicates\n- Similar spellings\n- Personal labels\n\nCreate a controlled taxonomy.\n\n- Labels are lowercase and cannot contain spaces; use hyphens.\n- Multiple labels in advanced search combine with OR only.\n\n- Labels are non-exclusive, so one page can appear under several categories; the Content by Label macro generates a label-based contents list.",
+   "why": "Labels power search filters, content reports and automation, but only when applied consistently.",
+   "refs": [
+    {
+     "title": "Use labels to organize content and attachments",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/confluence-cloud/docs/use-labels-to-organize-your-content/"
+    },
+    {
+     "title": "Insert the filter by label macro",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/confluence-cloud/docs/insert-the-filter-by-label-macro/"
+    },
+    {
+     "title": "Organize your space",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/confluence-cloud/docs/organize-your-space/"
+    }
+   ],
+   "related": [
+    "confluence-8",
+    "s-reporting",
+    "s-naming",
+    "confluence-space-navigation-shortcuts",
+    "confluence-rovo-search-readiness",
+    "s-automation"
+   ]
+  },
+  {
+   "id": "confluence-8",
+   "kind": "step",
+   "title": "Organize Content for Searchability",
+   "phase": "execution",
+   "solutions": [
+    "confluence"
+   ],
+   "body": "Structure pages by topic rather than team preference.\n\nGood:\n\n```text\nIdentity Management\n├── User Provisioning\n├── SSO Configuration\n└── Troubleshooting\n```\n\nPoor:\n\n```text\nJohn's Notes\nMiscellaneous\nRandom Documentation\n```\n\nUsers should be able to find content through navigation and search.\n\n- Site analytics' Searches tab shows searches, unique searchers and click-through rate; trending searches and most-clicked results point to gaps.",
+   "why": "Atlassian search covers titles, labels and filters, and Rovo search honors permissions, so structure directly drives findability.",
+   "refs": [
+    {
+     "title": "Search for content",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/confluence-cloud/docs/search-for-pages-and-posts/"
+    },
+    {
+     "title": "Search",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/rovo/docs/search/"
+    },
+    {
+     "title": "Set up an org-wide knowledge base",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://www.atlassian.com/software/confluence/resources/guides/best-practices/knowledge-base"
+    },
+    {
+     "title": "View insights on your site",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/confluence-cloud/docs/view-insights-on-your-site/"
+    }
+   ],
+   "related": [
+    "s-naming",
+    "confluence-7",
+    "confluence-rovo-search-readiness",
+    "confluence-search-insights-review",
+    "jsm-curate-knowledge-for-self-service",
+    "confluence-1",
+    "confluence-space-navigation-shortcuts"
+   ]
+  },
+  {
+   "id": "confluence-9",
+   "kind": "step",
+   "title": "Maintain Documentation Quality",
+   "phase": "execution",
+   "solutions": [
+    "confluence"
+   ],
+   "body": "Good documentation should:\n\n- Have a clear owner\n- Be up to date\n- Include screenshots where appropriate\n- Include business context\n- Include technical details when needed\n\nReview critical content regularly.\n\n- Choose pages for versioned content and live docs for fast collaborative notes; live docs have no drafts and changes show instantly.",
+   "why": "Atlassian plays recommend habits that keep pages current, and ISO 30401 expects knowledge to be maintained as an asset.",
+   "refs": [
+    {
+     "title": "Clutter-Free Confluence",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://www.atlassian.com/team-playbook/plays/clutter-free-confluence"
+    },
+    {
+     "title": "Knowledge management for teams",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://www.atlassian.com/software/confluence/resources/guides/best-practices/knowledge-management"
+    },
+    {
+     "title": "ISO 30401:2018, Knowledge management systems - Requirements",
+     "publisher": "ISO",
+     "type": "ISO",
+     "url": "https://www.iso.org/obp/ui/#!iso:std:68683:en"
+    },
+    {
+     "title": "Create and collaborate in real time with live docs",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/confluence-cloud/docs/create-and-collaborate-in-real-time-with-live-docs/"
+    },
+    {
+     "title": "Create, update, and manage written content",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/confluence-cloud/docs/create-edit-and-publish-a-page/"
+    }
+   ],
+   "related": [
+    "confluence-6",
+    "confluence-status-and-approval-workflow",
+    "s-lifecycle",
+    "confluence-choose-content-types",
+    "jira-define-done-together",
+    "confluence-tune-watch-notifications",
+    "confluence-keep-pages-fast",
+    "s-reporting"
+   ]
+  },
+  {
+   "id": "confluence-12",
+   "kind": "step",
+   "title": "Create Decision Records",
+   "phase": "execution",
+   "solutions": [
+    "confluence"
+   ],
+   "body": "Record important decisions.\n\nTemplate:\n\n```text\nDecision\nContext\nOptions Considered\nSelected Option\nConsequences\nOwner\nDate\n```\n\nThis reduces knowledge loss.",
+   "why": "Recording options and outcomes preserves context; Atlassian offers decision templates and formal approvals for important calls.",
+   "refs": [
+    {
+     "title": "Decision matrix template",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://www.atlassian.com/software/confluence/templates/decision-matrix"
+    },
+    {
+     "title": "Request and manage approvals in Confluence",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/confluence-cloud/docs/request-and-manage-approvals-in-confluence/"
+    }
+   ],
+   "related": [
+    "confluence-status-and-approval-workflow",
+    "s-templates",
+    "confluence-6",
+    "jsm-match-change-rigor-to-risk",
+    "s-integration"
+   ]
+  },
+  {
+   "id": "confluence-14",
+   "kind": "step",
+   "title": "Build an Enterprise Knowledge Base",
+   "phase": "planning",
+   "solutions": [
+    "confluence"
+   ],
+   "body": "Recommended categories:\n\n```text\nHow-To Guides\nPolicies\nStandards\nArchitecture\nOperations\nTroubleshooting\nTraining\nFAQs\n```\n\nMake knowledge reusable across teams.",
+   "why": "A shared knowledge base turns scattered team pages into reusable answers, per Atlassian guidance and ISO 30401.",
+   "refs": [
+    {
+     "title": "Set up an org-wide knowledge base",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://www.atlassian.com/software/confluence/resources/guides/best-practices/knowledge-base"
+    },
+    {
+     "title": "Knowledge management for teams",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://www.atlassian.com/software/confluence/resources/guides/best-practices/knowledge-management"
+    },
+    {
+     "title": "ISO 30401:2018, Knowledge management systems - Requirements",
+     "publisher": "ISO",
+     "type": "ISO",
+     "url": "https://www.iso.org/obp/ui/#!iso:std:68683:en"
+    }
+   ],
+   "related": [
+    "confluence-3",
+    "confluence-6",
+    "confluence-rovo-search-readiness",
+    "jsm-curate-knowledge-for-self-service",
+    "confluence-1"
+   ]
+  },
+  {
+   "id": "confluence-status-and-approval-workflow",
+   "kind": "step",
+   "title": "Use Statuses and Approvals for Trust",
+   "phase": "execution",
+   "solutions": [
+    "confluence"
+   ],
+   "body": "Make a page's reliability visible at a glance instead of relying on memory.\n\n- Enable content statuses per space and agree a short, shared set (for example Draft, In review, Ready).\n- Use formal approvals for policies, procedures and legal or finance pages.\n- Name required approvers and a due date so reviews do not stall.\n- Space admins can require approval before publishing.\n\n### Good to know\n\n| Feature | Plan |\n|--------|--------|\n| Statuses | Space-enabled |\n| Approvals | Premium / Enterprise, pages only |\n\nDecisions and activity stay on the page for later audit.",
+   "why": "Readers can tell approved guidance from drafts, and approval history gives a record for business-critical content.",
+   "refs": [
+    {
+     "title": "Add a status to your content",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/confluence-cloud/docs/add-a-status-to-your-page-or-blog/"
+    },
+    {
+     "title": "Request and manage approvals in Confluence",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/confluence-cloud/docs/request-and-manage-approvals-in-confluence/"
+    }
+   ],
+   "related": [
+    "confluence-6",
+    "confluence-9",
+    "confluence-12",
+    "confluence-tune-watch-notifications"
+   ],
+   "topic": "workflows"
+  },
+  {
+   "id": "confluence-migration-rehearsal",
+   "kind": "step",
+   "title": "Rehearse Content Migration",
+   "phase": "execution",
+   "solutions": [
+    "confluence"
+   ],
+   "body": "Treat moving content into Confluence Cloud as a staged project.\n\n- Work through the pre-migration checklist: user plan, user limits, duplicate emails, trusted domains.\n- Run a trial migration on a test or staging site first.\n- Pre-migrate users, groups and attachments to shorten cut-over.\n- Rename groups that clash with Cloud-reserved names.\n- Migrate only users referenced in moved spaces and audit Marketplace apps.\n- Back up the destination site, since imports can overwrite it.",
+   "why": "Trial runs and checklists surface issues early and cut downtime on the real migration day.",
+   "refs": [
+    {
+     "title": "Confluence pre-migration checklist",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/migration/docs/confluence-pre-migration-checklist/"
+    },
+    {
+     "title": "Test your migration to cloud",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/migration/docs/test-your-server-to-cloud-migration/"
+    },
+    {
+     "title": "Confluence Cloud Migration Assistant",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/migration/docs/confluence-cloud-migration-assistant-to-migrate/"
+    }
+   ],
+   "related": [
+    "confluence-1",
+    "s-governance",
+    "s-permissions",
+    "confluence-export-before-decommission"
+   ],
+   "topic": "migration"
+  },
+  {
+   "id": "confluence-rovo-search-readiness",
+   "kind": "step",
+   "title": "Make Knowledge Findable in AI Search",
+   "phase": "execution",
+   "solutions": [
+    "confluence"
+   ],
+   "body": "Prepare content so search and chat assistants return good answers.\n\n- Use clear titles, labels and topic-based hierarchy so results are meaningful.\n- Remember Rovo search respects permissions, so overly restricted pages remain invisible.\n- Connect chat tools so people can ask questions and turn threads into pages after confirmation.\n- Retire outdated pages; archived items drop from quick search.\n\nTest with real questions from your support or onboarding teams.",
+   "why": "AI and chat search rely on well-organized, permissioned content, so good structure pays off beyond Confluence itself.",
+   "refs": [
+    {
+     "title": "Search",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/rovo/docs/search/"
+    },
+    {
+     "title": "Using Confluence with chat: Slack and Microsoft Teams",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://www.atlassian.com/software/confluence/resources/guides/extend-functionality/slack-microsoft-teams"
+    },
+    {
+     "title": "Search for content",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/confluence-cloud/docs/search-for-pages-and-posts/"
+    }
+   ],
+   "related": [
+    "s-naming",
+    "confluence-7",
+    "confluence-8",
+    "confluence-14",
+    "confluence-search-insights-review"
+   ],
+   "topic": "search"
+  },
+  {
+   "id": "confluence-define-classification-levels",
+   "kind": "step",
+   "title": "Define Data Classification Levels",
+   "phase": "initiation",
+   "solutions": [
+    "confluence"
+   ],
+   "body": "Agree how sensitive information is labelled before content piles up.\n\n- Org admins create the levels once in Atlassian Administration; they apply across Confluence, Jira and Jira Service Management.\n- Base the scheme on sensitivity, data type or regulation, and start from the template of common levels.\n- Set an organization default, normally the least sensitive level.\n- Write one-line handling guidance for each level; authors see it in the badge under the title.\n- Cloud use requires Atlassian Guard Premium, so confirm licensing early.\n\nPublish the scheme on a governance page so authors know which level to choose.",
+   "why": "Classification is a labelling layer that feeds data security policies, so the levels and defaults must be agreed before authors start labelling.",
+   "refs": [
+    {
+     "title": "What is data classification?",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/security-and-access-policies/docs/what-is-data-classification/"
+    },
+    {
+     "title": "Manage classification levels",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/security-and-access-policies/docs/manage-classification-levels"
+    },
+    {
+     "title": "Classify content",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/confluence-cloud/docs/classify-a-page-or-blogpost"
+    }
+   ],
+   "related": [
+    "s-governance",
+    "s-permissions",
+    "confluence-space-default-classification"
+   ],
+   "topic": "security"
+  },
+  {
+   "id": "confluence-space-default-classification",
+   "kind": "step",
+   "title": "Set Space-Level Classification Defaults",
+   "phase": "planning",
+   "solutions": [
+    "confluence"
+   ],
+   "body": "Decide per space how sensitive its content is expected to be.\n\n- Space admins set the default in Space settings under Data protection, then Data classification.\n- The default covers new and existing content in the space.\n- Individual pages can be classified higher; they cannot go below the space or organization default.\n- A page-level label does not pass down to child pages.\n- Admins can choose whether a space may sit below the organization default.\n\nRecord the chosen level in each space's planning notes and review it when the space purpose changes.",
+   "why": "Space defaults make sure content is labelled consistently from creation, and the hierarchy prevents accidental downgrades.",
+   "refs": [
+    {
+     "title": "Set a default classification level for content",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/confluence-cloud/docs/set-a-default-classification-level-for-content/"
+    },
+    {
+     "title": "What is data classification?",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/security-and-access-policies/docs/what-is-data-classification/"
+    }
+   ],
+   "related": [
+    "s-permissions",
+    "confluence-define-classification-levels",
+    "s-governance"
+   ],
+   "topic": "security"
+  },
+  {
+   "id": "confluence-rollout-and-training-plan",
+   "kind": "step",
+   "title": "Plan Rollout and Training Together",
+   "phase": "initiation",
+   "solutions": [
+    "confluence"
+   ],
+   "body": "Treat adoption as a project with people and process tracks.\n\n- Share the rollout plan and the reasoning behind decisions with the people being invited.\n- Pilot with one or two motivated teams, then widen in waves.\n- Offer layered learning: Atlassian University courses, demo sessions, short videos and the community adoption guide.\n- Name champions per team who answer questions and model good habits.\n- Provide an FAQ and a support route, and answer misinformation quickly.\n\nRe-run short refreshers whenever new features such as whiteboards or databases are enabled.",
+   "why": "Atlassian's rollout material pairs communication and training with the technical setup, since adoption rarely follows tool availability alone.",
+   "refs": [
+    {
+     "title": "Confluence Resource Center",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://www.atlassian.com/software/confluence/resources"
+    },
+    {
+     "title": "Confluence Adoption Guide",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://community.atlassian.com/learning/adoption/confluence"
+    }
+   ],
+   "related": [
+    "confluence-1",
+    "confluence-adoption-targets",
+    "s-reporting",
+    "confluence-tune-watch-notifications"
+   ],
+   "topic": "training-adoption"
+  },
+  {
+   "id": "confluence-adoption-targets",
+   "kind": "step",
+   "title": "Set Adoption Targets Before Launch",
+   "phase": "initiation",
+   "solutions": [
+    "confluence"
+   ],
+   "body": "Decide what success looks like while it is still cheap to measure.\n\n- Pick a few indicators available in site analytics: views, people viewing, content created and updated, searches and click-through rate.\n- Capture a baseline, then set targets per wave or team.\n- Agree who reviews the numbers and how often.\n- Note that analytics only show spaces and content the viewer can access, and that access to analytics is itself permission-controlled.\n- Add a qualitative check, such as a short survey after the pilot.\n\nRevisit targets after the first quarter.",
+   "why": "Site analytics expose usage and search effectiveness, so setting baselines at launch lets you show whether adoption is actually improving.",
+   "refs": [
+    {
+     "title": "View insights on your site",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/confluence-cloud/docs/view-insights-on-your-site/"
+    },
+    {
+     "title": "View insights on spaces",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/confluence-cloud/docs/view-insights-on-spaces/"
+    }
+   ],
+   "related": [
+    "s-reporting",
+    "confluence-rollout-and-training-plan",
+    "confluence-search-insights-review"
+   ],
+   "topic": "reporting"
+  },
+  {
+   "id": "confluence-design-space-overview",
+   "kind": "step",
+   "title": "Design a Useful Space Overview",
+   "phase": "planning",
+   "solutions": [
+    "confluence"
+   ],
+   "body": "Make the space landing page answer who, what and where within seconds.\n\n- Open with the space purpose, a header image and contacts or channels.\n- Link goals, roadmaps or OKRs; use excerpt include to show highlights.\n- List key pages with smart links or a content report filtered by label.\n- Add a space-scoped search box and a recently updated feed.\n- Surface current Jira work with the Jira issues macro.\n- Start from a team homepage template, or have an admin set a custom overview template for new spaces.\n\nRemember that changing the overview changes which children appear in the sidebar; nest pages again via Reorder.",
+   "why": "A planned overview acts as the space's front door and reduces searching, especially for newcomers.",
+   "refs": [
+    {
+     "title": "Customize your space's overview",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/confluence-cloud/docs/set-up-your-space-homepage/"
+    },
+    {
+     "title": "Create a custom space overview template",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/confluence-cloud/docs/customize-default-space-content/"
+    },
+    {
+     "title": "Change the landing page",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/confluence-cloud/docs/configure-the-site-homepage/"
+    }
+   ],
+   "related": [
+    "confluence-3",
+    "confluence-space-navigation-shortcuts",
+    "s-automation",
+    "confluence-1",
+    "s-templates"
+   ],
+   "topic": "knowledge-base"
+  },
+  {
+   "id": "confluence-space-navigation-shortcuts",
+   "kind": "step",
+   "title": "Tailor Sidebar Features and Shortcuts",
+   "phase": "planning",
+   "solutions": [
+    "confluence"
+   ],
+   "body": "Shape navigation to match how the team works.\n\n- Space admins choose which items show in the sidebar under Space settings, General, Features.\n- Add shortcuts to pages people need daily, to related spaces or to external sites, and reorder them.\n- Hide features the team will not use, such as blogs or apps.\n- Agree guidelines for folders and labels and write them on the overview.\n- Labels are non-exclusive, so one page can sit under several categories; the Content by Label macro builds a topic index.\n\nReview the sidebar after reorganizations.",
+   "why": "Atlassian guidance ties findability to a deliberate sidebar and agreed labelling rules, not just page hierarchy.",
+   "refs": [
+    {
+     "title": "Organize your space",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/confluence-cloud/docs/organize-your-space/"
+    },
+    {
+     "title": "Use folders to organize your work",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/confluence-cloud/docs/use-folders-to-organize-your-work/"
+    }
+   ],
+   "related": [
+    "confluence-1",
+    "confluence-8",
+    "confluence-design-space-overview",
+    "confluence-7"
+   ],
+   "topic": "knowledge-base"
+  },
+  {
+   "id": "confluence-choose-content-types",
+   "kind": "step",
+   "title": "Choose the Right Content Type",
+   "phase": "planning",
+   "solutions": [
+    "confluence"
+   ],
+   "body": "Match the container to how the content will be used.\n\n- Pages: versioned, drafted, published content such as policies and documentation.\n- Live docs: real-time co-editing with no drafts, suited to meeting notes and working sessions; avoid for sensitive material.\n- Blog posts: dated news shown newest first.\n- Whiteboards: visual workshops. Databases: structured records.\n- Folders: plain containers with no content of their own; use a parent page when context is needed.\n- Space admins can switch some types on or off per space.\n\nPublish a one-page guide so authors do not guess.",
+   "why": "Different content types have different features, such as drafts, history and instant editing, so choosing deliberately avoids rework and sprawl.",
+   "refs": [
+    {
+     "title": "Organize your space",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/confluence-cloud/docs/organize-your-space/"
+    },
+    {
+     "title": "Create and collaborate in real time with live docs",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/confluence-cloud/docs/create-and-collaborate-in-real-time-with-live-docs/"
+    },
+    {
+     "title": "Create, update, and manage written content",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/confluence-cloud/docs/create-edit-and-publish-a-page/"
+    },
+    {
+     "title": "Use folders to organize your work",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/confluence-cloud/docs/use-folders-to-organize-your-work/"
+    }
+   ],
+   "related": [
+    "confluence-3",
+    "s-templates",
+    "confluence-structured-data-databases",
+    "confluence-whiteboard-to-work",
+    "confluence-1",
+    "confluence-9"
+   ],
+   "topic": "collaboration"
+  },
+  {
+   "id": "confluence-jira-macros-smart-links",
+   "kind": "step",
+   "title": "Use Jira Macros and Smart Links",
+   "phase": "execution",
+   "solutions": [
+    "confluence"
+   ],
+   "body": "Keep documents and delivery data in step without copying.\n\n- Paste a Jira URL and let it convert to a smart link; hover shows details and lets you change status.\n- Use the Jira issues macro in basic or JQL mode, or count view for a single total.\n- Pasting a Jira filter or search URL converts it to a JQL query.\n- Choose columns deliberately and keep lists short to stay readable.\n- Link from Jira back to the documentation page so both sides are traversable.\n\nPrefer one JQL query per hub page over many separate lists.",
+   "why": "Live Jira data in pages avoids stale status tables and keeps Confluence for context while Jira tracks the work.",
+   "refs": [
+    {
+     "title": "Display Jira work items in a list",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/confluence-cloud/docs/insert-the-jira-issues-macro/"
+    },
+    {
+     "title": "Use Smart Links to collaborate across apps",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/platform-experiences/docs/use-smart-links-to-collaborate-across-products/"
+    },
+    {
+     "title": "Use Jira and Confluence together",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/confluence-cloud/docs/use-jira-and-confluence-together/"
+    }
+   ],
+   "related": [
+    "s-integration",
+    "s-reporting",
+    "confluence-keep-pages-fast"
+   ],
+   "topic": "integration"
+  },
+  {
+   "id": "confluence-whiteboard-to-work",
+   "kind": "step",
+   "title": "Turn Whiteboard Sessions into Work",
+   "phase": "execution",
+   "solutions": [
+    "confluence"
+   ],
+   "body": "Use whiteboards for divergent thinking, then capture outcomes elsewhere.\n\n- Start from a template for retros, brainstorms or planning.\n- Place each board in a sensible spot in the space so it is not lost.\n- Convert sticky notes and shapes into Jira work items, or import existing issues by search or JQL.\n- Embed a board link in Confluence or Jira, or copy text into a page.\n- Share with the group and let people see who is editing live.\n- Check known limits first, such as collaborator and element caps, and lack of screen reader support.\n\nClose each session with an owner for follow-up actions.",
+   "why": "Whiteboards help teams ideate quickly, and Atlassian stresses organizing them and linking them to real work.",
+   "refs": [
+    {
+     "title": "Master the whiteboard",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://www.atlassian.com/software/confluence/resources/guides/best-practices/whiteboards-best-practices"
+    },
+    {
+     "title": "Collaborate with your team using whiteboards",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/confluence-cloud/docs/collaborate-with-your-team-using-whiteboards/"
+    }
+   ],
+   "related": [
+    "s-integration",
+    "confluence-choose-content-types"
+   ],
+   "topic": "collaboration"
+  },
+  {
+   "id": "confluence-structured-data-databases",
+   "kind": "step",
+   "title": "Model Structured Data in Databases",
+   "phase": "execution",
+   "solutions": [
+    "confluence"
+   ],
+   "body": "Use databases for records that need fields, filters and several views.\n\n- Create from the Create button, the sidebar plus, or the database command; Rovo can draft a starting structure.\n- Choose field types deliberately and name fields clearly.\n- Define views (table, card, board) with filters and sorts; embeds inherit the view in use when the link was copied.\n- Embed or link the database wherever smart links work.\n- Deleting a field removes its data from every entry, so confirm first.\n- Large databases can load slowly; split by topic or time.\n\nAccess follows normal space permissions.",
+   "why": "Databases give structure to lists such as inventories or trackers, but design choices affect performance and data safety.",
+   "refs": [
+    {
+     "title": "Get started with Confluence databases",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/confluence-cloud/docs/get-started-with-confluence-databases/"
+    },
+    {
+     "title": "Create a database",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/confluence-cloud/docs/create-a-database/"
+    }
+   ],
+   "related": [
+    "s-reporting",
+    "confluence-choose-content-types",
+    "confluence-keep-pages-fast"
+   ],
+   "topic": "knowledge-base"
+  },
+  {
+   "id": "confluence-tune-watch-notifications",
+   "kind": "step",
+   "title": "Tune Watching and Notifications",
+   "phase": "execution",
+   "solutions": [
+    "confluence"
+   ],
+   "body": "Keep people informed without overloading inboxes.\n\n- Anyone with view access can watch a page, live doc, blog, slides or whole space.\n- Autowatch follows content you create or edit; switch it off if mail grows noisy.\n- Mentions and new pages arrive immediately; edits default to a daily digest, with per-update emails optional.\n- Watching a whiteboard only notifies on mentions and replies.\n- Use the Watches page in your profile to prune old subscriptions.\n- Macro-only changes do not trigger alerts, so mention people for key updates.\n\nAdd watch guidance to your onboarding checklist.",
+   "why": "Predictable notification settings help owners see changes to critical pages while limiting noise that causes people to ignore mail.",
+   "refs": [
+    {
+     "title": "Watch pages, live docs, spaces, whiteboards, blogs, and slides",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/confluence-cloud/docs/watch-pages-spaces-and-blogs/"
+    }
+   ],
+   "related": [
+    "confluence-status-and-approval-workflow",
+    "confluence-rollout-and-training-plan",
+    "confluence-9",
+    "confluence-6"
+   ],
+   "topic": "collaboration"
+  },
+  {
+   "id": "confluence-keep-pages-fast",
+   "kind": "step",
+   "title": "Keep Pages Light and Fast",
+   "phase": "execution",
+   "solutions": [
+    "confluence"
+   ],
+   "body": "Prevent slow-loading pages before readers complain.\n\n- Atlassian's slow-page guidance names macros that pull data, include other pages, or appear in large numbers as common causes.\n- Split very long pages into a parent with child pages.\n- Limit large tables and heavy link lists.\n- Cap list-style macros (for example Jira issues) with filters and a sensible row count.\n- Size databases sensibly, since big ones load slowly.\n- Test heavy hub pages on a normal connection.\n\nThis KB article targets Data Center, so treat its thresholds as guidance for Cloud.",
+   "why": "Page rendering time depends on content design, and the same drivers (data macros, size) apply to Cloud even where limits differ.",
+   "refs": [
+    {
+     "title": "Some pages in Confluence are slow to load",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/confluence/kb/some-pages-in-confluence-are-slow-to-load/"
+    },
+    {
+     "title": "Get started with Confluence databases",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/confluence-cloud/docs/get-started-with-confluence-databases/"
+    }
+   ],
+   "related": [
+    "confluence-jira-macros-smart-links",
+    "confluence-structured-data-databases",
+    "confluence-9"
+   ],
+   "topic": "scale-performance"
+  },
+  {
+   "id": "confluence-search-insights-review",
+   "kind": "step",
+   "title": "Review Search Insights Monthly",
+   "phase": "monitoring",
+   "solutions": [
+    "confluence"
+   ],
+   "body": "Use search data to find what people cannot find.\n\n- Open site analytics, Searches tab, and check searches, unique searchers and click-through rate.\n- Review trending searches on the Overview tab.\n- For a low-click term, inspect the most-clicked content and spaces for it.\n- Fix gaps: create the missing page, retitle, add labels, or add a shortcut.\n- Treat counts as approximations when row details differ slightly from tables.\n- Export Spaces and Users tabs to CSV for trend tracking.\n\nLog each fix so improvements are measurable next month.",
+   "why": "Search analytics show what people look for and whether they click results, which directs content and labelling fixes.",
+   "refs": [
+    {
+     "title": "View insights on your site",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/confluence-cloud/docs/view-insights-on-your-site/"
+    },
+    {
+     "title": "View insights on spaces",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/confluence-cloud/docs/view-insights-on-spaces/"
+    }
+   ],
+   "related": [
+    "confluence-8",
+    "confluence-rovo-search-readiness",
+    "s-reporting",
+    "confluence-adoption-targets"
+   ],
+   "topic": "search"
+  },
+  {
+   "id": "confluence-audit-log-review",
+   "kind": "step",
+   "title": "Review the Audit Log Routinely",
+   "phase": "monitoring",
+   "solutions": [
+    "confluence"
+   ],
+   "body": "Catch risky administrative changes early.\n\n- Confluence admins can view the log (not on the Free plan).\n- It records space creation, archiving and deletion, imports and exports, user and group changes, permission and restriction changes, public link settings, template changes and trash emptying.\n- It does not log content edits; use version history for those.\n- Default retention is one year (one to twelve months); export to CSV to keep longer.\n- Filter by keyword and dates to investigate.\n\nSchedule a monthly look at permission and space-deletion events.",
+   "why": "The log gives evidence for who changed access or removed spaces, complementing permission inspection tools.",
+   "refs": [
+    {
+     "title": "View the audit log",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/confluence-cloud/docs/view-the-audit-log/"
+    }
+   ],
+   "related": [
+    "s-permissions",
+    "confluence-space-retirement",
+    "s-governance"
+   ],
+   "topic": "security"
+  },
+  {
+   "id": "confluence-space-retirement",
+   "kind": "step",
+   "title": "Retire Spaces: Archive Before Trash",
+   "phase": "closure",
+   "solutions": [
+    "confluence"
+   ],
+   "body": "Choose the reversible option first when decommissioning a space.\n\n- Archiving hides the space from normal navigation; a space admin can restore it anytime.\n- Trashing means only a Confluence admin can restore or permanently delete it.\n- Review Trashed spaces under Data management; trashed spaces are permanently deleted after 60 days.\n- Permanent deletion cannot be undone and can take hours.\n- The space key stays reserved until deletion completes.\n\nConfirm owner approval and a dependency check (links, Jira references) before trashing.",
+   "why": "Atlassian recommends archiving if you may need the space again, because trashed spaces are admin-only and eventually purged.",
+   "refs": [
+    {
+     "title": "Delete a space",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/confluence-cloud/docs/delete-a-space/"
+    },
+    {
+     "title": "Archive a space",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/confluence-cloud/docs/archive-a-space/"
+    }
+   ],
+   "related": [
+    "s-lifecycle",
+    "confluence-export-before-decommission",
+    "confluence-audit-log-review"
+   ],
+   "topic": "lifecycle"
+  },
+  {
+   "id": "confluence-export-before-decommission",
+   "kind": "step",
+   "title": "Export Before You Decommission",
+   "phase": "closure",
+   "solutions": [
+    "confluence"
+   ],
+   "body": "Keep a portable copy of anything that must outlive the space.\n\n- Export from Space settings, General, Export space.\n- Pick the format by purpose: CSV for another Cloud site, XML for Data Center, HTML for a static site, PDF for reading.\n- Note limits, for example HTML omits blog posts and page comments.\n- Store exports where records policy requires and record the location on the retirement checklist.\n- Test one export opens before deleting anything.\n\nPair this with the archive-first routine.",
+   "why": "Cloud has no routine backup restore for deleted spaces, so a verified export is the safety copy for compliance and recovery.",
+   "refs": [
+    {
+     "title": "Export a space's content as Word, PDF, or data files",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/confluence-cloud/docs/export-content-to-word-pdf-html-and-xml/"
+    },
+    {
+     "title": "Delete a space",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/confluence-cloud/docs/delete-a-space/"
+    }
+   ],
+   "related": [
+    "confluence-space-retirement",
+    "confluence-migration-rehearsal",
+    "s-lifecycle"
+   ],
+   "topic": "migration"
+  },
+  {
+   "id": "confluence-x1",
+   "kind": "reference",
+   "title": "Recommended Enterprise Architecture",
+   "phase": "planning",
+   "solutions": [
+    "confluence"
+   ],
+   "body": "```text\nUsers\n  │\n  ▼\nConfluence\n  │\n ┌──────────────┬──────────────┬──────────────┐\n ▼              ▼              ▼\nKnowledge    Projects      Governance\nBase         Content       Content\n  │\n  ▼\nJira Integration\n  │\n  ▼\nReporting / Analytics\n```",
+   "why": "Atlassian shows Confluence connected to Jira, chat and search so knowledge sits where work happens.",
+   "refs": [
+    {
+     "title": "Using Confluence and Jira together",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://www.atlassian.com/software/confluence/resources/guides/extend-functionality/confluence-jira"
+    },
+    {
+     "title": "Using Confluence with chat: Slack and Microsoft Teams",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://www.atlassian.com/software/confluence/resources/guides/extend-functionality/slack-microsoft-teams"
+    },
+    {
+     "title": "Set up an org-wide knowledge base",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://www.atlassian.com/software/confluence/resources/guides/best-practices/knowledge-base"
+    }
+   ],
+   "related": [
+    "s-integration"
+   ]
+  },
+  {
+   "id": "confluence-x2",
+   "kind": "reference",
+   "title": "Common Mistakes to Avoid",
+   "phase": "monitoring",
+   "solutions": [
+    "confluence"
+   ],
+   "body": "1. Creating spaces without ownership.\n2. No information architecture.\n3. Excessive page restrictions.\n4. No content review process.\n5. Duplicate documentation.\n6. Too many labels.\n7. Unstructured project spaces.\n8. Poor naming conventions.\n9. No archive strategy.\n10. Treating Confluence as a file dump.",
+   "why": "Clutter, unowned spaces and over-restriction are the recurring problems Atlassian plays and permission guidance warn about.",
+   "refs": [
+    {
+     "title": "Clutter-Free Confluence",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://www.atlassian.com/team-playbook/plays/clutter-free-confluence"
+    },
+    {
+     "title": "Manage permissions",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://www.atlassian.com/software/confluence/resources/guides/get-started/manage-permissions"
+    }
+   ],
+   "related": [
+    "s-governance"
+   ]
+  },
+  {
+   "id": "confluence-x3",
+   "kind": "reference",
+   "title": "Key Success Factors",
+   "phase": "closure",
+   "solutions": [
+    "confluence"
+   ],
+   "body": "1. Clear ownership.\n2. Consistent templates.\n3. Strong governance.\n4. Defined lifecycle management.\n5. Searchable information architecture.\n6. Jira integration strategy.\n7. Regular content reviews.\n\nOrganizations that treat Confluence as a managed knowledge platform rather than a documentation repository achieve better collaboration, faster onboarding, improved knowledge retention, and higher user adoption.",
+   "why": "Ownership, lifecycle and governance recur across Atlassian guides and ISO 30401 as conditions for lasting knowledge value.",
+   "refs": [
+    {
+     "title": "Knowledge management for teams",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://www.atlassian.com/software/confluence/resources/guides/best-practices/knowledge-management"
+    },
+    {
+     "title": "ISO 30401:2018, Knowledge management systems - Requirements",
+     "publisher": "ISO",
+     "type": "ISO",
+     "url": "https://www.iso.org/obp/ui/#!iso:std:68683:en"
+    },
+    {
+     "title": "Clutter-Free Confluence",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://www.atlassian.com/team-playbook/plays/clutter-free-confluence"
+    }
+   ],
+   "related": [
+    "confluence-1"
+   ]
+  },
+  {
+   "id": "assets-scope-assets-to-one-problem",
+   "kind": "step",
+   "title": "Start Assets with One Problem",
+   "phase": "initiation",
+   "solutions": [
+    "assets"
+   ],
+   "body": "A configuration database fails when it tries to hold everything at once. Atlassian advises tying the first release to a single, concrete problem.\n\n- Pick one pain point, such as slow incident diagnosis or unpredictable change outcomes.\n- Map the services tied to that problem first, then add only the assets that support it.\n- Treat Assets as a \"single pane of glass\" for data you actually use, not a copy of every system.\n- Include a data item only if an ITSM practice consumes it.\n- Grow in small increments that are easy to verify, and write down the success measure for each increment.",
+   "why": "Atlassian names scope creep as a common cause of CMDB failure and recommends incremental build-up around one problem. A narrow first scope also keeps data quality reachable.",
+   "refs": [
+    {
+     "title": "7 practical ways to avoid CMDB failure",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://www.atlassian.com/blog/jira-service-management/how-to-avoid-cmdb-failure"
+    },
+    {
+     "title": "What Is CMDB? Configuration Management Database",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://www.atlassian.com/itsm/it-asset-management/cmdb"
+    },
+    {
+     "title": "ITIL 4 Practitioner: Service Configuration Management",
+     "publisher": "PeopleCert",
+     "type": "ITIL",
+     "url": "https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil-4-practitioner-service-configuration-management-3800"
+    }
+   ],
+   "related": [
+    "s-governance",
+    "s-asset-model",
+    "jsm-1",
+    "assets-confirm-jsm-dependency-and-usage",
+    "assets-review-schema-and-capture-lessons"
+   ],
+   "topic": "governance"
+  },
+  {
+   "id": "assets-confirm-jsm-dependency-and-usage",
+   "kind": "step",
+   "title": "Confirm JSM Dependency and Usage Budget",
+   "phase": "initiation",
+   "solutions": [
+    "assets"
+   ],
+   "body": "Assets is delivered with Jira Service Management and its value in service operations comes from linking objects to JSM work. Confirm the prerequisites before committing.\n\n- Check that your site, plan and edition include Assets and that the project you will link is a JSM project.\n- Remember that linking objects to requests, incidents, problems and changes is the capability JSM adds.\n- Estimate the object count for the planned scope; usage is measured per object, not per attribute.\n- Review included allowance, current usage and forecast in Atlassian Administration.\n- Put the cost of additional capacity into the business case.",
+   "why": "Atlassian documents Assets as available from any Jira app, with JSM adding links to requests, incidents, problems and changes, and bills extra capacity by object count. Early checks avoid surprises.",
+   "refs": [
+    {
+     "title": "What is Assets?",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/assets/docs/what-is-assets-in-jira-service-management-cloud/"
+    },
+    {
+     "title": "How Assets object usage works",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/assets/docs/what-is-feature-usage-and-how-it-works/"
+    },
+    {
+     "title": "Manage Assets usage and limits",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/assets/docs/increase-the-usage-limit-for-assets/"
+    }
+   ],
+   "related": [
+    "assets-scope-assets-to-one-problem",
+    "assets-watch-object-usage-and-growth",
+    "jsm-1",
+    "s-asset-model"
+   ],
+   "topic": "governance"
+  },
+  {
+   "id": "assets-stay-within-attribute-and-reference-limits",
+   "kind": "step",
+   "title": "Stay Within Recommended Schema Limits",
+   "phase": "planning",
+   "solutions": [
+    "assets"
+   ],
+   "body": "Assets behaves like a database and performs best with a deliberate structure. Atlassian publishes recommended limits; plan the design inside them.\n\n| Element | Recommendation |\n|---|---|\n| Attributes per object type | 35 or fewer (simple types) |\n| Textarea attributes per object | 2 (5,000 characters each) |\n| User and group attributes | 1 each, up to 20 users |\n| Reference attributes per object | 3 |\n| Linked objects per reference | 10 |\n\n- Store a detail as an attribute only if it needs no owner, lifecycle or reporting of its own; otherwise make it an object type.\n- Split heavy types instead of adding attributes.\n- Fixed technical limits apply regardless of plan.",
+   "why": "Atlassian strongly recommends these limits to avoid performance and reliability problems, and notes that fixed technical limits apply to every site. Designing within them avoids later rework.",
+   "refs": [
+    {
+     "title": "Recommended data structure for an Assets schema",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/assets/docs/recommended-data-structure-for-an-assets-schema/"
+    },
+    {
+     "title": "Optimize your schemas for usage",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/assets/docs/optimize-your-schemas-for-usage/"
+    },
+    {
+     "title": "Manage Assets usage and limits",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/assets/docs/increase-the-usage-limit-for-assets/"
+    }
+   ],
+   "related": [
+    "s-asset-model",
+    "assets-plan-aql-and-filter-scope",
+    "s-automation"
+   ],
+   "topic": "scale-performance"
+  },
+  {
+   "id": "assets-define-object-status-lifecycle",
+   "kind": "step",
+   "title": "Define Object Statuses and Lifecycle",
+   "phase": "planning",
+   "solutions": [
+    "assets"
+   ],
+   "body": "Give every asset class a clear lifecycle so reports and automation can rely on it.\n\n- Add a status attribute to each object type that has a lifecycle (for example ordered, in use, in repair, retired).\n- Use the three status categories (active, pending, inactive) consistently so queries and rules can target a category.\n- Prefer global statuses for states shared across schemas, and schema-specific ones for local states.\n- Statuses carry a system name used in AQL and automation, so choose stable names.\n- Update an existing object when its state changes instead of creating another; model history deliberately if needed.\n- Pair status with owner, location and assignment attributes.",
+   "why": "Atlassian defines status as an object attribute with active, pending and inactive categories and recommends updating current state in place. A defined lifecycle underpins retirement and reporting.",
+   "refs": [
+    {
+     "title": "What is a status?",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/assets/docs/what-is-a-status/"
+    },
+    {
+     "title": "Building an object schema for IT Asset Management (ITAM)",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/assets/docs/building-an-object-schema-for-it-assets-management-itam/"
+    },
+    {
+     "title": "Optimize your schemas for usage",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/assets/docs/optimize-your-schemas-for-usage/"
+    },
+    {
+     "title": "ISO/IEC 19770-1:2017 - Information technology — IT asset management — Part 1: IT asset management systems — Requirements",
+     "publisher": "ISO",
+     "type": "ISO",
+     "url": "https://www.iso.org/standard/68531.html"
+    }
+   ],
+   "related": [
+    "s-automation",
+    "s-lifecycle",
+    "s-asset-model",
+    "s-asset-data-sources"
+   ],
+   "topic": "lifecycle"
+  },
+  {
+   "id": "assets-plan-aql-and-filter-scope",
+   "kind": "step",
+   "title": "Plan AQL and Filter Strategy",
+   "phase": "planning",
+   "solutions": [
+    "assets"
+   ],
+   "body": "Searches, custom fields and automation all use AQL, so design attributes with the queries in mind.\n\n- Reference attributes by their schema name; AQL uses the entity name, not the display name, and an unknown attribute makes the query invalid.\n- Use dot notation to follow references, but each extra dot adds cost; keep paths short.\n- Sort by a single attribute that appears in the results.\n- Use the object key for reliable single-object lookups and == when case matters.\n- Use placeholders and functions (current user, current project) so one query serves many contexts.\n- Save the queries you reuse and document them with the schema.",
+   "why": "Atlassian explains that AQL names must match the schema exactly and that deep dot paths add cost. Planning queries up front keeps fields, automation and searches fast and predictable.",
+   "refs": [
+    {
+     "title": "Using Assets Query Language (AQL) syntax",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/assets/docs/use-assets-query-language-aql/"
+    },
+    {
+     "title": "Assets custom field scalability",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/assets/docs/assets-custom-field-scalability/"
+    },
+    {
+     "title": "Manage object schemas",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/assets/docs/manage-object-schemas/"
+    }
+   ],
+   "related": [
+    "assets-link-objects-to-requests-incidents-changes",
+    "assets-stay-within-attribute-and-reference-limits",
+    "jsm-7"
+   ],
+   "topic": "search"
+  },
+  {
+   "id": "assets-import-with-stable-identifiers-and-schedules",
+   "kind": "step",
+   "title": "Import with Stable IDs on a Schedule",
+   "phase": "execution",
+   "solutions": [
+    "assets"
+   ],
+   "body": "Imports should update existing objects rather than create look-alikes.\n\n- Map a stable identifier (employee ID, vendor ID, location code, serial number) as the key so reruns update objects.\n- Clean and reconcile source data before import; if you use Data Manager, export or import the cleansed result.\n- Create a schedule from the schema's Imports settings (once, daily, weekly or monthly) and keep the owner active, since a schedule is disabled if its owner loses access.\n- Test with a small extract, then enable the full mapping.\n- Start with one authoritative source per object type.",
+   "why": "Atlassian warns that missing stable identifiers create duplicate objects and supports scheduled imports tied to an owner with permissions. Reliable keys and schedules keep data current.",
+   "refs": [
+    {
+     "title": "Import your data into Assets",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/assets/docs/import-your-data-into-assets/"
+    },
+    {
+     "title": "Schedule an Assets import",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/assets/docs/schedule-an-assets-import/"
+    },
+    {
+     "title": "Optimize your schemas for usage",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/assets/docs/optimize-your-schemas-for-usage/"
+    }
+   ],
+   "related": [
+    "s-asset-data-sources",
+    "assets-measure-and-correct-data-quality",
+    "s-asset-model"
+   ],
+   "topic": "migration"
+  },
+  {
+   "id": "assets-discover-devices-incrementally",
+   "kind": "step",
+   "title": "Roll Out Discovery Incrementally",
+   "phase": "execution",
+   "solutions": [
+    "assets"
+   ],
+   "body": "Network discovery keeps hardware and software records fresh, but scans must be tuned.\n\n- Run one Discovery instance per network and begin with a few IP ranges spread across the day.\n- Widen ranges gradually and test the limits; very large ranges can exhaust memory.\n- Expect slower scans when ping is blocked, since each address is attempted.\n- Keep parallel scan threads to about two per CPU core.\n- Add agents for devices that are not always online, and a collector for remote networks.\n- Credentials are encrypted and cannot be migrated, so re-enter them on new instances.\n- Send results to Assets and reconcile them with other sources.",
+   "why": "Atlassian recommends starting small and expanding ranges and threads gradually, and notes agentless scans miss offline systems. Incremental rollout avoids overload and gaps.",
+   "refs": [
+    {
+     "title": "Assets Discovery",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://confluence.atlassian.com/assetapps/assets-discovery-1168848103.html"
+    },
+    {
+     "title": "Learn about Assets Data Manager",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/assets/docs/connect-cleanse-reconcile-data-with-assets-data-manager/"
+    },
+    {
+     "title": "7 practical ways to avoid CMDB failure",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://www.atlassian.com/blog/jira-service-management/how-to-avoid-cmdb-failure"
+    }
+   ],
+   "related": [
+    "s-asset-data-sources",
+    "assets-measure-and-correct-data-quality",
+    "s-asset-model"
+   ],
+   "topic": "integration"
+  },
+  {
+   "id": "assets-link-objects-to-requests-incidents-changes",
+   "kind": "step",
+   "title": "Link Objects to Requests and Changes",
+   "phase": "execution",
+   "solutions": [
+    "assets"
+   ],
+   "body": "Linking assets to work is what makes the CMDB useful in JSM: agents see what is affected before they act.\n\n- Create an Assets object custom field per object type you want to link and add it to the right screens and request types.\n- Adding an object creates a two-way link, so each object shows its connected work items for impact and root cause analysis.\n- Use AQL filters so the field offers only relevant objects (for example the requester's own devices).\n- Enable multiple objects only when needed; a field holds up to 200.\n- Use the field in forms, queues, SLAs and reports, and for incidents and changes.\n- Remember Jira issue permissions control edits to linked objects.",
+   "why": "Atlassian documents two-way links between objects and work items and recommends AQL filters and narrower object types to keep fields scalable. Linked data speeds triage and risk review.",
+   "refs": [
+    {
+     "title": "Create an Assets object custom field",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/assets/docs/set-up-the-assets-object-field/"
+    },
+    {
+     "title": "Assets custom field scalability",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/assets/docs/assets-custom-field-scalability/"
+    },
+    {
+     "title": "Connect Assets schemas with changes",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/jira-service-management-cloud/docs/connect-assets-schemas-with-changes/"
+    },
+    {
+     "title": "Connect Assets schemas with incidents",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/jira-service-management-cloud/docs/connect-assets-schemas-with-incidents/"
+    }
+   ],
+   "related": [
+    "assets-plan-aql-and-filter-scope",
+    "s-automation",
+    "jsm-match-change-rigor-to-risk",
+    "jsm-manage-problems-and-known-errors",
+    "s-asset-model"
+   ],
+   "topic": "integration"
+  },
+  {
+   "id": "assets-watch-object-usage-and-growth",
+   "kind": "step",
+   "title": "Monitor Object Usage and Growth",
+   "phase": "monitoring",
+   "solutions": [
+    "assets"
+   ],
+   "body": "Assets usage is metered by object count, so growth should be watched like any capacity metric.\n\n- After each schema or import change, check the count under Assets settings, App usage, or in Atlassian Administration under Usage, Meters.\n- Investigate sudden growth: duplicates from imports or over-granular object types often explain it.\n- Compare against the included allowance and your forecast, and set an owner for the review.\n- Remember attributes do not count separately, but fixed technical limits do not change with purchased capacity.\n- If the schema reflects what you truly need to track, raising the limit may be better than a redesign.",
+   "why": "Atlassian says to check object counts after schema changes and to fix structural causes before buying more capacity. Regular checks avoid cost and performance surprises.",
+   "refs": [
+    {
+     "title": "How Assets object usage works",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/assets/docs/what-is-feature-usage-and-how-it-works/"
+    },
+    {
+     "title": "Manage Assets usage and limits",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/assets/docs/increase-the-usage-limit-for-assets/"
+    },
+    {
+     "title": "Optimize your schemas for usage",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/assets/docs/optimize-your-schemas-for-usage/"
+    }
+   ],
+   "related": [
+    "assets-confirm-jsm-dependency-and-usage",
+    "assets-measure-and-correct-data-quality",
+    "s-automation"
+   ],
+   "topic": "scale-performance"
+  },
+  {
+   "id": "assets-audit-assets-access-regularly",
+   "kind": "step",
+   "title": "Audit Schema Access Regularly",
+   "phase": "monitoring",
+   "solutions": [
+    "assets"
+   ],
+   "body": "Roles drift as people and groups change; review them on a schedule.\n\n- List who holds App admin and keep it to a small group.\n- Review schema manager and developer groups per schema, including groups added automatically.\n- Check object type overrides that unintentionally lower or raise access.\n- Review who owns import schedules, since a schedule is disabled when its owner loses permission.\n- Confirm that portal users have only the view access they need.\n- Record each review with date, reviewer and changes made.",
+   "why": "Atlassian documents implicit manager rights for App admin, automatic developer grants and type-level overrides. Periodic audits catch drift before it becomes a security or data risk.",
+   "refs": [
+    {
+     "title": "Assets roles and permissions",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/assets/docs/what-are-roles/"
+    },
+    {
+     "title": "Add users or groups to an object schema role",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/assets/docs/add-users-or-groups-to-an-object-schema-role/"
+    },
+    {
+     "title": "Schedule an Assets import",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/assets/docs/schedule-an-assets-import/"
+    }
+   ],
+   "related": [
+    "s-permissions",
+    "s-governance"
+   ],
+   "topic": "security"
+  },
+  {
+   "id": "assets-measure-and-correct-data-quality",
+   "kind": "step",
+   "title": "Measure and Correct Data Quality",
+   "phase": "monitoring",
+   "solutions": [
+    "assets"
+   ],
+   "body": "Aim for high accuracy rather than perfection; perfectionism often stalls CMDB projects. Measure it and fix causes.\n\n- Track completeness (owner, status, location filled), duplicates and stale records per object type.\n- Review cleansing rules and source priorities when data looks wrong; defaults exclude old or null keys and duplicate keys.\n- Compare Assets with discovery and other sources to find drift.\n- Create corrective actions and fix the source, not just the object.\n- Use automation rules to enforce standard formats.\n- Report the metrics to data owners monthly.",
+   "why": "Atlassian advises high but not perfect accuracy, corrective actions for errors and standard formats, and Data Manager adds cleansing and merge rules. Measurement shows where trust is eroding.",
+   "refs": [
+    {
+     "title": "7 practical ways to avoid CMDB failure",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://www.atlassian.com/blog/jira-service-management/how-to-avoid-cmdb-failure"
+    },
+    {
+     "title": "Configure Cleansing Rules",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/assets/docs/configure-cleansing-rules/"
+    },
+    {
+     "title": "IT Asset Management Best Practices",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://www.atlassian.com/itsm/it-asset-management/best-practices"
+    },
+    {
+     "title": "ISO/IEC 19770-1:2017 - Information technology — IT asset management — Part 1: IT asset management systems — Requirements",
+     "publisher": "ISO",
+     "type": "ISO",
+     "url": "https://www.iso.org/standard/68531.html"
+    }
+   ],
+   "related": [
+    "s-asset-data-sources",
+    "assets-import-with-stable-identifiers-and-schedules",
+    "s-governance",
+    "s-reporting",
+    "assets-discover-devices-incrementally",
+    "assets-watch-object-usage-and-growth"
+   ],
+   "topic": "data-quality"
+  },
+  {
+   "id": "assets-review-schema-and-capture-lessons",
+   "kind": "step",
+   "title": "Review Schema and Capture Lessons",
+   "phase": "closure",
+   "solutions": [
+    "assets"
+   ],
+   "body": "At the end of a phase or project, clean up the model and record what you learned.\n\n- Check each object type: if nothing references it and nobody uses it, retire or merge it.\n- Fold near-duplicate types into one, and turn details that never need their own owner into attributes.\n- Review non-IT schemas such as vendors, contracts and locations too.\n- Update the documentation of types, attributes and relationships so newcomers can onboard.\n- Hold a retrospective on imports, ownership and data quality, and log changes to the backlog.\n- Feed findings into the next increment's scope.",
+   "why": "Atlassian recommends reviewing what you track, reusing types and documenting object types, attributes and relationships. A closing review keeps the schema lean and maintainable.",
+   "refs": [
+    {
+     "title": "Optimize your schemas for usage",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/assets/docs/optimize-your-schemas-for-usage/"
+    },
+    {
+     "title": "Recommended data structure for an Assets schema",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/assets/docs/recommended-data-structure-for-an-assets-schema/"
+    },
+    {
+     "title": "7 practical ways to avoid CMDB failure",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://www.atlassian.com/blog/jira-service-management/how-to-avoid-cmdb-failure"
+    }
+   ],
+   "related": [
+    "s-lifecycle",
+    "assets-scope-assets-to-one-problem",
+    "jsm-run-blameless-post-incident-reviews",
+    "s-asset-model"
+   ],
+   "topic": "object-schema"
+  },
+  {
+   "id": "s-operating-model",
+   "kind": "step",
+   "shared": true,
+   "title": "Design the Operating Model First",
+   "phase": "initiation",
+   "solutions": [
+    "jira",
+    "jsm"
+   ],
+   "body": "### Jira\n\nDefine:\n\n- Organizational structure\n- Team boundaries\n- Ownership model\n- Reporting requirements\n- Security requirements\n\nQuestions to answer:\n\n- Who owns the project?\n- Who administers configurations?\n- Who can create custom fields?\n- Who approves workflow changes?\n\nA governance model should be established before the first project is created.\n\n### Jira Service Management\n\nBefore configuring JSM, define:\n\n#### Teams\n\n- Service Desk\n- Infrastructure\n- Application Support\n- Security\n- HR\n- Facilities\n\n#### Responsibilities\n\nUse a RACI matrix.\n\n| Process | Service Desk | Infra | Security |\n|----------|-------------|----------|----------|\n| Incident | R | A | C |\n| Problem | C | A | C |\n| Change | C | R | A |\n\nAvoid using Jira workflows to solve unclear organizational responsibilities.",
+   "why": "Clear ownership and governance before configuration is a recurring Atlassian theme for scaling Jira.\nAtlassian guidance repeatedly assumes defined teams, escalation owners and on-call coverage. Unclear responsibilities cannot be fixed by workflow design.",
+   "refs": [
+    {
+     "title": "Human side of scaling Jira Software: governance and custom fields for admins",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://www.atlassian.com/blog/jira/human-side-scaling-jira-software-governance-custom-fields-admins"
+    },
+    {
+     "title": "Best practices for managing escalations",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/jira-service-management-cloud/docs/best-practices-for-managing-escalations/"
+    },
+    {
+     "title": "Best practices for managing on-call schedules",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/jira-service-management-cloud/docs/best-practices-for-managing-on-call-schedules/"
+    },
+    {
+     "title": "Best practices for IT teams using Jira Service Management",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/jira-service-management-cloud/docs/best-practices-for-jira-service-management/"
+    }
+   ],
+   "related": [
+    "s-permissions",
+    "s-integration",
+    "s-governance",
+    "jsm-define-escalation-paths",
+    "jsm-plan-on-call-coverage",
+    "jira-x3",
+    "jsm-x3",
+    "jira-pilot-workflow-changes-safely",
+    "jsm-1",
+    "jsm-11",
+    "jsm-define-major-incident-criteria",
+    "s-templates"
+   ]
+  },
+  {
+   "id": "s-governance",
+   "kind": "step",
+   "shared": true,
+   "title": "Establish Governance from Day One",
+   "phase": "initiation",
+   "solutions": [
+    "jsm",
+    "confluence",
+    "assets"
+   ],
+   "body": "### Jira Service Management — Implement Governance from Day One\n\n| Area | Owner |\n|--------|--------|\n| Request Types | Service Owner |\n| Workflows | Platform Team |\n| Assets Schema | CMDB Owner |\n| Automations | Jira Admin Team |\n| Forms | Service Owner |\n\nWithout governance, JSM environments typically become difficult to maintain after 12–24 months.\n\n### Confluence\n\nEvery space should have:\n\n- Space Owner\n- Business Owner\n- Content Maintainers\n- Archive Policy\n\nDocument responsibilities clearly.\n\nRecommended review cycle:\n\n- Quarterly for active spaces\n- Annually for archive review\n\n#### Premium shortcut\n\n- Admins can pre-define permission setups so new spaces start with the right access from day one.\n- Give the Manager role to team leads and keep Admin for space owners and IT.\n\n- The audit log tracks space creation, deletion, archiving and permission changes (not edits); keep one year by default and export CSV for longer.\n\n### Jira Service Management — Align Practices with ITIL and ISO\n\nAtlassian positions JSM as an ITIL-based platform and presents its workflows as a starting point, not a fixed rulebook. Decide up front which framework your organization reports against.\n\n- Map each JSM capability (requests, incidents, problems, changes, assets, knowledge) to an ITIL 4 practice.\n- Name an owner per practice and record who approves deviations.\n- If certification is planned, use ISO/IEC 20000-1 requirements for planning, operation and improvement as the audit baseline.\n- Treat tool defaults as a draft and adapt them to your risk and maturity.\n\n| Framework | Use in JSM |\n|---|---|\n| ITIL 4 | Practice vocabulary and process design |\n| ISO/IEC 20000-1 | Service management system requirements |\n\n### Assets\n\nAccurate records need people who are accountable for them. Settle ownership before the first import.\n\n- Appoint one overall owner for the Assets practice (configuration or asset management lead).\n- Name a data owner per object type or schema, for example network, endpoints, services.\n- Consider splitting data by owner so each team maintains its own part, with references linking the parts for a combined view.\n- Record the owner of each object in an attribute; owner fields change less often than most others.\n- Agree who approves new object types, attributes and data sources.",
+   "why": "Governance covers who may change workflows, schemas and automations. Atlassian documentation ties schema permissions, project roles and access control to named owners.\nSpaces without clear owners drift into clutter; Atlassian guidance tells teams to assign responsibility and review spaces on a rhythm.\nAtlassian bases JSM on ITIL and expects adaptation. ISO/IEC 20000-1 sets the requirements an organization must meet to run and improve a service management system.\nAtlassian suggests identifying contributors early and letting teams own their own data, linked together for a high-level view. Named owners keep records maintained after go-live.",
+   "refs": [
+    {
+     "title": "How to Manage Access to Jira Service Management Projects and Requests",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/jira/kb/manage-access-jira-service-management-projects-requests/"
+    },
+    {
+     "title": "Building an object schema for IT Asset Management (ITAM)",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/assets/docs/building-an-object-schema-for-it-assets-management-itam/"
+    },
+    {
+     "title": "Atlassian's guide to ITSM best practices",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://www.atlassian.com/whitepapers/complete-guide-itsm"
+    },
+    {
+     "title": "Clutter-Free Confluence",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://www.atlassian.com/team-playbook/plays/clutter-free-confluence"
+    },
+    {
+     "title": "Manage permissions",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://www.atlassian.com/software/confluence/resources/guides/get-started/manage-permissions"
+    },
+    {
+     "title": "Quickly create new spaces with the right permissions",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://www.atlassian.com/software/confluence/resources/guides/premium-admin/create-new-spaces"
+    },
+    {
+     "title": "View the audit log",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/confluence-cloud/docs/view-the-audit-log/"
+    },
+    {
+     "title": "Best practices for IT teams using Jira Service Management",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/jira-service-management-cloud/docs/best-practices-for-jira-service-management/"
+    },
+    {
+     "title": "ITIL 4 Management Practices 2023",
+     "publisher": "PeopleCert",
+     "type": "ITIL",
+     "url": "https://www.peoplecert.org/news-and-announcements/2023/itil-4-management-practices-2023"
+    },
+    {
+     "title": "ISO/IEC 20000-1:2018 - Information technology — Service management — Part 1: Service management system requirements",
+     "publisher": "ISO",
+     "type": "ISO",
+     "url": "https://www.iso.org/standard/70636.html"
+    },
+    {
+     "title": "7 practical ways to avoid CMDB failure",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://www.atlassian.com/blog/jira-service-management/how-to-avoid-cmdb-failure"
+    },
+    {
+     "title": "IT Asset Management Best Practices",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://www.atlassian.com/itsm/it-asset-management/best-practices"
+    },
+    {
+     "title": "ITIL 4 Practitioner: Service Configuration Management",
+     "publisher": "PeopleCert",
+     "type": "ITIL",
+     "url": "https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil-4-practitioner-service-configuration-management-3800"
+    }
+   ],
+   "related": [
+    "s-operating-model",
+    "jsm-11",
+    "s-asset-data-sources",
+    "s-permissions",
+    "s-lifecycle",
+    "confluence-audit-log-review",
+    "jsm-1",
+    "jsm-x2",
+    "confluence-x2",
+    "confluence-migration-rehearsal",
+    "confluence-define-classification-levels",
+    "confluence-space-default-classification",
+    "assets-scope-assets-to-one-problem",
+    "assets-audit-assets-access-regularly",
+    "assets-measure-and-correct-data-quality",
+    "s-automation",
+    "s-reporting",
+    "s-asset-model"
+   ]
+  },
+  {
+   "id": "s-templates",
+   "kind": "step",
+   "shared": true,
+   "title": "Standardize with Templates",
+   "phase": "planning",
+   "solutions": [
+    "jira",
+    "confluence"
+   ],
+   "body": "### Jira\n\nAvoid every team creating projects independently.\n\nCreate standard templates for:\n\n#### Agile Delivery\n\n- Scrum Project\n- Kanban Project\n- Program Team Project\n\n#### Business Teams\n\n- HR Requests\n- Finance Work Tracking\n- Procurement\n- Marketing Campaigns\n- PMO Governance\n\nStandardization reduces administration overhead and reporting complexity.\n\nReview each template periodically and retire variants that no team uses.\n\n### Confluence — Create Templates Early\n\nStandardize content using templates.\n\nExamples:\n\n- Meeting Notes\n- Project Charter\n- Decision Record\n- Post-Incident Review\n- Runbook\n- Knowledge Article\n- Architecture Document\n\nBenefits:\n\n- Consistent documentation\n- Easier training\n- Better reporting\n\n- Site-wide templates are created by Confluence admins; space templates are visible only inside their own space.\n- Templates can include fill-in variables that prompt the author.\n\n- Embedding a database or the database macro is not enabled in Confluence templates.\n- Site admins can set custom overview templates for new spaces.\n\n### Confluence — Govern Shared Templates Centrally\n\nDecide which templates are site standards and which stay local.\n\n- Confluence admins publish global templates for the whole site.\n- Space admins keep space templates for local needs; these are not visible elsewhere.\n- Include variables to prompt authors for key fields.\n- Review the template list regularly and retire unused entries.\n- Record owners and update rules on a template index page.\n\nPromote a space template to global status when several teams copy it.",
+   "why": "Atlassian provides templates for software and business teams so that spaces start from a consistent baseline.\nTemplates give teams a ready structure so every page starts consistent, and shared templates reduce reinvention across spaces.\nCentral templates keep documents consistent across teams; local ones allow flexibility without clutter.",
+   "refs": [
+    {
+     "title": "Use Jira Cloud with other apps",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/jira-software-cloud/docs/use-jira-cloud-with-other-applications/"
+    },
+    {
+     "title": "Learn how Jira products work",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/jira-software-cloud/docs/learn-how-jira-products-work/"
+    },
+    {
+     "title": "Create a template",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/confluence-cloud/docs/create-a-template/"
+    },
+    {
+     "title": "Manage Confluence content templates",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/confluence-cloud/docs/administer-global-templates/"
+    },
+    {
+     "title": "Create a custom space overview template",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/confluence-cloud/docs/customize-default-space-content/"
+    },
+    {
+     "title": "Get started with Confluence databases",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/confluence-cloud/docs/get-started-with-confluence-databases/"
+    }
+   ],
+   "related": [
+    "s-operating-model",
+    "s-naming",
+    "s-lifecycle",
+    "confluence-12",
+    "confluence-design-space-overview",
+    "jsm-run-blameless-post-incident-reviews",
+    "confluence-3",
+    "confluence-choose-content-types",
+    "s-automation",
+    "s-reporting"
+   ]
+  },
+  {
+   "id": "s-workflows",
+   "kind": "step",
+   "shared": true,
+   "title": "Keep Processes and Workflows Simple",
+   "phase": "planning",
+   "solutions": [
+    "jira",
+    "jsm"
+   ],
+   "body": "### Jira\n\n#### Recommended Workflow\n\n```text\nTo Do\n ↓\nIn Progress\n ↓\nIn Review\n ↓\nDone\n```\n\nFor business teams:\n\n```text\nOpen\n ↓\nIn Progress\n ↓\nCompleted\n```\n\nAvoid:\n\n- Status explosion\n- Team-specific workflows\n- Multiple approval statuses unless required\n\nTarget: 4–8 statuses per workflow.\n\n### Jira Service Management\n\nA common mistake is creating a workflow for every variation.\n\n#### Good\n\n```text\nNew\n↓\nIn Progress\n↓\nWaiting\n↓\nResolved\n↓\nClosed\n```\n\n#### Bad\n\nSeparate workflows:\n\n- Incident\n- VIP Incident\n- Network Incident\n- Security Incident\n- Customer Incident\n\nUse:\n\n- Request Types\n- Components\n- Assets\n- Automation\n\nKeep workflows simple.",
+   "why": "Atlassian advises iterating workflows with their users and testing them before rollout.\nAtlassian recommends starting from default ITIL-aligned workflows and adapting them gradually. Variation is better handled with request types, labels and automation than with extra workflows.",
+   "refs": [
+    {
+     "title": "Best practices for workflows in Jira",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/jira-software-cloud/docs/best-practices-for-workflows-in-jira"
+    },
+    {
+     "title": "What is a Jira Board?",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://www.atlassian.com/software/jira/guides/boards/overview"
+    },
+    {
+     "title": "Best practices for IT teams using Jira Service Management",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/jira-service-management-cloud/docs/best-practices-for-jira-service-management/"
+    },
+    {
+     "title": "Best practices for problem management",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/jira-service-management-cloud/docs/best-practises-for-problem-management/"
+    },
+    {
+     "title": "Best practices for change management",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/jira-service-management-cloud/docs/best-practices-for-change-management/"
+    }
+   ],
+   "related": [
+    "jira-9",
+    "jira-pilot-workflow-changes-safely",
+    "jira-define-done-together",
+    "s-automation",
+    "jsm-5",
+    "jsm-match-change-rigor-to-risk",
+    "jira-4",
+    "jsm-manage-problems-and-known-errors",
+    "s-permissions"
+   ]
+  },
+  {
+   "id": "s-naming",
+   "kind": "step",
+   "shared": true,
+   "title": "Establish Naming Standards",
+   "phase": "planning",
+   "solutions": [
+    "jira",
+    "confluence"
+   ],
+   "body": "### Jira\n\nProjects:\n\n```text\nFIN - Finance\nHR - Human Resources\nENG - Engineering\nMKT - Marketing\n```\n\nComponents:\n\n```text\nCustomer Portal\nIdentity Service\nReporting Platform\n```\n\nConsistent naming improves searchability and reporting.\n\n### Confluence\n\nExamples:\n\n```text\n[PROJECT] Project Charter\n[KB] VPN Troubleshooting\n[ADR] Authentication Design\n```\n\nBenefits:\n\n- Better search results\n- Easier navigation\n- Improved reporting",
+   "why": "Consistent names and key formats make search, filters and development linking reliable.\nConsistent titles make results scannable in quick search and let you filter with title-only search.",
+   "refs": [
+    {
+     "title": "Saved Filters - Best practice for preventing broken queries",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/atlassian-cloud/kb/saved-filters-best-practice-for-preventing-broken-queries/"
+    },
+    {
+     "title": "Reference work items in your development spaces",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/jira-software-cloud/docs/reference-issues-in-your-development-work/"
+    },
+    {
+     "title": "Search for content",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/confluence-cloud/docs/search-for-pages-and-posts/"
+    },
+    {
+     "title": "Knowledge management for teams",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://www.atlassian.com/software/confluence/resources/guides/best-practices/knowledge-management"
+    }
+   ],
+   "related": [
+    "jira-write-resilient-jql-filters",
+    "jira-link-work-to-code-with-keys",
+    "s-templates",
+    "confluence-7",
+    "confluence-8",
+    "jira-7",
+    "confluence-rovo-search-readiness"
+   ]
+  },
+  {
+   "id": "s-permissions",
+   "kind": "step",
+   "shared": true,
+   "title": "Manage Permissions by Role and Group",
+   "phase": "execution",
+   "solutions": [
+    "jira",
+    "confluence",
+    "jsm",
+    "assets"
+   ],
+   "body": "### Jira — Use Permission Schemes Strategically\n\nFollow role-based access.\n\nExample:\n\n| Role | Permissions |\n|--------|-------------|\n| Jira Admin | Configuration |\n| Project Admin | Project Management |\n| Team Member | Work Management |\n| Stakeholder | Read Only |\n|\nAvoid assigning permissions directly to individual users whenever possible.\n\n### Confluence — Manage Permissions Carefully\n\nUse groups rather than individuals.\n\nRecommended model:\n\n| Role | Access |\n|--------|--------|\n| Viewer | Read |\n| Contributor | Create/Edit |\n| Space Admin | Space Administration |\n| Confluence Admin | Platform Administration |\n\nAvoid excessive page-level restrictions.\n\n- Page restrictions and space access are evaluated separately; a user can be in the space yet blocked from a page.\n- Check inherited restrictions before archiving or moving pages.\n\n- Data classification labels content but is separate from restrictions; combine both. Space admins set defaults; page labels cannot go below them.\n\n### Jira — Govern Admin Access and Changes\n\nConfiguration power should be rare and traceable.\n\n- Limit site and Jira administrators to a few trusted people\n- Grant access through groups and roles and review membership periodically\n- Check who can delete issues and change schemes\n- Review the audit log regularly for configuration changes\n- Use the permissions helper to troubleshoot before adding exceptions\n- Document change control for schemes, workflows and fields\n\nAvailable audit coverage depends on your plan.\n\n### Jira Service Management\n\nOpening a portal to customers needs deliberate access settings. Atlassian guidance covers who can raise, view and share requests.\n\n- Require accounts on your site rather than open sign-up where practical.\n- Use a dedicated intake email domain, filtering automatic sender names.\n- Include the reporter and the customer portal access group in issue security levels, or customers cannot see their requests.\n- Limit who can add participants, and use organizations for sharing.\n- Review customer permissions per project.\n\n### Confluence — Adopt Role-Based Space Access\n\nAssign access through defined roles rather than ad hoc permission combinations.\n\n- Use the four default roles: Admin, Manager, Collaborator, Viewer.\n- Add custom roles only where a real need exists, using the finer-grained permissions.\n- Assign roles to groups or broad classes such as all Confluence users.\n- Give Admin to space owners and IT, Manager to team and project leads.\n- After enabling roles, review who received newly split permissions.\n\nDocument the role matrix beside your space governance rules.\n\n### Confluence — Audit Effective Access Regularly\n\nVerify who can really see content, not only what was configured.\n\n- Use the inspect permissions tool to test a person's view, edit or comment rights across content, space and product levels.\n- Review restricted pages from space settings to find hidden exceptions.\n- Export permissions data to see the most-used combinations and full access lists per space.\n- Check inherited restrictions before moving or archiving pages.\n\nSchedule the review alongside your space review cycle.\n\n### Assets\n\nDesign the access model in layers rather than ad hoc grants.\n\n- Grant the product role first (Assets user, app admin), then schema roles, and use object type roles only for finer control.\n- Keep App admin to a small group; it gives manager rights on every schema.\n- Know the schema roles: object viewer, user, developer, manager. Reserve manager for owners of the schema design.\n- Check new schemas, because groups with Assets access are added as developers automatically.\n- Beware object type overrides: a type-level role can reduce a person's access to that type.\n- Jira issue permissions govern Assets object fields, so anyone who can edit an issue can change linked objects.",
+   "why": "Atlassian recommends group and role-based access and reserving global permissions for a few people.\nRoles and group-based grants keep access predictable; per-page exceptions are hard to audit.\nAtlassian security guidance says to audit access periodically and grant admin privileges only to those who need them; audit logs make configuration changes accountable.\nAtlassian advises restricting sign-up, filtering intake email and aligning security levels with customer groups. This prevents spam and accidental exposure.\nRoles make access predictable and scalable, and reduce the one-off permission combinations that are hard to review.\nSpace access and page restrictions are evaluated independently, so only a deliberate check shows true effective access.\nAtlassian describes product, schema and object type roles that stack, with App admin implicitly managing every schema. A designed model limits who can change structure and data.",
+   "refs": [
+    {
+     "title": "Types of permissions in Jira",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/jira-cloud-administration/docs/types-of-permissions-in-jira/"
+    },
+    {
+     "title": "What are Jira Permissions?",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://www.atlassian.com/software/jira/guides/permissions/overview"
+    },
+    {
+     "title": "What are Confluence's roles?",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/confluence-cloud/docs/what-are-confluences-roles/"
+    },
+    {
+     "title": "Change who can find content and what they can do with it",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/confluence-cloud/docs/add-or-remove-page-restrictions/"
+    },
+    {
+     "title": "Manage permissions",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://www.atlassian.com/software/confluence/resources/guides/get-started/manage-permissions"
+    },
+    {
+     "title": "What is data classification?",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/security-and-access-policies/docs/what-is-data-classification/"
+    },
+    {
+     "title": "Set a default classification level for content",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/confluence-cloud/docs/set-a-default-classification-level-for-content/"
+    },
+    {
+     "title": "How do I keep my organization secure?",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/security-and-access-policies/docs/how-to-keep-my-organization-secure/"
+    },
+    {
+     "title": "What are audit logs?",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/jira-service-management-cloud/docs/what-are-audit-logs/"
+    },
+    {
+     "title": "Human side of scaling Jira Software: governance and custom fields for admins",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://www.atlassian.com/blog/jira/human-side-scaling-jira-software-governance-custom-fields-admins"
+    },
+    {
+     "title": "How to Manage Access to Jira Service Management Projects and Requests",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/jira/kb/manage-access-jira-service-management-projects-requests/"
+    },
+    {
+     "title": "Best practices for serving external customers",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/jira-service-management-cloud/docs/best-practices-for-serving-external-customers/"
+    },
+    {
+     "title": "Best practices for IT teams using Jira Service Management",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/jira-service-management-cloud/docs/best-practices-for-jira-service-management/"
+    },
+    {
+     "title": "Inspect a user's permissions",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/confluence-cloud/docs/inspect-a-users-permissions/"
+    },
+    {
+     "title": "Export permissions data to understand access across your site",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/confluence-cloud/docs/export-permissions-data-to-understand-access-across-your-site/"
+    },
+    {
+     "title": "Assets roles and permissions",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/assets/docs/what-are-roles/"
+    },
+    {
+     "title": "Add users or groups to an object schema role",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/assets/docs/add-users-or-groups-to-an-object-schema-role/"
+    },
+    {
+     "title": "What are object schemas?",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/assets/docs/what-are-object-schemas/"
+    }
+   ],
+   "related": [
+    "s-operating-model",
+    "s-lifecycle",
+    "s-governance",
+    "confluence-define-classification-levels",
+    "confluence-space-default-classification",
+    "s-workflows",
+    "jsm-11",
+    "jsm-tune-customer-notifications",
+    "assets-audit-assets-access-regularly",
+    "s-asset-data-sources",
+    "jira-pilot-workflow-changes-safely",
+    "confluence-migration-rehearsal",
+    "confluence-audit-log-review",
+    "s-automation"
+   ]
+  },
+  {
+   "id": "s-automation",
+   "kind": "step",
+   "shared": true,
+   "title": "Automate Selectively",
+   "phase": "execution",
+   "solutions": [
+    "jira",
+    "jsm",
+    "confluence",
+    "assets"
+   ],
+   "body": "### Jira — Implement Automation Selectively\n\nGood automation examples:\n\n- Auto-assignment\n- Status synchronization\n- Due-date reminders\n- Escalation alerts\n- Parent-child updates\n- Release notifications\n\nAvoid automating unstable processes.\n\nAutomate repetitive administrative activities first.\n\n### Jira Service Management — Automate Aggressively\n\nTypical automation candidates:\n\n#### Incident\n\n- Auto assignment\n- Escalation\n- Priority calculation\n\n#### Service Requests\n\n- Approval handling\n- User provisioning\n- Notifications\n\n#### Change\n\n- CAB notifications\n- Implementation reminders\n\nTarget: **60–80% of repetitive administrative work automated.**\n\n### Jira — Optimize Automation Rules for Scale\n\nWell-designed rules are cheaper to run and easier to maintain.\n\n- Plan the rule on paper before building it\n- Prefer specific triggers (for example a field value change) over broad \"work item updated\" triggers\n- Use conditions early to stop rules that do not apply\n- Limit scope to the spaces that need the rule instead of global scope\n- Do not use rules as batch processors for large volumes\n- Name rules clearly and assign an owner\n\nMonitor execution counts and limits, as broad triggers can hit throttling.\n\n### Jira Service Management — Tune Automation for Performance\n\nAggressive automation needs oversight. Atlassian advises keeping rule load manageable as volume grows.\n\n- Review the automation audit log regularly for slow or failing rules.\n- Stagger scheduled rules with CRON expressions to avoid peak load.\n- Combine or trim overlapping rules.\n- Use workflow post functions when the action belongs to a transition.\n- Name rules and assign an owner for each.\n\n### Confluence\n\nLet flows handle repetitive housekeeping so structure stays consistent.\n\n- Start from automation templates, then adjust steps and turn the flow on.\n- Space admins build flows for one space; Confluence admins build site-wide ones.\n- Typical uses: create a standard page tree for new spaces, add labels, post new content to a chat channel, create recurring meeting notes in one location.\n- Name the flow actor deliberately and review flows when owners change.\n\nKeep each flow narrow, and document what it does in the space home.\n\n### Assets\n\nUse Jira automation to keep objects and work aligned instead of relying on manual updates.\n\n- Use object created or updated triggers; the triggering object is available directly in the rule.\n- For scheduled or manual triggers, use a Lookup objects action with an AQL query and refer to the returned ID.\n- Build object links into notifications or work item text from the ID.\n- Update status or ownership when a related request or change closes.\n- Run as a named user with proper permissions, and stagger scheduled rules.\n- Name each rule, give it an owner and review the audit log.",
+   "why": "Efficient triggers, narrow scope and early conditions keep rules reliable at scale.\nAtlassian documents automation for priority assignment, standard change approval and escalation, but also warns about rule load. Automate stable processes and monitor rule performance.\nAtlassian advises specific triggers, early conditions and narrow scope because inefficient flows consume execution quota and risk throttling.\nAtlassian suggests staggering rules, auditing logs and using post functions to improve efficiency. Monitoring prevents automation from degrading the site.\nAutomation reduces manual effort and keeps new spaces and pages aligned to your standards.\nAtlassian shows Lookup objects with AQL for scheduled rules and direct object IDs for object triggers. Automation keeps records current but needs ownership and review.",
+   "refs": [
+    {
+     "title": "Best practices for optimizing automation flows",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/cloud-automation/docs/best-practices-for-optimizing-automation-rules/"
+    },
+    {
+     "title": "Best practices for automatically prioritizing requests",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/jira-service-management-cloud/docs/automatically-prioritize-incident-requests/"
+    },
+    {
+     "title": "How to Optimize Automation in Jira Cloud for Improved Efficiency",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/jira/kb/how-to-optimize-automation-in-jira-cloud-for-improved-efficiency/"
+    },
+    {
+     "title": "Best practices for change management",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/jira-service-management-cloud/docs/best-practices-for-change-management/"
+    },
+    {
+     "title": "Jira Admin Tips (ebook)",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://atlassian.com/dam/jcr:63b3766c-cfc2-48e6-8960-7836eb399083/Ebook-JiraAdminTips.pdf"
+    },
+    {
+     "title": "Confluence automation",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/confluence-cloud/docs/what-is-confluence-automation/"
+    },
+    {
+     "title": "Actions in Confluence automation",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/cloud-automation/docs/actions-in-confluence-automation/"
+    },
+    {
+     "title": "Add an Assets object URL to a Jira work item with Automation",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/jira/kb/add-an-assets-object-url-to-a-jira-work-item-with-automation/"
+    },
+    {
+     "title": "Using Assets Query Language (AQL) syntax",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/assets/docs/use-assets-query-language-aql/"
+    },
+    {
+     "title": "What is a status?",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/assets/docs/what-is-a-status/"
+    }
+   ],
+   "related": [
+    "s-workflows",
+    "s-integration",
+    "jsm-match-change-rigor-to-risk",
+    "s-lifecycle",
+    "s-permissions",
+    "s-governance",
+    "jsm-7",
+    "s-templates",
+    "confluence-7",
+    "assets-define-object-status-lifecycle",
+    "assets-link-objects-to-requests-incidents-changes",
+    "jira-link-work-to-code-with-keys",
+    "confluence-design-space-overview",
+    "assets-stay-within-attribute-and-reference-limits",
+    "assets-watch-object-usage-and-growth"
+   ]
+  },
+  {
+   "id": "s-integration",
+   "kind": "step",
+   "shared": true,
+   "title": "Integrate Jira and Confluence",
+   "phase": "execution",
+   "solutions": [
+    "jira",
+    "confluence"
+   ],
+   "body": "### Jira\n\nTypical integrations:\n\n- Confluence\n- GitHub\n- Bitbucket\n- Azure DevOps\n- Microsoft Teams\n- Slack\n- Power BI\n\nDocument:\n\n- Integration owner\n- Authentication model\n- Data flow\n- Failure handling\n\n### Confluence\n\nCommon use cases:\n\n- Requirements documentation\n- Release documentation\n- Runbooks\n- Change documentation\n- Incident postmortems\n\nBest practice:\n\nStore detailed documentation in Confluence and track work in Jira.\n\n- The Jira issues macro offers basic, JQL and count view; pasting a Jira filter URL converts it to a JQL query. Smart link hover can change issue status.",
+   "why": "Development tool integrations link commits, branches and pull requests to work items.\nAtlassian positions Confluence for documentation and Jira for tracking work, linked in both directions.",
+   "refs": [
+    {
+     "title": "Integrate your work items and development tools",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/jira-software-cloud/docs/integrate-your-issues-and-development-tools/"
+    },
+    {
+     "title": "Link GitHub development information to Jira work items",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/jira-cloud-administration/docs/use-the-github-for-jira-app/"
+    },
+    {
+     "title": "Integrate Bitbucket with Jira",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/jira-cloud-administration/docs/integrate-bitbucket-with-jira/"
+    },
+    {
+     "title": "Using Confluence and Jira together",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://www.atlassian.com/software/confluence/resources/guides/extend-functionality/confluence-jira"
+    },
+    {
+     "title": "Use Jira Cloud with Confluence",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/jira-software-cloud/docs/use-jira-cloud-with-confluence/"
+    },
+    {
+     "title": "Successful project collaboration",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://www.atlassian.com/software/confluence/resources/guides/best-practices/project-collaboration"
+    },
+    {
+     "title": "Display Jira work items in a list",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/confluence-cloud/docs/insert-the-jira-issues-macro/"
+    },
+    {
+     "title": "Use Smart Links to collaborate across apps",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/platform-experiences/docs/use-smart-links-to-collaborate-across-products/"
+    }
+   ],
+   "related": [
+    "jira-link-work-to-code-with-keys",
+    "s-automation",
+    "s-operating-model",
+    "confluence-12",
+    "s-reporting",
+    "confluence-jira-macros-smart-links",
+    "jira-plan-releases-with-versions",
+    "jira-x1",
+    "confluence-x1",
+    "confluence-whiteboard-to-work"
+   ]
+  },
+  {
+   "id": "s-reporting",
+   "kind": "step",
+   "shared": true,
+   "title": "Design Reporting and Metrics Early",
+   "phase": "monitoring",
+   "solutions": [
+    "jira",
+    "jsm",
+    "confluence"
+   ],
+   "body": "### Jira\n\n#### Project Metrics\n\n- Open work\n- Completed work\n- Due-date compliance\n- Cycle time\n- Lead time\n\n#### Delivery Metrics\n\n- Velocity\n- Sprint completion rate\n- Defect trends\n- Predictability\n\n#### Governance Metrics\n\n- Workflow count\n- Custom field count\n- Project count\n- Permission scheme usage\n\nDesign dashboards before executives request reports.\n\n### Jira Service Management\n\n#### Operational KPIs\n\n- Open tickets\n- SLA compliance\n- MTTR\n- First contact resolution\n- Reopen rate\n\n#### Management KPIs\n\n- Tickets by service\n- Tickets by customer\n- Service availability\n- Change success rate\n\n#### Governance KPIs\n\n- Workflow count\n- Custom fields\n- Request type count\n- Automation usage\n\n#### Feed reviews with data\n- Use incident trends to decide which changes need more scrutiny.\n- Track problem records to show whether improvements are delivered.\n\n### Confluence — Measure Adoption and Quality\n\nTrack:\n\n#### Usage Metrics\n\n- Active users\n- Page views\n- Search activity\n- Content creation\n\n#### Quality Metrics\n\n- Stale content\n- Reviewed pages\n- Archived content\n- Knowledge gaps\n\nRegular reporting improves governance.\n\n- Engagement counts a view of 20 seconds or more; space analytics export to CSV.\n- Full page-level insights need Premium or Enterprise.\n\n- Site analytics tabs: Overview, Spaces, Activity, Users, Searches. Spaces and Users export to CSV; analytics show only content the viewer can access.\n\n### Confluence — Roll Up Status with Page Properties\n\nBuild lightweight reports straight from your pages.\n\n- Put key fields in a properties table on each page, with a header row or column.\n- Label the pages consistently, then display a summary with the properties report macro on a hub page.\n- Filter by label and field values to show, for example, all active projects.\n- Pair with Jira macros so status and delivery data sit together.\n\nUse one table layout per template so the report stays readable.",
+   "why": "Saved filters feed dashboards and gadgets, so reporting depends on well-designed queries.\nAtlassian ties queues, SLAs, incident and change data back into improvement, for example using incident data to tune change risk. Reporting should serve those decisions.\nAnalytics expose popular, stale and unseen content so governance decisions rest on data, not opinion.\nConsistent properties and labels turn many pages into one overview without manual copying.",
+   "refs": [
+    {
+     "title": "Unlock Advanced Search with Jira Query Language (JQL)",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://www.atlassian.com/software/jira/guides/jql/overview"
+    },
+    {
+     "title": "What is a saved search?",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/jira-software-cloud/docs/what-is-a-saved-search/"
+    },
+    {
+     "title": "Estimate a work item",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/jira-software-cloud/docs/estimate-an-issue/"
+    },
+    {
+     "title": "10 IT Change Management Best Practices",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://www.atlassian.com/itsm/change-management/best-practices"
+    },
+    {
+     "title": "Best practices for problem management",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/jira-service-management-cloud/docs/best-practises-for-problem-management/"
+    },
+    {
+     "title": "How to use modern incident management",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/jira-service-management-cloud/docs/learn-how-to-use-modern-incident-management/"
+    },
+    {
+     "title": "Content insights and analytics",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/confluence-cloud/docs/view-insights-on-pages/"
+    },
+    {
+     "title": "View insights on spaces",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/confluence-cloud/docs/view-insights-on-spaces/"
+    },
+    {
+     "title": "View insights on your site",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/confluence-cloud/docs/view-insights-on-your-site/"
+    },
+    {
+     "title": "Insert the content properties report macro",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/confluence-cloud/docs/insert-the-page-properties-report-macro/"
+    },
+    {
+     "title": "Use labels to organize content and attachments",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/confluence-cloud/docs/use-labels-to-organize-your-content/"
+    }
+   ],
+   "related": [
+    "jira-write-resilient-jql-filters",
+    "jira-run-team-health-checks",
+    "jira-9",
+    "jsm-6",
+    "jsm-run-blameless-post-incident-reviews",
+    "jsm-match-change-rigor-to-risk",
+    "s-lifecycle",
+    "confluence-9",
+    "s-governance",
+    "confluence-search-insights-review",
+    "confluence-adoption-targets",
+    "s-templates",
+    "confluence-7",
+    "s-integration",
+    "confluence-rollout-and-training-plan",
+    "confluence-jira-macros-smart-links",
+    "confluence-structured-data-databases",
+    "assets-measure-and-correct-data-quality"
+   ]
+  },
+  {
+   "id": "s-lifecycle",
+   "kind": "step",
+   "shared": true,
+   "title": "Manage Lifecycle, Archive and Retention",
+   "phase": "closure",
+   "solutions": [
+    "jira",
+    "confluence",
+    "assets"
+   ],
+   "body": "### Jira — Define Project Lifecycle Governance\n\nEvery project should have:\n\n- Owner\n- Business purpose\n- Archive criteria\n- Retention rules\n\nArchive inactive projects regularly.\n\nRecommended review frequency:\n\n- Quarterly for active projects\n- Annually for archive candidates\n\n### Confluence — Establish Content Lifecycle Management\n\nEvery page should eventually be:\n\n- Updated\n- Replaced\n- Archived\n- Deleted\n\nSuggested retention review:\n\n- 12 months for project content\n- 24 months for operational content\n- Longer for governance material\n\n- Archive is per space; links to archived items keep working with an Archived lozenge.\n- Archived items are read-only and can be restored by anyone able to archive them.\n\n- Trashed spaces are admin-only and purged after 60 days; archive a space instead if you may need it again.\n- Deleted pages can be restored by space admins until purged.\n\n### Jira — Archive Stale Work for Performance\n\nArchiving old work keeps searches quick and the instance tidy.\n\n- Define criteria for archiving issues and spaces (age, status, ownership)\n- Archive in batches using filters, automation or APIs within their limits\n- Remember archived items leave the search index\n- Review unused custom fields and broad contexts, which often hurt performance more than raw issue count\n- Schedule the review alongside quarterly health checks\n\nConfirm retention and compliance needs before archiving.\n\n### Confluence — Run Bulk Content Clean-Ups\n\nMake clean-up a routine sweep, not an emergency.\n\n- Filter in the content manager by last active, owner status, labels, contributors and type.\n- Act in bulk: archive, delete, change owner, change status or run automation.\n- Reassign pages whose owners have been deactivated before archiving.\n- Add an archive note explaining why and where to look instead.\n\n#### Limits\n\n- Archive up to 500 items, delete up to 100 per action.\n- Content manager requires Premium or Enterprise.\n\n### Assets\n\nAssets has no archive state, so retirement needs a rule set.\n\n- Move objects to an inactive status first and keep them while the record has audit, warranty or incident-history value.\n- Define how long each object type is kept after retirement and who approves deletion.\n- Delete only after that period; deletion is permanent and reduces object count.\n- Confirm no references or open work items point to the object before deleting.\n- Deleted and sandbox objects are not counted toward usage.\n- Record the disposal in your asset process (date, method, approver).",
+   "why": "Archiving finished work and auditing configuration keep the instance maintainable.\nArchiving hides content from search and analytics without deleting it, enabling a safe retire-first lifecycle.\nAtlassian reports that archiving reduces index size and speeds search, and sizing guidance notes that custom fields strongly influence performance.\nArchived content leaves search and analytics, keeping results relevant while staying restorable.\nAtlassian states Assets does not offer archiving and that deletion is permanent, so decisions about purpose and retention should come first. A rule avoids losing history or keeping dead data.",
+   "refs": [
+    {
+     "title": "Best practices for issue archiving with Jira",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://www.atlassian.com/blog/jira-service-management/issue-archiving"
+    },
+    {
+     "title": "Bulk archive work items in Jira Cloud with Automation",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/jira/kb/bulk-archive-issues-in-jira-cloud/"
+    },
+    {
+     "title": "Archive content items",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/confluence-cloud/docs/archive-pages/"
+    },
+    {
+     "title": "Clean up a space with the content manager",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/confluence-cloud/docs/manage-your-content-tree/"
+    },
+    {
+     "title": "Clutter-Free Confluence",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://www.atlassian.com/team-playbook/plays/clutter-free-confluence"
+    },
+    {
+     "title": "Delete a space",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/confluence-cloud/docs/delete-a-space/"
+    },
+    {
+     "title": "Delete, restore, or purge a content item",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/confluence-cloud/docs/delete-restore-or-purge-a-page/"
+    },
+    {
+     "title": "Archive a space",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/confluence-cloud/docs/archive-a-space/"
+    },
+    {
+     "title": "JQL fields",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/jira-software-cloud/docs/jql-fields/"
+    },
+    {
+     "title": "Optimize your schemas for usage",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/assets/docs/optimize-your-schemas-for-usage/"
+    },
+    {
+     "title": "What is a status?",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/assets/docs/what-is-a-status/"
+    },
+    {
+     "title": "ISO/IEC 19770-1:2017 - Information technology — IT asset management — Part 1: IT asset management systems — Requirements",
+     "publisher": "ISO",
+     "type": "ISO",
+     "url": "https://www.iso.org/standard/68531.html"
+    }
+   ],
+   "related": [
+    "jira-6",
+    "s-permissions",
+    "confluence-6",
+    "confluence-9",
+    "s-governance",
+    "confluence-space-retirement",
+    "jira-write-resilient-jql-filters",
+    "s-reporting",
+    "assets-define-object-status-lifecycle",
+    "assets-review-schema-and-capture-lessons",
+    "jsm-run-blameless-post-incident-reviews",
+    "jira-x2",
+    "confluence-export-before-decommission",
+    "s-templates",
+    "s-automation"
+   ]
+  },
+  {
+   "id": "s-asset-model",
+   "kind": "step",
+   "shared": true,
+   "title": "Model Services and Assets in an Object Schema",
+   "phase": "planning",
+   "solutions": [
+    "jsm",
+    "assets"
+   ],
+   "body": "### Jira Service Management\n\nFor medium-to-large JSM environments:\n\n#### Core Objects\n\n```text\nBusiness Service\n ├─ Application\n │   ├─ Server\n │   ├─ Database\n │   └─ Integration\n └─ Support Team\n```\n\n#### Minimum Asset Classes\n\n- Business Service\n- Application\n- Server\n- Database\n- Location\n- Employee\n- Vendor\n\nAvoid creating hundreds of object types initially.\n\nStart with **20–30 object types maximum**.\n\n### Assets\n\nDesign the schema so every fact is stored once. Atlassian's ITAM guide uses two parent types.\n\n- A models (catalog) parent holds shared specifications that rarely change.\n- An inventory parent holds the items you own: serial number, owner, purchase date.\n- Create children (laptops, servers, printers) under each parent, and reference the model from each asset instead of copying specs.\n- Enable inheritance before creating children; it cannot be switched on later for a type that has children.\n- Mark pure grouping parents as abstract so they hold attributes but no objects.\n- Put shared attributes on the parent and specific ones on the child.\n- Use consistent names so duplicates are easy to spot.",
+   "why": "Assets schemas should be built around the objects you actually manage, with clear permissions and controlled imports. Starting small keeps the schema maintainable.\nAtlassian recommends tracking only important data, never storing the same object twice, and using references to models. This keeps the schema extensible and consistent.",
+   "refs": [
+    {
+     "title": "Building an object schema for IT Asset Management (ITAM)",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/assets/docs/building-an-object-schema-for-it-assets-management-itam/"
+    },
+    {
+     "title": "Import your data into Assets",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/assets/docs/import-your-data-into-assets/"
+    },
+    {
+     "title": "Allow other schemas to reference objects from a schema",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/assets/docs/allow-other-schemas-to-reference-objects-from-a-schema/"
+    },
+    {
+     "title": "Recommended data structure for an Assets schema",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/assets/docs/recommended-data-structure-for-an-assets-schema/"
+    },
+    {
+     "title": "Optimize your schemas for usage",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/assets/docs/optimize-your-schemas-for-usage/"
+    }
+   ],
+   "related": [
+    "jsm-1",
+    "s-governance",
+    "s-asset-data-sources",
+    "assets-stay-within-attribute-and-reference-limits",
+    "assets-define-object-status-lifecycle",
+    "jsm-x1",
+    "assets-scope-assets-to-one-problem",
+    "assets-confirm-jsm-dependency-and-usage",
+    "assets-import-with-stable-identifiers-and-schedules",
+    "assets-discover-devices-incrementally",
+    "assets-link-objects-to-requests-incidents-changes",
+    "assets-review-schema-and-capture-lessons"
+   ]
+  },
+  {
+   "id": "s-asset-data-sources",
+   "kind": "step",
+   "shared": true,
+   "title": "Control Asset Data Sources and Reconciliation",
+   "phase": "execution",
+   "solutions": [
+    "jsm",
+    "assets"
+   ],
+   "body": "### Jira Service Management\n\nA trusted asset repository needs controlled inputs and permissions. Atlassian documents imports, schema permissions and cross-schema references.\n\n- Choose an authoritative source per object type and import from it (CSV, JSON, discovery tools) on a schedule.\n- Set permissions per schema; restrict schema management to a small group.\n- Allow cross-schema references only where needed.\n- Build ITAM schemas around lifecycle: status, owner, location and assignment.\n- Cleanse data before merging sources.\n\n### Assets\n\nWhen several tools describe the same device or person, merge them before they reach Assets. Data Manager follows a staged pipeline.\n\n1. Connect each system through a data source (adapter).\n2. Transform values into consistent formats.\n3. Cleanse by removing unneeded records.\n4. Merge into one golden record per object.\n5. Import the result into an object schema.\n\n- Set data source and attribute priorities so conflicts resolve predictably.\n- Map and cleanse every source in an object class before merging; a merge covers all sources in the class.\n- Automate recurring merges with the Cleanse and Import client.\n- Check plan and permission requirements first.",
+   "why": "Atlassian provides per-schema permissions and several import paths. Defining sources and access early keeps data trusted.\nAtlassian describes connect, transform, cleanse, reconcile and import stages with source priorities deciding conflicts. Reconciling first yields one trusted record per object.",
+   "refs": [
+    {
+     "title": "Building an object schema for IT Asset Management (ITAM)",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/assets/docs/building-an-object-schema-for-it-assets-management-itam/"
+    },
+    {
+     "title": "Import your data into Assets",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/assets/docs/import-your-data-into-assets/"
+    },
+    {
+     "title": "Allow other schemas to reference objects from a schema",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/assets/docs/allow-other-schemas-to-reference-objects-from-a-schema/"
+    },
+    {
+     "title": "Learn about Assets Data Manager",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/assets/docs/connect-cleanse-reconcile-data-with-assets-data-manager/"
+    },
+    {
+     "title": "Merge your data",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/assets/docs/import-your-data/"
+    },
+    {
+     "title": "Configure Cleansing Rules",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/assets/docs/configure-cleansing-rules/"
+    }
+   ],
+   "related": [
+    "s-asset-model",
+    "s-governance",
+    "jsm-1",
+    "assets-import-with-stable-identifiers-and-schedules",
+    "assets-measure-and-correct-data-quality",
+    "assets-discover-devices-incrementally",
+    "assets-define-object-status-lifecycle",
+    "s-permissions"
+   ]
+  }
+ ]
+};

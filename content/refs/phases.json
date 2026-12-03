@@ -1,0 +1,181 @@
+{
+ "phases": {
+  "initiation": {
+   "summary": "Initiation authorizes the work and decides whether it is worth doing. For an Atlassian rollout this means defining the operating model, governance, ownership and admin roles before configuring anything.",
+   "refs": [
+    {
+     "title": "The 5 Project Management Phases",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://www.atlassian.com/work-management/project-management/phases"
+    },
+    {
+     "title": "Project Management Skills for Life",
+     "publisher": "PMI",
+     "type": "PMI",
+     "url": "https://www.pmi.org/-/media/pmi/documents/public/pdf/pmief/skills-for-life-english.pdf"
+    },
+    {
+     "title": "The human side to scaling Jira: governance, change control, and more",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://www.atlassian.com/blog/jira/human-side-scaling-jira-software-governance-custom-fields-admins"
+    }
+   ]
+  },
+  "planning": {
+   "summary": "Planning defines scope and a course of action in more detail. For Atlassian tools this covers workflow, scheme and field design, service catalog and request types, naming conventions and information architecture.",
+   "refs": [
+    {
+     "title": "Best practices for creating workflows in Jira",
+     "publisher": "Atlassian Learning",
+     "type": "Atlassian docs",
+     "url": "https://community.atlassian.com/learning/lesson/jira-workflow-best-practices"
+    },
+    {
+     "title": "Streamline Jira administration with effective governance",
+     "publisher": "Atlassian Learning",
+     "type": "Atlassian docs",
+     "url": "https://community.atlassian.com/learning/course/streamline-jira-administration-with-effective-governance"
+    },
+    {
+     "title": "Best practices for teams using Jira Service Management",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/jira-service-management-cloud/docs/best-practices-for-jira-service-management/"
+    },
+    {
+     "title": "Bringing the PMBOK guide to life",
+     "publisher": "PMI",
+     "type": "PMI",
+     "url": "https://www.pmi.org/learning/library/bringing-pmbok-guide-life-practical-8009"
+    }
+   ]
+  },
+  "execution": {
+   "summary": "Execution performs the planned work. For Atlassian tools this means configuring projects and spaces, building automation and integrations, training users and rolling out in phases with hypercare.",
+   "refs": [
+    {
+     "title": "Best practices for teams using Jira Service Management",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/jira-service-management-cloud/docs/best-practices-for-jira-service-management/"
+    },
+    {
+     "title": "ITIL 4 Foundation",
+     "publisher": "PeopleCert",
+     "type": "ITIL",
+     "url": "https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil-4-foundation-2565"
+    },
+    {
+     "title": "Project Management Skills for Life",
+     "publisher": "PMI",
+     "type": "PMI",
+     "url": "https://www.pmi.org/-/media/pmi/documents/public/pdf/pmief/skills-for-life-english.pdf"
+    }
+   ]
+  },
+  "monitoring": {
+   "summary": "Monitoring and controlling tracks, reviews and regulates progress and manages change continuously. For Atlassian tools this means dashboards, SLAs and KPIs, change control, governance reviews and oversight of integrations.",
+   "refs": [
+    {
+     "title": "4 ways to implement ITSM best practices with Jira Dashboards",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://www.atlassian.com/blog/jira-service-management/how-to-implement-itsm-best-practices-with-jira-dashboards"
+    },
+    {
+     "title": "The human side to scaling Jira: governance, change control, and more",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://www.atlassian.com/blog/jira/human-side-scaling-jira-software-governance-custom-fields-admins"
+    },
+    {
+     "title": "ITIL 4 Practitioner: Continual Improvement",
+     "publisher": "PeopleCert",
+     "type": "ITIL",
+     "url": "https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil-4-practitioner-continual-improvement-3871"
+    },
+    {
+     "title": "ISO 21502:2020 - Project, programme and portfolio management — Guidance on project management",
+     "publisher": "ISO",
+     "type": "ISO",
+     "url": "https://www.iso.org/standard/74947.html"
+    }
+   ]
+  },
+  "closure": {
+   "summary": "Closing formally wraps up the work with acceptance, handover and lessons learned. For Atlassian tools this means archiving projects and spaces, applying retention rules, managing lifecycle and running retrospectives.",
+   "refs": [
+    {
+     "title": "What is Project Closure? How to End on a Good Note",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://www.atlassian.com/work-management/project-closure"
+    },
+    {
+     "title": "Clean up your Confluence instance",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://confluence.atlassian.com/clean/clean-up-your-confluence-instance-1026047969.html"
+    },
+    {
+     "title": "Set retention rules to delete unwanted data",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://confluence.atlassian.com/conf720/set-retention-rules-to-delete-unwanted-data-1168862283.html"
+    }
+   ]
+  }
+ },
+ "general": [
+  {
+   "title": "Project Management Skills for Life",
+   "publisher": "PMI",
+   "type": "PMI",
+   "url": "https://www.pmi.org/-/media/pmi/documents/public/pdf/pmief/skills-for-life-english.pdf"
+  },
+  {
+   "title": "ISO 21502:2020 - Project, programme and portfolio management — Guidance on project management",
+   "publisher": "ISO",
+   "type": "ISO",
+   "url": "https://www.iso.org/standard/74947.html"
+  },
+  {
+   "title": "ISO/IEC 20000-1:2018 - Information technology — Service management — Part 1: Service management system requirements",
+   "publisher": "ISO/IEC",
+   "type": "ISO",
+   "url": "https://www.iso.org/standard/70636.html"
+  },
+  {
+   "title": "ISO 30401:2018(en), Knowledge management systems — Requirements",
+   "publisher": "ISO",
+   "type": "ISO",
+   "url": "https://www.iso.org/obp/ui/#!iso:std:68683:en"
+  },
+  {
+   "title": "ITIL 4 Foundation",
+   "publisher": "PeopleCert",
+   "type": "ITIL",
+   "url": "https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil-4-foundation-2565"
+  },
+  {
+   "title": "COBIT 7 IT Enterprise Governance Framework",
+   "publisher": "ISACA",
+   "type": "Standard",
+   "url": "https://www.isaca.org/resources/cobit"
+  },
+  {
+   "title": "Best practices for teams using Jira Service Management",
+   "publisher": "Atlassian",
+   "type": "Atlassian docs",
+   "url": "https://support.atlassian.com/jira-service-management-cloud/docs/best-practices-for-jira-service-management/"
+  },
+  {
+   "title": "Streamline Jira administration with effective governance",
+   "publisher": "Atlassian Learning",
+   "type": "Atlassian docs",
+   "url": "https://community.atlassian.com/learning/course/streamline-jira-administration-with-effective-governance"
+  }
+ ]
+}

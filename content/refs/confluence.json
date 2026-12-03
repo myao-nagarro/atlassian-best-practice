@@ -1,0 +1,776 @@
+{
+ "solution": {
+  "refs": [
+   {
+    "title": "Confluence Best Practices",
+    "publisher": "Atlassian",
+    "type": "Atlassian docs",
+    "url": "https://www.atlassian.com/software/confluence/resources/guides/get-started/best-practices"
+   },
+   {
+    "title": "Clutter-Free Confluence",
+    "publisher": "Atlassian",
+    "type": "Atlassian docs",
+    "url": "https://www.atlassian.com/team-playbook/plays/clutter-free-confluence"
+   },
+   {
+    "title": "ISO 30401:2018, Knowledge management systems - Requirements",
+    "publisher": "ISO",
+    "type": "ISO",
+    "url": "https://www.iso.org/obp/ui/#!iso:std:68683:en"
+   }
+  ]
+ },
+ "enrich": {
+  "1": {
+   "why": "Atlassian advises planning the site and space structure before content grows, so people can find and trust what they need.",
+   "related": [
+    "confluence:3",
+    "confluence:8",
+    "confluence:14"
+   ],
+   "refs": [
+    {
+     "title": "Set up Your Confluence site and spaces",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://www.atlassian.com/software/confluence/resources/guides/get-started/set-up"
+    },
+    {
+     "title": "Organize and customize your Confluence space",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://www.atlassian.com/software/confluence/resources/guides/get-started/organize-customize"
+    },
+    {
+     "title": "Confluence use cases",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://www.atlassian.com/software/confluence/resources/guides/best-practices/use-cases"
+    }
+   ]
+  },
+  "2": {
+   "why": "Spaces without clear owners drift into clutter; Atlassian guidance tells teams to assign responsibility and review spaces on a rhythm.",
+   "related": [
+    "confluence:13",
+    "confluence:role-based-space-access",
+    "confluence:bulk-content-cleanup"
+   ],
+   "refs": [
+    {
+     "title": "Clutter-Free Confluence",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://www.atlassian.com/team-playbook/plays/clutter-free-confluence"
+    },
+    {
+     "title": "Manage permissions",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://www.atlassian.com/software/confluence/resources/guides/get-started/manage-permissions"
+    },
+    {
+     "title": "Quickly create new spaces with the right permissions",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://www.atlassian.com/software/confluence/resources/guides/premium-admin/create-new-spaces"
+    }
+   ],
+   "addBody": "### Premium shortcut\n\n- Admins can pre-define permission setups so new spaces start with the right access from day one.\n- Give the Manager role to team leads and keep Admin for space owners and IT."
+  },
+  "3": {
+   "why": "Matching space type to purpose keeps spaces focused and easier to navigate, as the Atlassian space guidance describes.",
+   "related": [
+    "confluence:1",
+    "confluence:4",
+    "confluence:14"
+   ],
+   "refs": [
+    {
+     "title": "Organize and customize your Confluence space",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://www.atlassian.com/software/confluence/resources/guides/get-started/organize-customize"
+    },
+    {
+     "title": "Set up Your Confluence site and spaces",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://www.atlassian.com/software/confluence/resources/guides/get-started/set-up"
+    },
+    {
+     "title": "Confluence use cases",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://www.atlassian.com/software/confluence/resources/guides/best-practices/use-cases"
+    }
+   ]
+  },
+  "4": {
+   "why": "Templates give teams a ready structure so every page starts consistent, and shared templates reduce reinvention across spaces.",
+   "related": [
+    "confluence:global-template-governance",
+    "confluence:5",
+    "confluence:12"
+   ],
+   "refs": [
+    {
+     "title": "Create a template",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/confluence-cloud/docs/create-a-template/"
+    },
+    {
+     "title": "Manage Confluence content templates",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/confluence-cloud/docs/administer-global-templates/"
+    }
+   ],
+   "addBody": "- Site-wide templates are created by Confluence admins; space templates are visible only inside their own space.\n- Templates can include fill-in variables that prompt the author."
+  },
+  "5": {
+   "why": "Consistent titles make results scannable in quick search and let you filter with title-only search.",
+   "related": [
+    "confluence:7",
+    "confluence:8",
+    "confluence:4"
+   ],
+   "refs": [
+    {
+     "title": "Search for content",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/confluence-cloud/docs/search-for-pages-and-posts/"
+    },
+    {
+     "title": "Knowledge management for teams",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://www.atlassian.com/software/confluence/resources/guides/best-practices/knowledge-management"
+    }
+   ]
+  },
+  "6": {
+   "why": "Knowledge management is treated as a lifecycle with owners, not a one-off effort, in both Atlassian guidance and ISO 30401.",
+   "related": [
+    "confluence:13",
+    "confluence:status-and-approval-workflow",
+    "confluence:9"
+   ],
+   "refs": [
+    {
+     "title": "Knowledge management for teams",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://www.atlassian.com/software/confluence/resources/guides/best-practices/knowledge-management"
+    },
+    {
+     "title": "ISO 30401:2018, Knowledge management systems - Requirements",
+     "publisher": "ISO",
+     "type": "ISO",
+     "url": "https://www.iso.org/obp/ui/#!iso:std:68683:en"
+    }
+   ]
+  },
+  "7": {
+   "why": "Labels power search filters, content reports and automation, but only when applied consistently.",
+   "related": [
+    "confluence:8",
+    "confluence:page-properties-reporting",
+    "confluence:5"
+   ],
+   "refs": [
+    {
+     "title": "Use labels to organize content and attachments",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/confluence-cloud/docs/use-labels-to-organize-your-content/"
+    },
+    {
+     "title": "Insert the filter by label macro",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/confluence-cloud/docs/insert-the-filter-by-label-macro/"
+    }
+   ],
+   "addBody": "- Labels are lowercase and cannot contain spaces; use hyphens.\n- Multiple labels in advanced search combine with OR only."
+  },
+  "8": {
+   "why": "Atlassian search covers titles, labels and filters, and Rovo search honors permissions, so structure directly drives findability.",
+   "related": [
+    "confluence:5",
+    "confluence:7",
+    "confluence:rovo-search-readiness"
+   ],
+   "refs": [
+    {
+     "title": "Search for content",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/confluence-cloud/docs/search-for-pages-and-posts/"
+    },
+    {
+     "title": "Search",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/rovo/docs/search/"
+    },
+    {
+     "title": "Set up an org-wide knowledge base",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://www.atlassian.com/software/confluence/resources/guides/best-practices/knowledge-base"
+    }
+   ]
+  },
+  "9": {
+   "why": "Atlassian plays recommend habits that keep pages current, and ISO 30401 expects knowledge to be maintained as an asset.",
+   "related": [
+    "confluence:6",
+    "confluence:status-and-approval-workflow",
+    "confluence:13"
+   ],
+   "refs": [
+    {
+     "title": "Clutter-Free Confluence",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://www.atlassian.com/team-playbook/plays/clutter-free-confluence"
+    },
+    {
+     "title": "Knowledge management for teams",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://www.atlassian.com/software/confluence/resources/guides/best-practices/knowledge-management"
+    },
+    {
+     "title": "ISO 30401:2018, Knowledge management systems - Requirements",
+     "publisher": "ISO",
+     "type": "ISO",
+     "url": "https://www.iso.org/obp/ui/#!iso:std:68683:en"
+    }
+   ]
+  },
+  "10": {
+   "why": "Roles and group-based grants keep access predictable; per-page exceptions are hard to audit.",
+   "related": [
+    "confluence:2",
+    "confluence:role-based-space-access",
+    "confluence:access-audit-routine"
+   ],
+   "refs": [
+    {
+     "title": "What are Confluence's roles?",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/confluence-cloud/docs/what-are-confluences-roles/"
+    },
+    {
+     "title": "Change who can find content and what they can do with it",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/confluence-cloud/docs/add-or-remove-page-restrictions/"
+    },
+    {
+     "title": "Manage permissions",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://www.atlassian.com/software/confluence/resources/guides/get-started/manage-permissions"
+    }
+   ],
+   "addBody": "- Page restrictions and space access are evaluated separately; a user can be in the space yet blocked from a page.\n- Check inherited restrictions before archiving or moving pages."
+  },
+  "11": {
+   "why": "Atlassian positions Confluence for documentation and Jira for tracking work, linked in both directions.",
+   "related": [
+    "confluence:12",
+    "confluence:page-properties-reporting",
+    "confluence:automate-space-setup"
+   ],
+   "refs": [
+    {
+     "title": "Using Confluence and Jira together",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://www.atlassian.com/software/confluence/resources/guides/extend-functionality/confluence-jira"
+    },
+    {
+     "title": "Use Jira Cloud with Confluence",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/jira-software-cloud/docs/use-jira-cloud-with-confluence/"
+    },
+    {
+     "title": "Successful project collaboration",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://www.atlassian.com/software/confluence/resources/guides/best-practices/project-collaboration"
+    }
+   ]
+  },
+  "12": {
+   "why": "Recording options and outcomes preserves context; Atlassian offers decision templates and formal approvals for important calls.",
+   "related": [
+    "confluence:status-and-approval-workflow",
+    "confluence:4",
+    "confluence:6"
+   ],
+   "refs": [
+    {
+     "title": "Decision matrix template",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://www.atlassian.com/software/confluence/templates/decision-matrix"
+    },
+    {
+     "title": "Request and manage approvals in Confluence",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/confluence-cloud/docs/request-and-manage-approvals-in-confluence/"
+    }
+   ]
+  },
+  "13": {
+   "why": "Archiving hides content from search and analytics without deleting it, enabling a safe retire-first lifecycle.",
+   "related": [
+    "confluence:bulk-content-cleanup",
+    "confluence:6",
+    "confluence:9",
+    "confluence:2"
+   ],
+   "refs": [
+    {
+     "title": "Archive content items",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/confluence-cloud/docs/archive-pages/"
+    },
+    {
+     "title": "Clean up a space with the content manager",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/confluence-cloud/docs/manage-your-content-tree/"
+    },
+    {
+     "title": "Clutter-Free Confluence",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://www.atlassian.com/team-playbook/plays/clutter-free-confluence"
+    }
+   ],
+   "addBody": "- Archive is per space; links to archived items keep working with an Archived lozenge.\n- Archived items are read-only and can be restored by anyone able to archive them."
+  },
+  "14": {
+   "why": "A shared knowledge base turns scattered team pages into reusable answers, per Atlassian guidance and ISO 30401.",
+   "related": [
+    "confluence:3",
+    "confluence:6",
+    "confluence:rovo-search-readiness"
+   ],
+   "refs": [
+    {
+     "title": "Set up an org-wide knowledge base",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://www.atlassian.com/software/confluence/resources/guides/best-practices/knowledge-base"
+    },
+    {
+     "title": "Knowledge management for teams",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://www.atlassian.com/software/confluence/resources/guides/best-practices/knowledge-management"
+    },
+    {
+     "title": "ISO 30401:2018, Knowledge management systems - Requirements",
+     "publisher": "ISO",
+     "type": "ISO",
+     "url": "https://www.iso.org/obp/ui/#!iso:std:68683:en"
+    }
+   ]
+  },
+  "15": {
+   "why": "Analytics expose popular, stale and unseen content so governance decisions rest on data, not opinion.",
+   "related": [
+    "confluence:bulk-content-cleanup",
+    "confluence:9",
+    "confluence:2"
+   ],
+   "refs": [
+    {
+     "title": "Content insights and analytics",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/confluence-cloud/docs/view-insights-on-pages/"
+    },
+    {
+     "title": "View insights on spaces",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/confluence-cloud/docs/view-insights-on-spaces/"
+    }
+   ],
+   "addBody": "- Engagement counts a view of 20 seconds or more; space analytics export to CSV.\n- Full page-level insights need Premium or Enterprise."
+  }
+ },
+ "extras": {
+  "Introduction": {
+   "why": "Atlassian frames Confluence as shared knowledge for teams, and ISO 30401 treats knowledge as a managed organizational asset.",
+   "refs": [
+    {
+     "title": "Confluence Best Practices",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://www.atlassian.com/software/confluence/resources/guides/get-started/best-practices"
+    },
+    {
+     "title": "Knowledge management for teams",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://www.atlassian.com/software/confluence/resources/guides/best-practices/knowledge-management"
+    },
+    {
+     "title": "ISO 30401:2018, Knowledge management systems - Requirements",
+     "publisher": "ISO",
+     "type": "ISO",
+     "url": "https://www.iso.org/obp/ui/#!iso:std:68683:en"
+    }
+   ]
+  },
+  "Recommended Enterprise Architecture": {
+   "why": "Atlassian shows Confluence connected to Jira, chat and search so knowledge sits where work happens.",
+   "refs": [
+    {
+     "title": "Using Confluence and Jira together",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://www.atlassian.com/software/confluence/resources/guides/extend-functionality/confluence-jira"
+    },
+    {
+     "title": "Using Confluence with chat: Slack and Microsoft Teams",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://www.atlassian.com/software/confluence/resources/guides/extend-functionality/slack-microsoft-teams"
+    },
+    {
+     "title": "Set up an org-wide knowledge base",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://www.atlassian.com/software/confluence/resources/guides/best-practices/knowledge-base"
+    }
+   ]
+  },
+  "Common Mistakes to Avoid": {
+   "why": "Clutter, unowned spaces and over-restriction are the recurring problems Atlassian plays and permission guidance warn about.",
+   "refs": [
+    {
+     "title": "Clutter-Free Confluence",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://www.atlassian.com/team-playbook/plays/clutter-free-confluence"
+    },
+    {
+     "title": "Manage permissions",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://www.atlassian.com/software/confluence/resources/guides/get-started/manage-permissions"
+    }
+   ]
+  },
+  "Key Success Factors": {
+   "why": "Ownership, lifecycle and governance recur across Atlassian guides and ISO 30401 as conditions for lasting knowledge value.",
+   "refs": [
+    {
+     "title": "Knowledge management for teams",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://www.atlassian.com/software/confluence/resources/guides/best-practices/knowledge-management"
+    },
+    {
+     "title": "ISO 30401:2018, Knowledge management systems - Requirements",
+     "publisher": "ISO",
+     "type": "ISO",
+     "url": "https://www.iso.org/obp/ui/#!iso:std:68683:en"
+    },
+    {
+     "title": "Clutter-Free Confluence",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://www.atlassian.com/team-playbook/plays/clutter-free-confluence"
+    }
+   ]
+  }
+ },
+ "new": [
+  {
+   "slug": "status-and-approval-workflow",
+   "title": "Use Statuses and Approvals for Trust",
+   "phase": "execution",
+   "topic": "workflows",
+   "body": "Make a page's reliability visible at a glance instead of relying on memory.\n\n- Enable content statuses per space and agree a short, shared set (for example Draft, In review, Ready).\n- Use formal approvals for policies, procedures and legal or finance pages.\n- Name required approvers and a due date so reviews do not stall.\n- Space admins can require approval before publishing.\n\n### Good to know\n\n| Feature | Plan |\n|--------|--------|\n| Statuses | Space-enabled |\n| Approvals | Premium / Enterprise, pages only |\n\nDecisions and activity stay on the page for later audit.",
+   "why": "Readers can tell approved guidance from drafts, and approval history gives a record for business-critical content.",
+   "related": [
+    "confluence:6",
+    "confluence:9",
+    "confluence:12"
+   ],
+   "refs": [
+    {
+     "title": "Add a status to your content",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/confluence-cloud/docs/add-a-status-to-your-page-or-blog/"
+    },
+    {
+     "title": "Request and manage approvals in Confluence",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/confluence-cloud/docs/request-and-manage-approvals-in-confluence/"
+    }
+   ]
+  },
+  {
+   "slug": "automate-space-setup",
+   "title": "Automate Space and Page Routines",
+   "phase": "execution",
+   "topic": "automation",
+   "body": "Let flows handle repetitive housekeeping so structure stays consistent.\n\n- Start from automation templates, then adjust steps and turn the flow on.\n- Space admins build flows for one space; Confluence admins build site-wide ones.\n- Typical uses: create a standard page tree for new spaces, add labels, post new content to a chat channel, create recurring meeting notes in one location.\n- Name the flow actor deliberately and review flows when owners change.\n\nKeep each flow narrow, and document what it does in the space home.",
+   "why": "Automation reduces manual effort and keeps new spaces and pages aligned to your standards.",
+   "related": [
+    "confluence:2",
+    "confluence:4",
+    "confluence:11",
+    "confluence:7"
+   ],
+   "refs": [
+    {
+     "title": "Confluence automation",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/confluence-cloud/docs/what-is-confluence-automation/"
+    },
+    {
+     "title": "Actions in Confluence automation",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/cloud-automation/docs/actions-in-confluence-automation/"
+    }
+   ]
+  },
+  {
+   "slug": "role-based-space-access",
+   "title": "Adopt Role-Based Space Access",
+   "phase": "planning",
+   "topic": "permissions",
+   "body": "Assign access through defined roles rather than ad hoc permission combinations.\n\n- Use the four default roles: Admin, Manager, Collaborator, Viewer.\n- Add custom roles only where a real need exists, using the finer-grained permissions.\n- Assign roles to groups or broad classes such as all Confluence users.\n- Give Admin to space owners and IT, Manager to team and project leads.\n- After enabling roles, review who received newly split permissions.\n\nDocument the role matrix beside your space governance rules.",
+   "why": "Roles make access predictable and scalable, and reduce the one-off permission combinations that are hard to review.",
+   "related": [
+    "confluence:2",
+    "confluence:10",
+    "confluence:access-audit-routine"
+   ],
+   "refs": [
+    {
+     "title": "What are Confluence's roles?",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/confluence-cloud/docs/what-are-confluences-roles/"
+    },
+    {
+     "title": "Manage permissions",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://www.atlassian.com/software/confluence/resources/guides/get-started/manage-permissions"
+    }
+   ]
+  },
+  {
+   "slug": "access-audit-routine",
+   "title": "Audit Effective Access Regularly",
+   "phase": "monitoring",
+   "topic": "security",
+   "body": "Verify who can really see content, not only what was configured.\n\n- Use the inspect permissions tool to test a person's view, edit or comment rights across content, space and product levels.\n- Review restricted pages from space settings to find hidden exceptions.\n- Export permissions data to see the most-used combinations and full access lists per space.\n- Check inherited restrictions before moving or archiving pages.\n\nSchedule the review alongside your space review cycle.",
+   "why": "Space access and page restrictions are evaluated independently, so only a deliberate check shows true effective access.",
+   "related": [
+    "confluence:2",
+    "confluence:10",
+    "confluence:role-based-space-access"
+   ],
+   "refs": [
+    {
+     "title": "Inspect a user's permissions",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/confluence-cloud/docs/inspect-a-users-permissions/"
+    },
+    {
+     "title": "Export permissions data to understand access across your site",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/confluence-cloud/docs/export-permissions-data-to-understand-access-across-your-site/"
+    },
+    {
+     "title": "Change who can find content and what they can do with it",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/confluence-cloud/docs/add-or-remove-page-restrictions/"
+    }
+   ]
+  },
+  {
+   "slug": "bulk-content-cleanup",
+   "title": "Run Bulk Content Clean-Ups",
+   "phase": "closure",
+   "topic": "lifecycle",
+   "body": "Make clean-up a routine sweep, not an emergency.\n\n- Filter in the content manager by last active, owner status, labels, contributors and type.\n- Act in bulk: archive, delete, change owner, change status or run automation.\n- Reassign pages whose owners have been deactivated before archiving.\n- Add an archive note explaining why and where to look instead.\n\n### Limits\n\n- Archive up to 500 items, delete up to 100 per action.\n- Content manager requires Premium or Enterprise.",
+   "why": "Archived content leaves search and analytics, keeping results relevant while staying restorable.",
+   "related": [
+    "confluence:13",
+    "confluence:15",
+    "confluence:2"
+   ],
+   "refs": [
+    {
+     "title": "Clean up a space with the content manager",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/confluence-cloud/docs/manage-your-content-tree/"
+    },
+    {
+     "title": "Archive content items",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/confluence-cloud/docs/archive-pages/"
+    },
+    {
+     "title": "Clutter-Free Confluence",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://www.atlassian.com/team-playbook/plays/clutter-free-confluence"
+    }
+   ]
+  },
+  {
+   "slug": "page-properties-reporting",
+   "title": "Roll Up Status with Page Properties",
+   "phase": "monitoring",
+   "topic": "reporting",
+   "body": "Build lightweight reports straight from your pages.\n\n- Put key fields in a properties table on each page, with a header row or column.\n- Label the pages consistently, then display a summary with the properties report macro on a hub page.\n- Filter by label and field values to show, for example, all active projects.\n- Pair with Jira macros so status and delivery data sit together.\n\nUse one table layout per template so the report stays readable.",
+   "why": "Consistent properties and labels turn many pages into one overview without manual copying.",
+   "related": [
+    "confluence:4",
+    "confluence:7",
+    "confluence:11"
+   ],
+   "refs": [
+    {
+     "title": "Insert the content properties report macro",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/confluence-cloud/docs/insert-the-page-properties-report-macro/"
+    },
+    {
+     "title": "Use labels to organize content and attachments",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/confluence-cloud/docs/use-labels-to-organize-your-content/"
+    }
+   ]
+  },
+  {
+   "slug": "global-template-governance",
+   "title": "Govern Shared Templates Centrally",
+   "phase": "planning",
+   "topic": "templates",
+   "body": "Decide which templates are site standards and which stay local.\n\n- Confluence admins publish global templates for the whole site.\n- Space admins keep space templates for local needs; these are not visible elsewhere.\n- Include variables to prompt authors for key fields.\n- Review the template list regularly and retire unused entries.\n- Record owners and update rules on a template index page.\n\nPromote a space template to global status when several teams copy it.",
+   "why": "Central templates keep documents consistent across teams; local ones allow flexibility without clutter.",
+   "related": [
+    "confluence:4",
+    "confluence:5",
+    "confluence:12"
+   ],
+   "refs": [
+    {
+     "title": "Manage Confluence content templates",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/confluence-cloud/docs/administer-global-templates/"
+    },
+    {
+     "title": "Create a template",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/confluence-cloud/docs/create-a-template/"
+    }
+   ]
+  },
+  {
+   "slug": "migration-rehearsal",
+   "title": "Rehearse Content Migration",
+   "phase": "execution",
+   "topic": "migration",
+   "body": "Treat moving content into Confluence Cloud as a staged project.\n\n- Work through the pre-migration checklist: user plan, user limits, duplicate emails, trusted domains.\n- Run a trial migration on a test or staging site first.\n- Pre-migrate users, groups and attachments to shorten cut-over.\n- Rename groups that clash with Cloud-reserved names.\n- Migrate only users referenced in moved spaces and audit Marketplace apps.\n- Back up the destination site, since imports can overwrite it.",
+   "why": "Trial runs and checklists surface issues early and cut downtime on the real migration day.",
+   "related": [
+    "confluence:1",
+    "confluence:2",
+    "confluence:10"
+   ],
+   "refs": [
+    {
+     "title": "Confluence pre-migration checklist",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/migration/docs/confluence-pre-migration-checklist/"
+    },
+    {
+     "title": "Test your migration to cloud",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/migration/docs/test-your-server-to-cloud-migration/"
+    },
+    {
+     "title": "Confluence Cloud Migration Assistant",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/migration/docs/confluence-cloud-migration-assistant-to-migrate/"
+    }
+   ]
+  },
+  {
+   "slug": "rovo-search-readiness",
+   "title": "Make Knowledge Findable in AI Search",
+   "phase": "execution",
+   "topic": "search",
+   "body": "Prepare content so search and chat assistants return good answers.\n\n- Use clear titles, labels and topic-based hierarchy so results are meaningful.\n- Remember Rovo search respects permissions, so overly restricted pages remain invisible.\n- Connect chat tools so people can ask questions and turn threads into pages after confirmation.\n- Retire outdated pages; archived items drop from quick search.\n\nTest with real questions from your support or onboarding teams.",
+   "why": "AI and chat search rely on well-organized, permissioned content, so good structure pays off beyond Confluence itself.",
+   "related": [
+    "confluence:5",
+    "confluence:7",
+    "confluence:8",
+    "confluence:14"
+   ],
+   "refs": [
+    {
+     "title": "Search",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/rovo/docs/search/"
+    },
+    {
+     "title": "Using Confluence with chat: Slack and Microsoft Teams",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://www.atlassian.com/software/confluence/resources/guides/extend-functionality/slack-microsoft-teams"
+    },
+    {
+     "title": "Search for content",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/confluence-cloud/docs/search-for-pages-and-posts/"
+    }
+   ]
+  }
+ ]
+}
