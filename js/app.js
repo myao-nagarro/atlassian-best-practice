@@ -198,6 +198,14 @@
   // planet size ~ sqrt(adoption weight); distance from the sun grows with the square root of years since the oldest launch (2002)
   const SUN_D = 230, ROOT_S = 1.5;
   const ORB = { f: 1.58, angle: { jira: 110.84, confluence: 261.61, jsm: 30.82, rovo: 167.22 }, moon: [384, 230], base: 390, k: 95, spin: 0.042, idleMs: 2500, travel: 1100 };
+  // The orbit shape adapts to the page: wide pages get flatter, wider ellipses, tall pages near-circular ones, so the system fills the space.
+  // Each preset (viewport aspect w/h) was found by numeric search: no two bodies ever overlap (gap >= 45 px) at any rotation angle.
+  const PRESETS = [
+    { aspect: 3.25, f: 2.32, angle: [194.43, 31.24, 304.27, 128.86], moon: [307.22, 230.1] },
+    { aspect: 2.0, f: 1.93, angle: [191.16, 247.05, 55.82, 311.46], moon: [311.13, 230.08] },
+    { aspect: 1.44, f: 1.2, angle: [140.43, 1.06, 228.2, 122.45], moon: [269.67, 230.55] },
+    { aspect: 0.7, f: 0.93, angle: [217.17, 163.42, 110.91, 173.18], moon: [232.49, 309.5] },
+  ];
   const rhoOf = (sol) => ORB.base + ORB.k * Math.sqrt(Math.max(0, sol.launched - 2002));
   const orb = { theta: 0, phi: 0.8, k: parseHash().sol ? 1 : 0, kt: 0, omega: 0, focus: null, last: 0, raf: 0, act: performance.now() };
   orb.kt = orb.k;
@@ -217,7 +225,8 @@
     });
   }
   // outline of everything the orbits can reach (for the start-screen camera)
-  const ORBIT_EXT = (() => {
+  let ORBIT_EXT = { x: 1, y: 1 };
+  const computeExt = () => {
     let x = 0, y = 0;
     const keep = orb.phi;
     for (let a = 0; a < 360; a += 6) for (let b = 0; b < 360; b += 10) {
@@ -225,17 +234,26 @@
       SOLS.forEach((sol) => { const [px, py] = orbitXY(sol, rad(a)); x = Math.max(x, Math.abs(px) + diaOf(sol) * ROOT_S / 2); y = Math.max(y, Math.abs(py) + diaOf(sol) * ROOT_S / 2); });
     }
     orb.phi = keep;
-    return { x: x + 10, y: y + 10 };
-  })();
+    ORBIT_EXT = { x: x + 10, y: y + 10 };
+  };
+  let presetAt = null;
+  function adaptOrbit(v) {
+    const a = v.w / v.h;
+    const p = PRESETS.reduce((b, c) => (Math.abs(Math.log(c.aspect / a)) < Math.abs(Math.log(b.aspect / a)) ? c : b));
+    if (p === presetAt) return;
+    presetAt = p; ORB.f = p.f; ORB.moon = p.moon;
+    ['jira', 'confluence', 'jsm', 'rovo'].forEach((id, i) => { ORB.angle[id] = p.angle[i]; });
+    computeExt();
+  }
   function drawStartLinks() {
-    const ring = (rx, ry, node) => {
+    const ring = (sol, node) => {
       const el = document.createElementNS(NS, 'ellipse');
       el.setAttribute('class', 'orbit-ring');
       links.appendChild(el);
-      linkRecs.push({ ring: el, rx, ry, node });
+      linkRecs.push({ ring: el, node, sol });
     };
-    SOLS.filter((s) => !s.dependsOn).forEach((s) => ring(ORB.f * rhoOf(s), rhoOf(s), null));
-    SOLS.filter((s) => s.dependsOn).forEach((s) => ring(ORB.moon[0], ORB.moon[1], solById[s.dependsOn].node));
+    SOLS.filter((s) => !s.dependsOn).forEach((s) => ring(s, null));
+    SOLS.filter((s) => s.dependsOn).forEach((s) => ring(s, solById[s.dependsOn].node));
     SOLS.filter((s) => !s.dependsOn).forEach((s) => drawLink(root, s.node, 'link-root', null));
     SOLS.filter((s) => s.dependsOn).forEach((s) => drawLink(solById[s.dependsOn].node, s.node, 'link-dep', s.accent));
     updateLinks();
@@ -244,7 +262,8 @@
     linkRecs.forEach((r) => {
       if (r.ring) {
         r.ring.setAttribute('cx', r.node ? r.node.px : 0); r.ring.setAttribute('cy', r.node ? r.node.py : 0);
-        r.ring.setAttribute('rx', r.rx); r.ring.setAttribute('ry', r.ry);
+        const dep = r.sol.dependsOn, ry = dep ? ORB.moon[1] : rhoOf(r.sol);
+        r.ring.setAttribute('rx', dep ? ORB.moon[0] : ORB.f * ry); r.ring.setAttribute('ry', ry);
       } else r.p.setAttribute('d', linkD(r.a, r.b));
     });
   }
@@ -348,6 +367,7 @@
       if (n === node) el.setAttribute('aria-current', 'true'); else el.removeAttribute('aria-current');
     });
 
+    adaptOrbit(viewport());
     placeSolutions();
     // links are redrawn for what is currently visible
     links.innerHTML = ''; linkRecs.length = 0;
@@ -496,7 +516,9 @@
     let fx = node.kind === 'solution' ? node.x : node.px, fy = node.kind === 'solution' ? node.y : node.py, s = 1;
     if (node.kind === 'root') {
       fx = 0; fy = 0;
-      s = Math.min(v.w / (2 * ORBIT_EXT.x), v.h / (2 * ORBIT_EXT.y), 1);
+      adaptOrbit(v);
+      // fit the whole solar system to the page (zooms in on large screens too, with a small margin)
+      s = Math.min(v.w / (2 * ORBIT_EXT.x), v.h / (2 * ORBIT_EXT.y), 2.2) * 0.97;
     } else if (node.kind === 'solution') {
       s = fitAround(node, Object.values(phaseNodes[sol.id]).map((p) => ({ x: p.x, y: p.y })), v, 1, 0.5);
     } else if (node.kind === 'phase') {
@@ -522,7 +544,7 @@
   });
 
   addEventListener('hashchange', render);
-  let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { sizePanel(); camera(); }, 80); });
+  let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { sizePanel(); adaptOrbit(viewport()); placeSolutions(); updateLinks(); camera(); }, 80); });
   document.body.classList.add('no-anim');
   render();
   requestAnimationFrame(() => requestAnimationFrame(() => document.body.classList.remove('no-anim')));
