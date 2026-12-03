@@ -232,7 +232,7 @@
       } else if (n.kind === 'solution') {
         if (sol && n.sol === sol) cls = node.kind === 'solution' ? 'is-active' : 'is-trail';
         else if (sol) cls = 'is-dim';
-      } else if (sol) cls = 'is-dim';
+      } else if (sol) cls = 'is-hidden'; // the Atlassian node only belongs on the start screen
       if (cls) el.classList.add(cls);
       const hidden = cls === 'is-hidden';
       el.tabIndex = hidden ? -1 : 0;
@@ -324,6 +324,14 @@
         `<div class="prose">${md(l.body) || '<p>No further details.</p>'}</div>` + relatedList(l, sol) + refList(l.refs);
     }
     panelScroll.innerHTML = html + `<p class="panel-contact">${contactHtml}</p>`;
+    measurePanel();
+    sizePanel();
+    // long lists of very short items flow into two columns (less scrolling)
+    const maxChars = panelW >= 500 ? 30 : 22;
+    panelScroll.querySelectorAll('.prose ul').forEach((ul) => {
+      const li = [...ul.children];
+      if (li.length >= 6 && li.every((e) => e.textContent.length <= maxChars) && window.innerWidth >= 820) ul.classList.add('compact-list');
+    });
 
     const seq = sol.seq, idx = seq.indexOf(node);
     const prev = seq[idx - 1], next = seq[idx + 1];
@@ -333,13 +341,36 @@
       (next ? `<a class="btn primary" href="#${pathFor(next, sol)}"><span>${lbl(next)} →</span></a>` : `<a class="btn primary" href="#/${sol.id}"><span>Finish · overview →</span></a>`);
   }
 
+  /* ---------- adaptive panel size ----------
+     Wider for long / table / code content so less scrolling is needed; always leaves the map enough room. */
+  let panelW = 480, sheetFrac = 0.5, contentLen = 0, contentWide = false;
+  function measurePanel() {
+    const c = panelScroll.cloneNode(true);
+    c.querySelectorAll('details').forEach((d) => d.remove());   // collapsed sections do not count
+    contentLen = c.textContent.length;
+    contentWide = !!panelScroll.querySelector('pre, table');
+  }
+  function sizePanel() {
+    const W = innerWidth, H = innerHeight;
+    if (W < 820) {                                  // bottom sheet: taller for longer content
+      sheetFrac = contentLen < 900 ? 0.42 : contentLen < 2200 ? 0.52 : 0.62;
+      document.documentElement.style.setProperty('--sheet-h', Math.round(H * sheetFrac) + 'px');
+      return;
+    }
+    const base = Math.min(Math.max(W * 0.32, 400), 540);
+    const extra = Math.min(170, Math.max(0, (contentLen - 1200) / 12)) + (contentWide ? 50 : 0);
+    const maxW = Math.min(W * 0.46, 720, W - 560);   // keep >= 560px for the map
+    panelW = Math.round(Math.max(380, Math.min(base + extra, maxW)));
+    document.documentElement.style.setProperty('--panel-w', panelW + 'px');
+  }
+
   /* ---------- camera ---------- */
   const isNarrow = () => innerWidth < 820;
   function viewport() {
     const W = innerWidth, H = innerHeight, top = 56, foot = 64; // foot: room for the hint line
     if (!document.body.classList.contains('has-panel')) return { cx: W / 2, cy: top + (H - top - foot) / 2, w: W, h: H - top - foot };
-    if (isNarrow()) { const sheet = Math.round(H * 0.5); return { cx: W / 2, cy: top + (H - sheet - top) / 2, w: W, h: H - sheet - top }; }
-    const pw = Math.min(480, Math.round(W * 0.38));
+    if (isNarrow()) { const sheet = Math.round(H * sheetFrac); return { cx: W / 2, cy: top + (H - sheet - top) / 2, w: W, h: H - sheet - top }; }
+    const pw = panelW;
     return { cx: (W - pw) / 2, cy: top + (H - top - foot) / 2, w: W - pw, h: H - top - foot };
   }
   // scale so that every point in `pts` stays on screen while `node` is centred
@@ -383,7 +414,7 @@
   });
 
   addEventListener('hashchange', render);
-  let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(camera, 80); });
+  let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { sizePanel(); camera(); }, 80); });
   document.body.classList.add('no-anim');
   render();
   requestAnimationFrame(() => requestAnimationFrame(() => document.body.classList.remove('no-anim')));

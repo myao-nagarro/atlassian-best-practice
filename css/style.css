@@ -169,7 +169,7 @@ th { font-weight: 500; font-size: .72rem; letter-spacing: .08em; text-transform:
 
 /* ---------- small screens: bottom sheet ---------- */
 @media (max-width: 819px) {
-  .panel { top: auto; left: 0; width: auto; height: 50vh; border-left: 0; border-top: 1px solid var(--line); border-radius: 20px 20px 0 0; animation-name: slide-up; }
+  .panel { top: auto; left: 0; width: auto; height: var(--sheet-h, 50vh); border-left: 0; border-top: 1px solid var(--line); border-radius: 20px 20px 0 0; animation-name: slide-up; }
   @keyframes slide-up { from { transform: translateY(24px); opacity: 0; } }
   .panel-scroll { padding: 1.4rem 1.4rem 1rem; }
   .panel h2 { font-size: 1.35rem; }
@@ -337,3 +337,14 @@ body.has-panel .topbar { right: var(--panel-w); }
   .panel-contact { display: block; font-size: .8rem; color: var(--ink-2); }
 }
 @media (max-width: 819px) { body:not(.has-panel) .hint { bottom: 3.6rem; right: 0; padding-right: 0; text-align: center; } }
+
+/* ---------- adaptive panel: smooth resize, less dead space at the top ---------- */
+.panel { transition: width .45s var(--ease), height .45s var(--ease); }
+.topbar, .hint { transition: right .45s var(--ease); }
+.panel-scroll { padding-top: 2.2rem; }
+@media (max-width: 819px) { .panel-scroll { padding-top: 1.4rem; } }
+.panel-scroll .prose, .panel-scroll .why { max-width: 62ch; }
+@media (min-width: 1500px) { .panel-scroll .prose, .panel-scroll .why { max-width: none; } }
+.panel-scroll .prose pre, .panel-scroll .table-wrap { max-width: 100%; }
+.prose ul.compact-list { columns: 2; column-gap: 1.6rem; }
+.prose ul.compact-list li { break-inside: avoid; }
