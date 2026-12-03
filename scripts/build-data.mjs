@@ -172,7 +172,7 @@ for (const l of leaves) {
 // make related symmetric so every node lists the practices that point to it
 for (const l of leaves) for (const id of l.related) { const o = byId.get(id); if (o && !o.related.includes(l.id)) o.related.push(l.id); }
 
-const data = { phases, general: phaseRefs?.general || [], solutions, leaves };
+const data = { updated: new Date().toISOString().slice(0, 10), phases, general: phaseRefs?.general || [], solutions, leaves };
 writeFileSync(join(root, 'js', 'data.js'), 'window.BP_DATA = ' + JSON.stringify(data, null, 1) + ';\n');
 for (const s of solutions) {
   const ls = leaves.filter((l) => l.solutions.includes(s.id));

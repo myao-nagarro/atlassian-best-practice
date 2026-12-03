@@ -1,12 +1,19 @@
 (() => {
   'use strict';
 
-  const { phases: PHASES, general: GENERAL, solutions: SOLS, leaves: LEAVES } = window.BP_DATA;
+  const { phases: PHASES, general: GENERAL, solutions: SOLS, leaves: LEAVES, updated: UPDATED } = window.BP_DATA;
   const NS = 'http://www.w3.org/2000/svg';
   const $ = (s) => document.querySelector(s);
   const world = $('#world'), links = $('#links');
   const panel = $('#panel'), panelScroll = $('#panelScroll'), panelNav = $('#panelNav');
   const crumbs = $('#crumbs'), hint = $('#hint');
+
+  /* ---------- contact + updated date ---------- */
+  const fmtDate = (iso) => new Date(iso + 'T00:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
+  const CONTACT = '<a href="https://www.linkedin.com/in/monanyao/" target="_blank" rel="noopener noreferrer">LinkedIn</a>' +
+    ' · <a href="mailto:monan.yao01@nagarro.com">monan.yao01@nagarro.com</a>';
+  const contactHtml = 'Monan Yao · ' + CONTACT + (UPDATED ? ' · Updated ' + fmtDate(UPDATED) : '');
+  $('#credit').innerHTML = '<span>' + contactHtml + '</span><span class="credit-tm">Jira, Jira Service Management, Assets and Confluence logos are trademarks of Atlassian.</span>';
 
   /* ---------- tiny markdown renderer (subset used by the guides) ---------- */
   const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -316,7 +323,7 @@
         (l.why ? `<div class="why"><span>Why it matters</span>${l.why.split('\n').map((t) => `<p>${esc(t)}</p>`).join('')}</div>` : '') +
         `<div class="prose">${md(l.body) || '<p>No further details.</p>'}</div>` + relatedList(l, sol) + refList(l.refs);
     }
-    panelScroll.innerHTML = html;
+    panelScroll.innerHTML = html + `<p class="panel-contact">${contactHtml}</p>`;
 
     const seq = sol.seq, idx = seq.indexOf(node);
     const prev = seq[idx - 1], next = seq[idx + 1];

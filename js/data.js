@@ -1,4 +1,5 @@
 window.BP_DATA = {
+ "updated": "2026-12-03",
  "phases": [
   {
    "key": "initiation",
