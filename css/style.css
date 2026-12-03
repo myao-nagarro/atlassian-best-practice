@@ -272,13 +272,14 @@ body[data-level="root"] .node-root { --s: 1.4; }
 
 .link { animation: link-in .6s var(--ease) both; }
 @keyframes link-in { from { opacity: 0; } }
+@keyframes link-draw { from { stroke-dashoffset: 1; opacity: 1; } to { stroke-dashoffset: 0; opacity: 1; } }
 .link.is-dim { opacity: .3; animation: none; }
 .link-phase, .link-leaf { stroke-width: 1.8; }
 .link-leaf { stroke: color-mix(in srgb, var(--accent) 50%, #e4e0d8); }
 .link.is-active { stroke: var(--accent); stroke-width: 2.6; }
 .link-shared { stroke-dasharray: 5 6; }
-body[data-level="root"] .node-solution { --s: 1.7; }
-body[data-level="root"] .node-root { --s: 1.35; }
+body[data-level="root"] .node-solution { --s: 1.5; }
+body[data-level="root"] .node-root { --s: 1.5; }
 
 /* dimmed nodes stay opaque so connector lines never show through them */
 .node.is-dim { opacity: 1; }
@@ -348,3 +349,50 @@ body.has-panel .topbar { right: var(--panel-w); }
 .panel-scroll .prose pre, .panel-scroll .table-wrap { max-width: 100%; }
 .prose ul.compact-list { columns: 2; column-gap: 1.6rem; }
 .prose ul.compact-list li { break-inside: avoid; }
+
+/* ---------- colour tiers: one hue per solution, lighter with each level ---------- */
+.node-solution { background: color-mix(in srgb, var(--accent) 26%, var(--surface)); border-color: color-mix(in srgb, var(--accent) 40%, var(--line)); }
+.node-phase, .node-phase.is-dim { background: color-mix(in srgb, var(--accent) 15%, var(--surface)); border-color: color-mix(in srgb, var(--accent) 32%, var(--line)); }
+.node-step { background: color-mix(in srgb, var(--accent) 9%, var(--surface)); border-color: color-mix(in srgb, var(--accent) 18%, var(--line)); }
+.node-phase.is-active, .node-step.is-active { background: var(--accent); }
+.node-solution.is-active { background: color-mix(in srgb, var(--accent) 34%, var(--surface)); }
+
+/* ---------- solar system ---------- */
+.node-solution { transition: opacity .5s var(--ease), background .3s, border-color .3s, box-shadow .3s, transform .6s var(--ease); }   /* position is animated in JS */
+.node-root { transition: opacity .5s var(--ease), transform .6s var(--ease), box-shadow .3s, border-color .3s; box-shadow: 0 0 0 14px rgba(255,214,120,.12), 0 0 0 34px rgba(255,214,120,.07), 0 10px 50px -10px rgba(214,170,70,.45); }
+.orbit-ring { fill: none; stroke: #c9c2b2; stroke-width: 1.6; stroke-dasharray: 2 9; stroke-linecap: round; transition: opacity .4s; }
+/* while a planet travels between the start screen and its own view, the others step aside */
+.orb-moving .node-solution:not(.orb-focus), .orb-moving .node-root { opacity: 0; pointer-events: none; }
+.orb-moving .orbit-ring { opacity: 0; }
+
+/* ---------- planets: round, shaded, name + logo only ---------- */
+.node-solution, .node-solution.is-active { --pk: 1; width: calc(var(--pk) * 200px); height: calc(var(--pk) * 200px); padding: 0 calc(var(--pk) * 1.2rem); border-radius: 50%; flex-direction: column; justify-content: center; align-items: center; gap: .6rem; text-align: center;
+  border: 1px solid color-mix(in srgb, var(--accent) 55%, var(--line));
+  background: radial-gradient(circle at 32% 26%, color-mix(in srgb, var(--accent) 6%, #fff) 0%, color-mix(in srgb, var(--accent) 28%, var(--surface)) 55%, color-mix(in srgb, var(--accent) 55%, var(--surface)) 100%);
+  box-shadow: inset -14px -18px 34px color-mix(in srgb, var(--accent) 45%, transparent), 0 14px 34px -14px color-mix(in srgb, var(--accent) 60%, transparent); }
+.node-solution .node-logo { width: 44px; height: 44px; border-radius: 11px; box-shadow: 0 3px 10px -3px rgba(40,36,28,.35); }
+.node-solution .node-title { font-size: 1.3rem; line-height: 1.2; text-align: center; }
+.node-solution.is-active { box-shadow: inset -14px -18px 34px color-mix(in srgb, var(--accent) 45%, transparent), 0 0 0 10px color-mix(in srgb, var(--accent) 14%, transparent), 0 18px 44px -14px color-mix(in srgb, var(--accent) 70%, transparent); }
+body[data-level="root"] .node-solution .node-title { font-size: 1.55rem; }
+body[data-level="root"] .node-solution .node-logo { width: 56px; height: 56px; border-radius: 13px; }
+.orbit-ring { stroke: #d3ccbd; }
+
+/* ---------- the sun ---------- */
+.node-root { width: 190px; height: 190px; border: 0; gap: .35rem; color: #3b2b05;
+  background: radial-gradient(circle at 50% 46%, #fffdf2 0%, #fff0b8 38%, #ffd766 72%, #f4b73c 100%);
+  box-shadow: 0 0 0 10px rgba(255,205,90,.22), 0 0 0 26px rgba(255,205,90,.12), 0 0 0 50px rgba(255,205,90,.06), 0 0 90px 30px rgba(255,190,60,.35);
+  animation: sun-glow 7s ease-in-out infinite; }
+.node-root:hover { border: 0; }
+.node-root .node-title { font-size: 1.45rem; font-weight: 400; letter-spacing: .02em; color: #3b2b05; }
+.node-root .root-logo { filter: drop-shadow(0 2px 6px rgba(120,80,0,.25)); }
+@keyframes sun-glow { 50% { box-shadow: 0 0 0 14px rgba(255,205,90,.26), 0 0 0 34px rgba(255,205,90,.14), 0 0 0 62px rgba(255,205,90,.07), 0 0 110px 40px rgba(255,190,60,.42); } }
+
+.node-solution .node-logo { width: calc(var(--pk) * 44px); height: calc(var(--pk) * 44px); border-radius: calc(var(--pk) * 11px); }
+.node-solution .node-title { font-size: calc(var(--pk) * 1.3rem); }
+body[data-level="root"] .node-solution .node-title { font-size: calc(var(--pk) * 1.55rem); }
+body[data-level="root"] .node-solution .node-logo { width: calc(var(--pk) * 56px); height: calc(var(--pk) * 56px); border-radius: calc(var(--pk) * 13px); }
+.node-root { width: 230px; height: 230px; }
+.facts { display: grid; grid-template-columns: auto 1fr; gap: .25rem 1rem; margin: 0 0 1.2rem; font-size: .85rem; color: var(--ink-2); }
+.facts dt { color: var(--ink-3); letter-spacing: .08em; text-transform: uppercase; font-size: .7rem; padding-top: .15rem; }
+.facts dd { margin: 0; } .facts a { color: inherit; text-underline-offset: 3px; }
+body:not([data-level="root"]) .node-solution.is-active { --s: 1.4; }

@@ -19,15 +19,16 @@ const PHASES = [
 const PHASE_KEYS = PHASES.map((p) => p.key);
 
 const SOLUTIONS = [
-  { id: 'jira', file: 'jira-best-practice.md', name: 'Jira', subtitle: 'Software & Work Management', accent: '#6f8fa8', logo: 'img/jira.svg',
+  { id: 'jira', file: 'jira-best-practice.md', name: 'Jira', subtitle: 'Software & Work Management', accent: '#6f8fa8', logo: 'img/jira.svg', launched: 2002, launchedLabel: '2002', launchSrc: 'https://en.wikipedia.org/wiki/Jira_(software)', weight: 1, adoption: '125,000+ customers (Q1 FY26)', adoptionSrc: 'https://www.sec.gov/Archives/edgar/data/1650372/000165037225000064/teamq12026shareholderlet.htm',
     phases: { 1: 'initiation', 2: 'planning', 3: 'planning', 4: 'planning', 5: 'planning', 13: 'planning', 7: 'execution', 9: 'execution', 10: 'execution', 11: 'execution', 14: 'execution', 6: 'monitoring', 8: 'monitoring', 15: 'monitoring', 12: 'closure' } },
-  { id: 'jsm', file: 'jsm-best-practice.md', name: 'Jira Service Management', subtitle: 'Service design & operations', accent: '#7f9f8a', logo: 'img/jsm.svg',
+  { id: 'jsm', file: 'jsm-best-practice.md', name: 'Jira Service Management', subtitle: 'Service design & operations', accent: '#7f9f8a', logo: 'img/jsm.svg', launched: 2013.75, launchedLabel: 'Oct 2013 (as Jira Service Desk)', launchSrc: 'https://www.atlassian.com/blog/2013/10/introducing-jira-service-desk', weight: 0.52, adoption: '65,000+ customers (Q1 FY26)', adoptionSrc: 'https://www.sec.gov/Archives/edgar/data/1650372/000165037225000064/teamq12026shareholderlet.htm',
     phases: { 1: 'initiation', 2: 'initiation', 11: 'initiation', 3: 'planning', 4: 'planning', 5: 'planning', 6: 'planning', 7: 'execution', 8: 'execution', 9: 'execution', 10: 'initiation', 12: 'monitoring' } },
-  { id: 'confluence', name: 'Confluence', file: 'confluence-best-practice.md', subtitle: 'Knowledge management', accent: '#b49a7c', logo: 'img/confluence.svg',
+  { id: 'confluence', name: 'Confluence', file: 'confluence-best-practice.md', subtitle: 'Knowledge management', accent: '#b49a7c', logo: 'img/confluence.svg', launched: 2004.2, launchedLabel: 'Mar 2004', launchSrc: 'https://en.wikipedia.org/wiki/Confluence_(software)', weight: 0.8, adoption: '100,000+ customers (Q1 FY26)', adoptionSrc: 'https://www.sec.gov/Archives/edgar/data/1650372/000165037225000064/teamq12026shareholderlet.htm',
     phases: { 1: 'initiation', 2: 'initiation', 3: 'planning', 4: 'planning', 5: 'planning', 6: 'planning', 14: 'planning', 7: 'execution', 8: 'execution', 9: 'execution', 10: 'execution', 11: 'execution', 12: 'execution', 15: 'monitoring', 13: 'closure' } },
-  { id: 'assets', name: 'Assets', file: null, dependsOn: 'jsm', subtitle: 'Asset & configuration management', accent: '#a88a9c', logo: 'img/assets.svg', phases: {} },
+  { id: 'rovo', name: 'Rovo', file: null, subtitle: 'AI search, chat & agents', accent: '#8a86b5', logo: 'img/rovo.svg', launched: 2024.77, launchedLabel: 'Oct 2024 (general availability)', launchSrc: 'https://techcrunch.com/2024/10/09/atlassians-rovo-ai-is-now-generally-available/', weight: 0.45, adoption: '5 million+ monthly active users (Q2 FY26)', adoptionSrc: 'https://www.atlassian.com/blog/company-news/shareholder-letter-q2fy26', phases: {} },
+  { id: 'assets', name: 'Assets', file: null, dependsOn: 'jsm', subtitle: 'Asset & configuration management', accent: '#a88a9c', logo: 'img/assets.svg', launched: 2021, launchedLabel: '2021 (as Insight in Jira Service Management; Mindville acquired 2020)', launchSrc: 'https://www.atlassian.com/blog/company-news/atlassian-acquires-mindville', weight: 0.28, adoption: 'No separate figure published (included with Jira Service Management Premium and Enterprise)', adoptionSrc: '', phases: {} },
 ];
-// Assets has no markdown source: its practices live in content/refs/assets.json ("new")
+// Assets and Rovo have no markdown source: its practices live in content/refs/assets.json ("new")
 // unnumbered sections in file order: architecture -> planning, mistakes -> monitoring, success factors -> closure
 const EXTRA_PHASES = ['planning', 'monitoring', 'closure'];
 
@@ -112,7 +113,7 @@ for (const cfg of SOLUTIONS) {
     put(`${cfg.id}:x${i + 1}`, { id: `${cfg.id}-x${i + 1}`, kind: 'reference', title: x.title, phase: EXTRA_PHASES[i], solutions: [cfg.id],
       body: x.body, why: e.why || '', refs: e.refs || [], related: e.related || [] });
   });
-  solutions.push({ id: cfg.id, name: cfg.name, subtitle: cfg.subtitle, accent: cfg.accent, logo: cfg.logo, dependsOn: cfg.dependsOn || null, intro: parsed.intro || refs.intro || '', refs: refs.solution?.refs || [] });
+  solutions.push({ id: cfg.id, name: cfg.name, subtitle: cfg.subtitle, accent: cfg.accent, logo: cfg.logo, dependsOn: cfg.dependsOn || null, launched: cfg.launched, launchedLabel: cfg.launchedLabel, launchSrc: cfg.launchSrc, weight: cfg.weight, adoption: cfg.adoption, adoptionSrc: cfg.adoptionSrc, intro: parsed.intro || refs.intro || '', refs: refs.solution?.refs || [] });
 }
 
 // merge shared practices into single nodes

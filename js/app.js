@@ -85,12 +85,14 @@
      Progressive disclosure: root -> solutions -> (select) phases -> (select) practices.
      A shared practice is ONE node; it is placed in the column of whichever solution is active. */
   const SOL_DIST = 1000;
-  const SOL_POS = { jira: [-866, -500], jsm: [866, -500], confluence: [0, 1000], assets: [1700, 300] };
+  const SOL_POS = { jira: [-866, -500], jsm: [866, -500], confluence: [0, 1000], assets: [1700, 300], rovo: [-1700, 300] };
   const RING_X = 340, RING_Y = 250;   // phase ring around a solution
   const COL_X = 650;                  // practice column distance from the solution centre
   const COL2_X = 590;                 // first column when a phase needs two (compact) columns
   const ROW = 86;                     // vertical pitch of practice nodes (node height <= 76)
   const rad = (d) => (d * Math.PI) / 180;
+  // planet diameter (CSS px) ~ sqrt(adoption weight), so area follows adoption
+  const diaOf = (sol) => Math.round(190 * Math.sqrt(sol.weight));
   const nodes = [];
   const byId = {};
   const add = (n) => { nodes.push(n); byId[n.id] = n; return n; };
@@ -139,13 +141,12 @@
   nodes.forEach((n) => {
     let el;
     if (n.kind === 'root') {
-      el = mk('button', 'node node-root', '<img class="root-logo" src="img/atlassian.svg" alt="" width="52" height="52"><span class="node-title">Atlassian</span><span class="node-sub">best practices</span>');
+      el = mk('button', 'node node-root', '<img class="root-logo" src="img/atlassian.svg" alt="" width="56" height="56"><span class="node-title">Atlassian</span>');
     } else if (n.kind === 'solution') {
       el = mk('button', 'node node-solution',
-        `<img class="node-logo" src="${esc(n.sol.logo)}" alt="" width="40" height="40">` +
-        `<span class="node-text"><span class="node-title">${esc(n.sol.name)}</span><span class="node-sub">${esc(n.sol.subtitle)}</span>` +
-        `<span class="node-count">${n.sol.stepCount} practices</span>` +
-        (n.sol.dependsOn ? `<span class="node-dep">Requires ${esc(solById[n.sol.dependsOn].name)}</span>` : '') + '</span>');
+        `<img class="node-logo" src="${esc(n.sol.logo)}" alt="" width="44" height="44"><span class="node-title">${esc(n.sol.name)}</span>`);
+      el.title = `${n.sol.name} — ${n.sol.subtitle}`;
+      el.style.setProperty('--pk', diaOf(n.sol) / 200);
     } else if (n.kind === 'phase') {
       el = mk('button', 'node node-phase', `<span class="phase-idx">${n.phaseIndex + 1}</span><span class="phase-text"><span class="phase-name">${esc(n.phase.name)}</span><span class="phase-count">${n.leaves.length} ${n.leaves.length === 1 ? 'practice' : 'practices'}</span></span>`);
     } else {
@@ -190,14 +191,113 @@
   let state = { sol: null, node: root };
   const parentOf = (n, sol) => (n.kind === 'leaf' ? phaseNodes[sol.id][n.leaf.phase] : n.kind === 'phase' ? sol.node : n.kind === 'solution' ? root : null);
 
+
+  /* ---------- solar system: Atlassian is the sun, solutions are planets, Assets is a moon of Jira Service Management ----------
+     On the start screen the planets share one angular speed (rigid rotation), so their distances never change; the moon
+     circles its planet. The layout was checked numerically so no two nodes overlap at any angle. */
+  // planet size ~ sqrt(adoption weight); distance from the sun grows with the square root of years since the oldest launch (2002)
+  const SUN_D = 230, ROOT_S = 1.5;
+  const ORB = { f: 1.58, angle: { jira: 110.84, confluence: 261.61, jsm: 30.82, rovo: 167.22 }, moon: [384, 230], base: 390, k: 95, spin: 0.042, idleMs: 2500, travel: 1100 };
+  const rhoOf = (sol) => ORB.base + ORB.k * Math.sqrt(Math.max(0, sol.launched - 2002));
+  const orb = { theta: 0, phi: 0.8, k: parseHash().sol ? 1 : 0, kt: 0, omega: 0, focus: null, last: 0, raf: 0, act: performance.now() };
+  orb.kt = orb.k;
+  const smooth = (t) => t * t * (3 - 2 * t);
+  const wrapPi = (a) => ((a + Math.PI) % (2 * Math.PI) + 2 * Math.PI) % (2 * Math.PI) - Math.PI;
+  const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function orbitXY(sol, th) {
+    if (sol.dependsOn) { const p = orbitXY(solById[sol.dependsOn], th); return [p[0] + ORB.moon[0] * Math.cos(orb.phi), p[1] + ORB.moon[1] * Math.sin(orb.phi)]; }
+    const r = rhoOf(sol), t = th + rad(ORB.angle[sol.id] || 0);
+    return [ORB.f * r * Math.cos(t), r * Math.sin(t)];
+  }
+  function placeSolutions() {
+    const e = smooth(orb.k), th = wrapPi(orb.theta) * (1 - e);
+    SOLS.forEach((sol) => {
+      const [ox, oy] = orbitXY(sol, th);
+      place(sol.node, ox + (sol.x - ox) * e, oy + (sol.y - oy) * e);
+    });
+  }
+  // outline of everything the orbits can reach (for the start-screen camera)
+  const ORBIT_EXT = (() => {
+    let x = 0, y = 0;
+    const keep = orb.phi;
+    for (let a = 0; a < 360; a += 6) for (let b = 0; b < 360; b += 10) {
+      orb.phi = rad(b);
+      SOLS.forEach((sol) => { const [px, py] = orbitXY(sol, rad(a)); x = Math.max(x, Math.abs(px) + diaOf(sol) * ROOT_S / 2); y = Math.max(y, Math.abs(py) + diaOf(sol) * ROOT_S / 2); });
+    }
+    orb.phi = keep;
+    return { x: x + 10, y: y + 10 };
+  })();
+  function drawStartLinks() {
+    const ring = (rx, ry, node) => {
+      const el = document.createElementNS(NS, 'ellipse');
+      el.setAttribute('class', 'orbit-ring');
+      links.appendChild(el);
+      linkRecs.push({ ring: el, rx, ry, node });
+    };
+    SOLS.filter((s) => !s.dependsOn).forEach((s) => ring(ORB.f * rhoOf(s), rhoOf(s), null));
+    SOLS.filter((s) => s.dependsOn).forEach((s) => ring(ORB.moon[0], ORB.moon[1], solById[s.dependsOn].node));
+    SOLS.filter((s) => !s.dependsOn).forEach((s) => drawLink(root, s.node, 'link-root', null));
+    SOLS.filter((s) => s.dependsOn).forEach((s) => drawLink(solById[s.dependsOn].node, s.node, 'link-dep', s.accent));
+    updateLinks();
+  }
+  function updateLinks() {
+    linkRecs.forEach((r) => {
+      if (r.ring) {
+        r.ring.setAttribute('cx', r.node ? r.node.px : 0); r.ring.setAttribute('cy', r.node ? r.node.py : 0);
+        r.ring.setAttribute('rx', r.rx); r.ring.setAttribute('ry', r.ry);
+      } else r.p.setAttribute('d', linkD(r.a, r.b));
+    });
+  }
+  // called by render(): retarget the planets (start screen <-> inside a solution); returns the travel time still to wait
+  function orbitTarget(sol) {
+    if (sol) orb.focus = sol.node;
+    SOLS.forEach((s) => s.node.el.classList.toggle('orb-focus', s.node === orb.focus));
+    const kt = sol ? 1 : 0;
+    if (kt !== orb.kt) { orb.kt = kt; orb.theta = wrapPi(orb.theta); orb.omega = 0; }
+    document.body.classList.toggle('orb-moving', orb.k !== orb.kt);
+    wake();
+    return orb.k !== orb.kt ? ORB.travel : 0;
+  }
+  function tick(now) {
+    orb.raf = 0;
+    const dt = Math.min(0.05, (now - orb.last) / 1000 || 0.016); orb.last = now;
+    let busy = false;
+    if (orb.k !== orb.kt) {
+      const step = dt / (ORB.travel / 1000);
+      orb.k = orb.kt > orb.k ? Math.min(orb.kt, orb.k + step) : Math.max(orb.kt, orb.k - step);
+      if (orb.k === orb.kt) { document.body.classList.remove('orb-moving'); if (orb.k === 1) orb.theta = 0; }
+      busy = true;
+    }
+    const idle = !state.sol && orb.k === 0 && orb.kt === 0 && now - orb.act > ORB.idleMs && !reduceMotion && !document.hidden;
+    orb.omega += ((idle ? ORB.spin : 0) - orb.omega) * Math.min(1, dt * 1.2);
+    if (!idle && Math.abs(orb.omega) < 2e-4) orb.omega = 0;
+    if (orb.omega) { orb.theta += orb.omega * dt; orb.phi += 3 * orb.omega * dt; busy = true; }
+    placeSolutions(); updateLinks();
+    if (busy || idle) orb.raf = requestAnimationFrame(tick);
+  }
+  function wake() { if (!orb.raf) orb.raf = requestAnimationFrame(tick); }
+  ['pointermove', 'pointerdown', 'keydown', 'wheel', 'touchstart'].forEach((ev) => addEventListener(ev, () => { orb.act = performance.now(); }, { passive: true }));
+  setInterval(() => { if (!state.sol && !orb.raf && performance.now() - orb.act > ORB.idleMs) wake(); }, 600);
+
   /* ---------- render ---------- */
   function drawLink(a, b, cls, accent) {
+    const path = drawLinkRaw(a, b, cls, accent);
+    if (b.stag != null) {   // line is drawn after its child has appeared
+      const d = (b.stag + 450) + 'ms';
+      if (/link-shared/.test(cls)) { path.style.animation = 'link-in .5s var(--ease) ' + d + ' both'; }
+      else { path.setAttribute('pathLength', 1); path.style.strokeDasharray = 1; path.style.animation = 'link-draw .6s var(--ease) ' + d + ' both'; }
+    }
+    return path;
+  }
+  const linkRecs = [];
+  const linkD = (a, b) => { const dx = b.px - a.px; return `M${a.px},${a.py} C${a.px + dx * 0.5},${a.py} ${b.px - dx * 0.5},${b.py} ${b.px},${b.py}`; };
+  function drawLinkRaw(a, b, cls, accent) {
     const p = document.createElementNS(NS, 'path');
-    const dx = b.px - a.px;
-    p.setAttribute('d', `M${a.px},${a.py} C${a.px + dx * 0.5},${a.py} ${b.px - dx * 0.5},${b.py} ${b.px},${b.py}`);
+    p.setAttribute('d', linkD(a, b));
     p.setAttribute('class', 'link ' + cls);
     if (accent) p.style.setProperty('--accent', accent);
     links.appendChild(p);
+    linkRecs.push({ p, a, b });
     return p;
   }
 
@@ -209,6 +309,8 @@
     if (sol) for (let n = node; n; n = parentOf(n, sol)) trail.add(n);
     const activePhase = !sol ? null : node.kind === 'phase' ? node : node.kind === 'leaf' ? phaseNodes[sol.id][node.leaf.phase] : null;
 
+    const lead = orbitTarget(sol);   // children wait for a planet that is still travelling to its place
+    const stagN = { phase: 0, leaf: 0 };
     nodes.forEach((n) => {
       const el = n.el;
       el.className = el.className.replace(/\bis-(active|dim|hidden|trail)\b/g, '').replace(/\s+/g, ' ').trim();
@@ -226,6 +328,7 @@
         } else {
           const c = colPos(activePhase, n.leaf);
           place(n, c.x, c.y);
+          el.style.setProperty('--accent', sol.accent);   // same colour group as the parent chain
           n.el.classList.toggle('is-compact', activePhase.leaves.length > 9);
           if (n === node) cls = 'is-active'; else if (node.kind === 'leaf') cls = 'is-dim';
         }
@@ -235,19 +338,24 @@
       } else if (sol) cls = 'is-hidden'; // the Atlassian node only belongs on the start screen
       if (cls) el.classList.add(cls);
       const hidden = cls === 'is-hidden';
+      if (n.kind === 'phase' || n.kind === 'leaf') {   // children appear one by one
+        n.stag = !hidden && n.wasHidden !== false ? lead + 110 * (stagN[n.kind]++) : null;
+        n.wasHidden = hidden;
+        el.style.transitionDelay = n.stag != null ? n.stag + 'ms' : '';
+      }
       el.tabIndex = hidden ? -1 : 0;
       el.setAttribute('aria-hidden', hidden);
       if (n === node) el.setAttribute('aria-current', 'true'); else el.removeAttribute('aria-current');
     });
 
+    placeSolutions();
     // links are redrawn for what is currently visible
-    links.innerHTML = '';
-    if (!sol) SOLS.filter((s) => !s.dependsOn).forEach((s) => drawLink(root, s.node, 'link-root', null));
-    SOLS.filter((s) => s.dependsOn).forEach((s) => { const p = solById[s.dependsOn]; if (!sol || sol === s || sol === p) drawLink(p.node, s.node, 'link-dep' + (sol === s ? ' is-active' : ''), s.accent); });
+    links.innerHTML = ''; linkRecs.length = 0;
+    if (!sol) drawStartLinks();
     if (sol) {
       Object.values(phaseNodes[sol.id]).forEach((pn) => {
         drawLink(sol.node, pn, 'link-phase' + (trail.has(pn) ? ' is-active' : ''), sol.accent);
-        if (pn === activePhase) pn.leaves.forEach((l) => drawLink(pn, leafNodes[l.id], 'link-leaf' + (l.shared ? ' link-shared' : '') + (leafNodes[l.id] === node ? ' is-active' : ''), sol.accent));
+        if (pn === activePhase) pn.leaves.forEach((l, i) => drawLink(pn.leaves.length > 9 && i >= Math.ceil(pn.leaves.length / 2) ? leafNodes[pn.leaves[i - Math.ceil(pn.leaves.length / 2)].id] : pn, leafNodes[l.id], 'link-leaf' + (l.shared ? ' link-shared' : '') + (leafNodes[l.id] === node ? ' is-active' : ''), sol.accent));
       });
     }
 
@@ -304,7 +412,9 @@
       const dep = sol.dependsOn ? `<p class="dep-note">Depends on <a href="#/${sol.dependsOn}">${esc(solById[sol.dependsOn].name)}</a> for its core ITSM use: linking objects to requests, incidents, problems and changes.</p>` : '';
       const kids = SOLS.filter((s) => s.dependsOn === sol.id).map((s) => `<a href="#/${s.id}">${esc(s.name)}</a>`);
       const used = kids.length ? `<p class="dep-note">Works together with ${kids.join(', ')}, which depends on it.</p>` : '';
-      html = `<p class="eyebrow">Solution</p><h2 class="with-logo"><img src="${esc(sol.logo)}" alt="" width="36" height="36">${esc(sol.name)}</h2>` + dep + used +
+      const lnk = (u, t) => (u ? `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)} ↗</a>` : esc(t));
+      const facts = `<dl class="facts"><dt>Launched</dt><dd>${lnk(sol.launchSrc, sol.launchedLabel)}</dd><dt>Adoption</dt><dd>${lnk(sol.adoptionSrc, sol.adoption)}</dd></dl>`;
+      html = `<p class="eyebrow">Solution</p><h2 class="with-logo"><img src="${esc(sol.logo)}" alt="" width="36" height="36">${esc(sol.name)}</h2>` + facts + dep + used +
         `<div class="prose lead">${md(sol.intro)}</div>` +
         `<h3 class="section-label">Implementation phases</h3><ol class="phase-list">${groupsHtml}</ol>` +
         `<p class="legend"><span>⇄</span> shared with other solutions &nbsp; <span>i</span> reference</p>` +
@@ -383,12 +493,10 @@
   function camera() {
     const { sol, node } = state;
     const v = viewport();
-    let fx = node.px, fy = node.py, s = 1;
+    let fx = node.kind === 'solution' ? node.x : node.px, fy = node.kind === 'solution' ? node.y : node.py, s = 1;
     if (node.kind === 'root') {
-      const xs = SOLS.map((d) => d.x), ys = SOLS.map((d) => d.y);
-      const minx = Math.min(...xs, 0) - 260, maxx = Math.max(...xs, 0) + 260, miny = Math.min(...ys, 0) - 140, maxy = Math.max(...ys, 0) + 140;
-      fx = (minx + maxx) / 2; fy = (miny + maxy) / 2;
-      s = Math.min(v.w / (maxx - minx), v.h / (maxy - miny), 1);
+      fx = 0; fy = 0;
+      s = Math.min(v.w / (2 * ORBIT_EXT.x), v.h / (2 * ORBIT_EXT.y), 1);
     } else if (node.kind === 'solution') {
       s = fitAround(node, Object.values(phaseNodes[sol.id]).map((p) => ({ x: p.x, y: p.y })), v, 1, 0.5);
     } else if (node.kind === 'phase') {
