@@ -325,4 +325,15 @@ body.has-panel .topbar { right: var(--panel-w); }
 .credit a:hover, .panel-contact a:hover { color: var(--ink); }
 .credit-tm { opacity: .8; font-size: .66rem; }
 .panel-contact { display: none; margin: 2rem 0 0; padding-top: 1rem; border-top: 1px solid var(--line); font-size: .76rem; color: var(--ink-3); }
-@media (max-width: 819px) { .credit { display: none; } .panel-contact { display: block; } }
+
+/* footer: clearer, and shown on phones (replaced by the in-panel copy while the bottom sheet is open) */
+.credit { font-size: .8rem; color: var(--ink-2); }
+.credit-tm { font-size: .68rem; color: var(--ink-3); }
+.credit a { color: var(--ink); }
+.credit .sep { opacity: .5; margin: 0 .15rem; }
+@media (max-width: 819px) {
+  .credit { left: 1rem; right: 1rem; max-width: none; bottom: .6rem; }
+  body.has-panel .credit { display: none; }
+  .panel-contact { display: block; font-size: .8rem; color: var(--ink-2); }
+}
+@media (max-width: 819px) { body:not(.has-panel) .hint { bottom: 3.6rem; right: 0; padding-right: 0; text-align: center; } }

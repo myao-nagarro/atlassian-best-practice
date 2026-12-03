@@ -179,3 +179,8 @@ for (const s of solutions) {
   console.log(s.id, ls.length, 'nodes,', ls.filter((l) => l.shared).length, 'shared,', ls.filter((l) => l.refs.length).length, 'with refs');
 }
 console.log('total unique nodes:', leaves.length);
+
+// cache-bust: stamp every build onto the css/js URLs so browsers never serve a stale page
+const buildId = Date.now().toString(36);
+const htmlPath = join(root, 'index.html');
+writeFileSync(htmlPath, readFileSync(htmlPath, 'utf8').replace(/((?:css|js)\/[\w.-]+\.(?:css|js))(\?v=\w+)?(?=")/g, '$1?v=' + buildId));
