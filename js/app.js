@@ -309,7 +309,18 @@
     return path;
   }
   const linkRecs = [];
-  const linkD = (a, b) => { const dx = b.px - a.px; return `M${a.px},${a.py} C${a.px + dx * 0.5},${a.py} ${b.px - dx * 0.5},${b.py} ${b.px},${b.py}`; };
+  // Links into a practice node attach to its facing edge (and leave a phase/practice from its facing edge), so a curve
+  // never runs underneath neighbouring nodes. Circular nodes (root, solutions) keep centre-to-centre links.
+  const linkD = (a, b) => {
+    let sx = a.px, ex = b.px;
+    if (b.kind === 'leaf') {
+      const dir = Math.sign(b.px - a.px) || 1;
+      if (a.kind === 'phase' || a.kind === 'leaf') sx += dir * (a.el.offsetWidth / 2);
+      ex -= dir * (b.el.offsetWidth / 2);
+    }
+    const dx = ex - sx;
+    return `M${sx},${a.py} C${sx + dx * 0.5},${a.py} ${ex - dx * 0.5},${b.py} ${ex},${b.py}`;
+  };
   function drawLinkRaw(a, b, cls, accent) {
     const p = document.createElementNS(NS, 'path');
     p.setAttribute('d', linkD(a, b));
