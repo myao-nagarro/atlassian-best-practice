@@ -545,6 +545,15 @@
 
   addEventListener('hashchange', render);
   let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { sizePanel(); adaptOrbit(viewport()); placeSolutions(); updateLinks(); camera(); }, 80); });
+  // night mode toggle (remembered in localStorage)
+  const themeBtn = $('#themeToggle');
+  const setTheme = (night) => {
+    if (night) document.documentElement.setAttribute('data-theme', 'night'); else document.documentElement.removeAttribute('data-theme');
+    themeBtn.setAttribute('aria-pressed', night); themeBtn.title = night ? 'Day mode' : 'Night mode';
+    try { localStorage.setItem('bp-theme', night ? 'night' : 'day'); } catch (e) {}
+  };
+  themeBtn.addEventListener('click', () => setTheme(document.documentElement.getAttribute('data-theme') !== 'night'));
+  themeBtn.setAttribute('aria-pressed', document.documentElement.getAttribute('data-theme') === 'night');
   document.body.classList.add('no-anim');
   render();
   requestAnimationFrame(() => requestAnimationFrame(() => document.body.classList.remove('no-anim')));

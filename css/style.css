@@ -396,3 +396,55 @@ body[data-level="root"] .node-solution .node-logo { width: calc(var(--pk) * 56px
 .facts dt { color: var(--ink-3); letter-spacing: .08em; text-transform: uppercase; font-size: .7rem; padding-top: .15rem; }
 .facts dd { margin: 0; } .facts a { color: inherit; text-underline-offset: 3px; }
 body:not([data-level="root"]) .node-solution.is-active { --s: 1.4; }
+
+/* ---------- planets pop on hover ---------- */
+.node-solution { transition: opacity .5s var(--ease), background .3s, border-color .3s, box-shadow .3s, transform .6s var(--ease), scale .25s var(--ease); }
+.node-solution:hover { scale: 1.14; z-index: 8; box-shadow: inset -14px -18px 34px color-mix(in srgb, var(--accent) 45%, transparent), 0 0 0 8px color-mix(in srgb, var(--accent) 22%, transparent), 0 0 46px 6px color-mix(in srgb, var(--accent) 55%, transparent), 0 22px 46px -14px color-mix(in srgb, var(--accent) 70%, transparent); }
+.node-root { transition: opacity .5s var(--ease), transform .6s var(--ease), box-shadow .3s, border-color .3s, scale .25s var(--ease); }
+.node-root:hover { scale: 1.06; }
+@media (prefers-reduced-motion: reduce) { .node-solution, .node-root { transition-property: opacity, background, border-color, box-shadow; } }
+
+/* ---------- theme toggle ---------- */
+.theme-toggle { margin-left: auto; width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--line); background: var(--surface); color: var(--ink-2); display: grid; place-items: center; cursor: pointer; transition: color .2s, border-color .2s, background .4s; padding: 0; }
+.theme-toggle:hover { color: var(--ink); border-color: var(--ink-3); }
+.theme-toggle svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.theme-toggle .i-sun { display: none; }
+html[data-theme="night"] .theme-toggle .i-sun { display: block; }
+html[data-theme="night"] .theme-toggle .i-moon { display: none; }
+
+/* ---------- night mode: space black ---------- */
+html[data-theme="night"] {
+  color-scheme: dark;
+  --bg: #04050a; --surface: #11131a; --ink: #ebe9e4; --ink-2: #b4b1a9; --ink-3: #85827a; --line: #272b36;
+}
+html[data-theme="night"] body, html[data-theme="night"] .stage { transition: background-color .4s; }
+html[data-theme="night"] .stage { background-color: #04050a; background-image:
+  radial-gradient(circle, rgba(255,255,255,.55) 0.6px, transparent 1px),
+  radial-gradient(circle, rgba(255,255,255,.22) 0.5px, transparent 1px);
+  background-size: 173px 173px, 97px 97px; background-position: 23px 41px, 61px 7px; }
+html[data-theme="night"] .topbar { background: linear-gradient(#04050a 62%, rgba(4,5,10,0)); }
+html[data-theme="night"] .link, html[data-theme="night"] .link-root { stroke: #4a5062; }
+html[data-theme="night"] .link-shared { stroke: #6a7084; }
+html[data-theme="night"] .link-step, html[data-theme="night"] .link-phase, html[data-theme="night"] .link-leaf { stroke: color-mix(in srgb, var(--accent) 60%, #3a4050); }
+html[data-theme="night"] .link.is-active { stroke: var(--accent); }
+html[data-theme="night"] .orbit-ring { stroke: #8f99b3; opacity: .75; }
+html[data-theme="night"] .node { box-shadow: 0 1px 2px rgba(0,0,0,.5); }
+html[data-theme="night"] .node-solution { --ink: #2a2a28; --ink-2: #4a4843; --ink-3: #6a665e; }
+html[data-theme="night"] .node-solution.is-active, html[data-theme="night"] .node-solution:hover { box-shadow: inset -14px -18px 34px color-mix(in srgb, var(--accent) 45%, transparent), 0 0 0 10px color-mix(in srgb, var(--accent) 16%, transparent), 0 0 50px 8px color-mix(in srgb, var(--accent) 40%, transparent); }
+html[data-theme="night"] .node-step.is-shared { background: #161922; border-color: #4a5062; }
+html[data-theme="night"] .prose code { background: #1c1f29; }
+html[data-theme="night"] .prose pre { background: #161922; }
+html[data-theme="night"] .crumbs [aria-current], html[data-theme="night"] .credit a { color: var(--ink); }
+
+/* night mode readability: planets are lit bodies with dark text; secondary text and dimmed nodes are brighter */
+html[data-theme="night"] .node-solution, html[data-theme="night"] .node-solution.is-active {
+  --ink: #1a1a18;
+  color: #1a1a18;
+  background: radial-gradient(circle at 32% 26%, #ffffff 0%, color-mix(in srgb, var(--accent) 26%, #f6f3ec) 48%, color-mix(in srgb, var(--accent) 52%, #d9d4c8) 100%);
+  border-color: color-mix(in srgb, var(--accent) 35%, #fff);
+}
+html[data-theme="night"] .node-solution .node-title { color: #14140f; font-weight: 500; }
+html[data-theme="night"] .node-solution .node-logo { box-shadow: 0 2px 8px -2px rgba(0,0,0,.45); }
+html[data-theme="night"] .node-phase:not(.is-active) .phase-count, html[data-theme="night"] .node-step:not(.is-active) .step-num { color: var(--ink-2); }
+html[data-theme="night"] .node-phase:not(.is-active) .phase-name, html[data-theme="night"] .node-step:not(.is-active) .step-title { color: var(--ink); }
+html[data-theme="night"] .node.is-dim { opacity: .62; }
