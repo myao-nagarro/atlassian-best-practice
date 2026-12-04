@@ -9,7 +9,7 @@ Practices used by several solutions exist **once** (dashed nodes with several pr
 Keys: `←` / `→` previous / next (depth-first through phases and practices), `Esc` up one level. Every view has a deep link, e.g. `#/jsm/s-automation`.
 
 ## Content
-- `*-best-practice.md` — source practices (each `## N. Title` becomes a node). Jira/JSM/Confluence files end with a generated research addendum (between `<!-- research:begin/end -->`, ignored by the build); `assets-` and `rovo-best-practice.md` are generated in full. Regenerate with `node scripts/sync-md.mjs`.
+- `*-best-practice.md` — source practices (each `## N. Title` becomes a node). Jira/JSM/Confluence files end with a generated research addendum (between `<!-- research:begin/end -->`, ignored by the build); `assets-`, `rovo-`, `guard-`, `statuspage-`, `jpd-`, `loom-`, `trello-` and `align-best-practice.md` are generated in full, as is `integrations.md` (the integration map). Regenerate with `node scripts/sync-md.mjs`.
 - `content/apps.config.json` / `content/apps.json` — the Marketplace apps docked at each solution's "Apps" space station. `node scripts/fetch-apps.mjs` refreshes listing data (description, vendor, docs, installs) and logos (`img/apps/`) from the public Atlassian Marketplace API; the build embeds the result.
 - `content/refs/<solution>.json` — "why it matters", related links, extra text, new practices and references.
 - `content/refs/phases.json` — phase summaries and general framework references (PMI, ITIL, ISO, ...).

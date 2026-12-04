@@ -18,6 +18,12 @@ const FILES = [
   { id: 'confluence', file: 'confluence-best-practice.md', name: 'Confluence' },
   { id: 'assets', file: 'assets-best-practice.md', name: 'Assets', generated: true, dependsOn: 'Jira Service Management' },
   { id: 'rovo', file: 'rovo-best-practice.md', name: 'Rovo', generated: true },
+  { id: 'guard', file: 'guard-best-practice.md', name: 'Guard', generated: true },
+  { id: 'statuspage', file: 'statuspage-best-practice.md', name: 'Statuspage', generated: true },
+  { id: 'jpd', file: 'jpd-best-practice.md', name: 'Jira Product Discovery', generated: true },
+  { id: 'loom', file: 'loom-best-practice.md', name: 'Loom', generated: true },
+  { id: 'trello', file: 'trello-best-practice.md', name: 'Trello', generated: true },
+  { id: 'align', file: 'align-best-practice.md', name: 'Jira Align', generated: true },
 ];
 
 const srcLine = (r) => `- [${r.title}](${r.url}) — ${r.publisher || ''}${r.type ? ` (${r.type})` : ''}`;
@@ -80,7 +86,9 @@ function addendum(f, d) {
 }
 
 function generated(f, d) {
-  const head = `# ${f.name} Best Practices\n\n## Introduction\n\n${d.base.intro || ''}\n${f.dependsOn ? `\n> ${f.name} depends on ${f.dependsOn}.\n` : ''}\n`;
+  const fx = d.base.facts;
+  const facts = fx ? `\n*${fx.tagline}*\n\n- **Launched:** ${fx.launchedLabel}${fx.launchSrc ? ` ([source](${fx.launchSrc}))` : ''}\n- **Adoption:** ${fx.adoption}${fx.adoptionSrc ? ` ([source](${fx.adoptionSrc}))` : ''}\n` : '';
+  const head = `# ${f.name} Best Practices\n${facts}\n## Introduction\n\n${d.base.intro || ''}\n${f.dependsOn ? `\n> ${f.name} depends on ${f.dependsOn}.\n` : ''}\n`;
   let body = '';
   for (const key of Object.keys(PHASE)) {
     const list = d.news.filter((n) => n.phase === key);
@@ -98,4 +106,18 @@ for (const f of FILES) {
   const cur = readFileSync(path, 'utf8').replace(new RegExp(`\\s*${BEGIN}[\\s\\S]*?${END}\\s*`), '\n').trimEnd();
   writeFileSync(path, cur + '\n\n---\n\n' + addendum(f, d));
   console.log('updated', f.file, Object.keys(d.enrich).length, 'additions,', d.news.length, 'new practices');
+}
+
+// integrations overview (the integration map)
+const integ = readJson(join(root, 'content', 'integrations.json'));
+if (integ) {
+  const nm = Object.fromEntries(FILES.map((f) => [f.id, f.name]));
+  let out = '# How the Atlassian solutions work together\n\nDocumented integrations between the solutions on the integration map. Each item lists its first-hand sources.\n\n## Integrations\n\n';
+  for (const e of integ.edges) out += `### ${nm[e.a] || e.a} ↔ ${nm[e.b] || e.b}\n\n*${e.label}*\n\n${e.summary}\n${srcBlock(e.refs)}\n`;
+  if (integ.platform?.length) {
+    out += '## Across the platform\n\n';
+    for (const q of integ.platform) out += `### ${q.label}\n\nApplies to: ${q.applies.map((i) => nm[i] || i).join(', ')}.\n\n${q.summary}\n${srcBlock(q.refs)}\n`;
+  }
+  writeFileSync(join(root, 'integrations.md'), out);
+  console.log('generated integrations.md', integ.edges.length, 'integrations');
 }

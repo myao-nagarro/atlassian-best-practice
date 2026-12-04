@@ -603,6 +603,7 @@
     state = parseHash();
     const { sol, node } = state;
     document.body.dataset.level = state.map ? 'map' : node.kind;
+    $('#mapCta').setAttribute('href', '#/map' + (sol ? '/' + sol.id : ''));   // the map opens with the solution you are in already selected
     const trail = new Set();
     if (sol) for (let n = node; n; n = parentOf(n, sol)) trail.add(n);
     const activeStation = !sol ? null : node.kind === 'station' ? node : node.kind === 'app' ? node.station : node.kind === 'solution' ? stationNodes[sol.id] || null : null;   // the planet shows its apps just like its satellite does

@@ -553,7 +553,7 @@ body[data-level="map"] .node-solution .node-text { display: flex; flex-direction
 body[data-level="map"] .node-solution .node-title { display: block; font-size: 1.1rem; line-height: 1.15; text-align: left; font-weight: 500; }
 body[data-level="map"] .node-solution .node-sub { display: block; font-size: .78rem; line-height: 1.2; color: var(--ink-2); }
 body[data-level="map"] .node-solution .node-label { display: none; }
-body[data-level="map"] .node-solution.map-faint { opacity: .3; }
+body[data-level="map"] .node-solution.map-faint { opacity: .16; filter: grayscale(.85); }
 body[data-level="map"] .node-solution.map-sel { box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 60%, transparent), 0 10px 30px -10px color-mix(in srgb, var(--accent) 70%, transparent); }
 body[data-level="map"] .node-solution:hover { scale: 1.04; }
 body[data-level="map"] .node-solution .chip { position: absolute; top: -11px; width: 24px; height: 24px; border-radius: 50%; background: #fff; border: 1px solid var(--line); box-shadow: 0 1px 4px rgba(40,36,28,.2); align-items: center; justify-content: center; }
@@ -568,7 +568,7 @@ body[data-level="map"] .node-solution .chip { display: flex; }
 .int-edge:hover .int-label, .int-edge.is-hot .int-label, .int-edge.is-active .int-label { fill: var(--ink); font-weight: 600; }
 .int-edge.is-hot .int-line, .int-edge:focus-visible .int-line { stroke: #3d4654; stroke-width: 3.4; }
 .int-edge.is-active .int-line { stroke: #2f6fb0; stroke-width: 3.6; }
-.int-edge.is-faint { opacity: .15; }
+.int-edge.is-faint { opacity: .1; }
 html[data-theme="night"] .map-box { stroke: #5a6277; }
 html[data-theme="night"] .map-box-label { fill: #aeb7cc; }
 html[data-theme="night"] .int-line { stroke: #8f9bb3; }
