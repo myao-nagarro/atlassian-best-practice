@@ -1,0 +1,459 @@
+{
+  "intro": "Trello is Atlassian's board-based work tool: work is organised as cards on lists on boards, and boards live in Workspaces that carry membership, permissions, automation and paid features. A successful adoption has a small number of well-structured Workspaces, clear visibility and guest rules, a governed set of Power-Ups and automations, and a habit of closing out boards and offboarding people when work ends.",
+  "facts": {
+    "tagline": "Boards, lists and cards for organising and tracking work with a team",
+    "launched": 2011.7,
+    "launchedLabel": "Launched September 2011 at TechCrunch Disrupt by Fog Creek Software; acquisition by Atlassian announced January 2017",
+    "launchSrc": "https://trello.com/about",
+    "adoption": "Trello's Premium page states '+100 million users worldwide' (undated marketing figure); the last dated figure found was 19 million registered users at the January 2017 acquisition announcement",
+    "adoptionSrc": "https://trello.com/en-US/premium",
+    "adoptionNumber": 100000000
+  },
+  "solution": {
+    "refs": [
+      {
+        "title": "About Us: Trello History",
+        "publisher": "Trello",
+        "type": "Vendor docs",
+        "url": "https://trello.com/about"
+      },
+      {
+        "title": "Trello 101: How to Use Trello Boards and Cards",
+        "publisher": "Trello",
+        "type": "Vendor docs",
+        "url": "https://trello.com/guide/trello-101"
+      },
+      {
+        "title": "Workspace admin capabilities",
+        "publisher": "Atlassian",
+        "type": "Atlassian docs",
+        "url": "https://support.atlassian.com/trello/docs/workspace-admin-capabilities"
+      },
+      {
+        "title": "Atlassian to Acquire Trello to Expand Teamwork Platform",
+        "publisher": "Atlassian",
+        "type": "Atlassian blog",
+        "url": "https://www.atlassian.com/company/news/press-releases/atlassian-to-acquire-trello-to-expand-teamwork-platform0"
+      }
+    ]
+  },
+  "new": [
+    {
+      "slug": "design-workspace-structure",
+      "title": "Design Workspace And Board Structure",
+      "phase": "initiation",
+      "topic": "structure",
+      "body": "Decide how work maps to Workspaces, boards and lists before inviting anyone.\n\n- Use a board for a large project, team or workflow, as Trello's own guide describes it.\n- Use lists as the stages of a workflow, with cards moving from start to finish, or as a place to keep ideas and reference information.\n- Keep one Workspace per team or department so membership and admin rights stay easy to reason about.\n- Name boards and lists consistently so people can find them with search.\n- Write the conventions down on a pinned card or a short team page.",
+      "why": "Trello lets you create any number of lists and boards, so structure comes from agreed conventions rather than from the tool. Agreeing them first avoids reorganising boards later.",
+      "overlaps": [],
+      "related": [
+        "trello:set-visibility-defaults",
+        "trello:map-workflow-to-lists"
+      ],
+      "refs": [
+        {
+          "title": "Trello 101: How to Use Trello Boards and Cards",
+          "publisher": "Trello",
+          "type": "Vendor docs",
+          "url": "https://trello.com/guide/trello-101"
+        }
+      ]
+    },
+    {
+      "slug": "set-visibility-defaults",
+      "title": "Set Visibility And Admin Defaults Early",
+      "phase": "initiation",
+      "topic": "security",
+      "body": "Decide who can see and create what before boards multiply.\n\n- Know the admin model: on free Workspaces all members are admins by default, while on Standard and Premium admin rights become admin-only.\n- On Enterprise, use the Enterprise dashboard to set visibility, board creation and invitation restrictions across all Workspaces.\n- Atlassian suggests letting Workspace admins decide visibility within simple guidelines, with Organization as the default and Private for sensitive work.\n- Restrict public board creation and deletion to Nobody unless a documented exception exists.\n- Nominate at least two admins per Workspace.",
+      "why": "Trello's own admin guidance recommends keeping visibility rules simple and restricting public boards so collaboration stays open without exposing information.",
+      "overlaps": [],
+      "related": [
+        "trello:configure-board-permissions",
+        "trello:govern-power-ups"
+      ],
+      "refs": [
+        {
+          "title": "Workspace admin capabilities",
+          "publisher": "Atlassian",
+          "type": "Atlassian docs",
+          "url": "https://support.atlassian.com/trello/docs/workspace-admin-capabilities"
+        },
+        {
+          "title": "Trello admin tips",
+          "publisher": "Atlassian",
+          "type": "Atlassian blog",
+          "url": "https://www.atlassian.com/blog/trello/trello-admin-tips"
+        },
+        {
+          "title": "Enterprise-wide permissions",
+          "publisher": "Atlassian",
+          "type": "Atlassian docs",
+          "url": "https://support.atlassian.com/trello/docs/enterprise-wide-permissions"
+        }
+      ]
+    },
+    {
+      "slug": "configure-board-permissions",
+      "title": "Configure Board Permissions Deliberately",
+      "phase": "planning",
+      "topic": "permissions",
+      "body": "Set board-level permissions to match how the team works, rather than accepting every default.\n\n- Choose commenting: Disabled, Members (the default), Members and Observers, Workspace members or Any Trello user (public boards only).\n- Choose whether all members or only admins can add and remove members; only board admins can remove users.\n- Use Observers for read-only access where the Workspace has Premium.\n- Turn on Workspace editing only if any Workspace member should be able to join without an invitation.\n- Remember that Workspace admins of paid Workspaces also hold board admin rights.",
+      "why": "Board admins control visibility, commenting and membership, so deciding these settings up front keeps access predictable as the board grows.",
+      "overlaps": [],
+      "related": [
+        "trello:set-visibility-defaults",
+        "trello:plan-guest-access"
+      ],
+      "refs": [
+        {
+          "title": "Change permissions on a board",
+          "publisher": "Atlassian",
+          "type": "Atlassian docs",
+          "url": "https://support.atlassian.com/trello/docs/changing-permissions-on-a-board"
+        },
+        {
+          "title": "Configure board permissions",
+          "publisher": "Atlassian",
+          "type": "Atlassian docs",
+          "url": "https://support.atlassian.com/trello/docs/configure-board-permissions/"
+        }
+      ]
+    },
+    {
+      "slug": "plan-guest-access",
+      "title": "Plan Guest Access And Collaborator Limits",
+      "phase": "planning",
+      "topic": "guests",
+      "body": "Decide how outsiders and extra collaborators are handled before invitations start.\n\n- A guest is a board member who is not a member of the board's Workspace and sees only the boards they were invited to.\n- Guests see every card on a board; you cannot hide specific cards from them.\n- Single-board guests are not billable, but multi-board guests on Standard or Premium boards use a seat.\n- Workspace admins can restrict invitations to Workspace members only, which blocks guest sharing.\n- Free Workspaces are limited to 10 collaborators, and guests count toward that limit.",
+      "why": "Guest rules affect both confidentiality and licensing, and the documentation shows both change depending on plan and number of boards.",
+      "overlaps": [],
+      "related": [
+        "trello:configure-board-permissions",
+        "trello:audit-members-and-guests"
+      ],
+      "refs": [
+        {
+          "title": "What is a Workspace guest?",
+          "publisher": "Atlassian",
+          "type": "Atlassian docs",
+          "url": "https://support.atlassian.com/trello/docs/board-guests/"
+        },
+        {
+          "title": "Manage Workspace members and boards",
+          "publisher": "Atlassian",
+          "type": "Atlassian docs",
+          "url": "https://support.atlassian.com/trello/docs/manage-workspace-members-and-boards/"
+        }
+      ]
+    },
+    {
+      "slug": "govern-power-ups",
+      "title": "Govern Power-Ups With An Allowlist",
+      "phase": "planning",
+      "topic": "power-ups",
+      "body": "On Enterprise, decide which Power-Ups are approved before teams adopt them.\n\n- Power-Up administration is off by default, so any Enterprise member can add any Power-Up to any board.\n- Turn it on from the Power-Ups tab of the Enterprise dashboard; Power-Ups already in use stay allowed, others are blocked immediately.\n- Allow or block Power-Ups one at a time, or in bulk with checkboxes and Change Permissions.\n- While it is on, admins can see which Power-Ups are used and on how many boards.\n- Review the list when teams request new Power-Ups.",
+      "why": "Without administration, admins have neither control nor visibility of Power-Ups in use, which Atlassian's guidance treats as a security and data-sharing concern.",
+      "overlaps": [],
+      "related": [
+        "trello:set-visibility-defaults"
+      ],
+      "refs": [
+        {
+          "title": "Enterprise Power-Up administration",
+          "publisher": "Atlassian",
+          "type": "Atlassian docs",
+          "url": "https://support.atlassian.com/trello/docs/enterprise-power-up-administration"
+        },
+        {
+          "title": "Trello admin tips",
+          "publisher": "Atlassian",
+          "type": "Atlassian blog",
+          "url": "https://www.atlassian.com/blog/trello/trello-admin-tips"
+        }
+      ]
+    },
+    {
+      "slug": "build-board-and-card-templates",
+      "title": "Build Reusable Board And Card Templates",
+      "phase": "planning",
+      "topic": "templates",
+      "body": "Turn proven setups into templates so new work starts consistently.\n\n- Board admins can use Make template from the board menu; add an About this template description, as it is the only panel visitors see.\n- Template visibility can be Private, Workspace visible, Company visible (Enterprise) or Public; anyone who can view it can create a board from it.\n- For cards, add description, Custom Fields and checklists, then choose what copies: title, description and Custom Fields copy by default, other items can be toggled.\n- Keep an intake template at the top of the relevant list.",
+      "why": "Templates copy the exact content of a working board or card, which removes repeated set-up and keeps checklists and fields consistent between teams.",
+      "overlaps": [],
+      "related": [
+        "trello:map-workflow-to-lists"
+      ],
+      "refs": [
+        {
+          "title": "Turn your board into a template",
+          "publisher": "Atlassian",
+          "type": "Atlassian docs",
+          "url": "https://support.atlassian.com/trello/docs/creating-template-boards/"
+        },
+        {
+          "title": "Trello card templates",
+          "publisher": "Atlassian",
+          "type": "Atlassian blog",
+          "url": "https://www.atlassian.com/blog/trello/trello-card-templates"
+        }
+      ]
+    },
+    {
+      "slug": "map-workflow-to-lists",
+      "title": "Map Your Workflow To Lists",
+      "phase": "execution",
+      "topic": "workflow",
+      "body": "Make the board a visible picture of how work actually flows.\n\n- Create one list per workflow stage and move cards between lists to show progress.\n- Open a card to add detail such as description and due dates, and keep one card per unit of work.\n- Paste a line-separated list into a new card field to create several cards at once.\n- Use the board menu to manage permissions, search cards, Power-Ups, automations and the activity feed.\n- Keep reference information in a separate list rather than mixing it with active work.",
+      "why": "Trello's guide frames lists as workflow stages and cards as the units that move through them, so a clear mapping is what makes status readable at a glance.",
+      "overlaps": [],
+      "related": [
+        "trello:automate-with-butler",
+        "trello:plan-with-timeline-view"
+      ],
+      "refs": [
+        {
+          "title": "Trello 101: How to Use Trello Boards and Cards",
+          "publisher": "Trello",
+          "type": "Vendor docs",
+          "url": "https://trello.com/guide/trello-101"
+        }
+      ]
+    },
+    {
+      "slug": "automate-with-butler",
+      "title": "Automate Repetitive Steps With Butler",
+      "phase": "execution",
+      "topic": "automation",
+      "body": "Use built-in automation for routine card handling.\n\n- Pick the type that fits: rule, card button, board button, scheduled or due date automation.\n- Start from suggested automations or the list automation builder.\n- Atlassian examples: mark the due date complete when a card moves to Done, sort a list by priority, assign members in turn when a card enters Up Next.\n- Each automation supports up to 20 actions; add a second with the same trigger for more.\n- Use tags and copy to build a library you can reuse on other boards.",
+      "why": "Automation is available in all Workspaces and removes manual card housekeeping, but quotas differ by plan, so start small and check limits.",
+      "overlaps": [],
+      "related": [
+        "trello:review-automation-logs",
+        "trello:map-workflow-to-lists"
+      ],
+      "refs": [
+        {
+          "title": "Automation overview",
+          "publisher": "Atlassian",
+          "type": "Atlassian docs",
+          "url": "https://support.atlassian.com/trello/docs/butler-overview"
+        },
+        {
+          "title": "Create and manage automations",
+          "publisher": "Atlassian",
+          "type": "Atlassian docs",
+          "url": "https://support.atlassian.com/trello/docs/creating-and-managing-butler-commands/"
+        },
+        {
+          "title": "Five easy Butler rules",
+          "publisher": "Atlassian",
+          "type": "Atlassian blog",
+          "url": "https://www.atlassian.com/blog/trello/five-easy-butler-rules"
+        }
+      ]
+    },
+    {
+      "slug": "plan-with-timeline-view",
+      "title": "Plan Schedules With Timeline And Calendar",
+      "phase": "execution",
+      "topic": "views",
+      "body": "Give dated work a time-based view without leaving the board.\n\n- Enable Timeline from the view switcher; it needs a Premium or Enterprise board and is not available on mobile.\n- Add start and end dates on a card, or stretch a card across the timeline.\n- Group cards by list, member, label or none to check workload.\n- Switch granularity between day, week, month, quarter and year.\n- Use Calendar view to see due dates and drag cards to change them.\n- Remember only board members can see the board's views.",
+      "why": "Timeline is described as showing how work fits together over time so plans can be adjusted to meet deadlines.",
+      "overlaps": [],
+      "related": [
+        "trello:map-workflow-to-lists",
+        "trello:track-across-boards"
+      ],
+      "refs": [
+        {
+          "title": "Timeline view",
+          "publisher": "Atlassian",
+          "type": "Atlassian docs",
+          "url": "https://support.atlassian.com/trello/docs/timeline-view/"
+        },
+        {
+          "title": "Trello views",
+          "publisher": "Atlassian",
+          "type": "Atlassian docs",
+          "url": "https://support.atlassian.com/trello/docs/trello-views"
+        }
+      ]
+    },
+    {
+      "slug": "track-across-boards",
+      "title": "Track Progress Across Boards With Views",
+      "phase": "monitoring",
+      "topic": "views",
+      "body": "Use cross-board views to see status without opening every board.\n\n- Create Workspace views in Table or Calendar format; they require a Premium or Enterprise Workspace.\n- Choose which boards to include, then filter or group by label, list or member.\n- Set each view to Private or Workspace visible so it matches its audience.\n- Use the Dashboard view on a single board for statistics and graphs of its cards.\n- Save frequent searches and use the page of all cards you are a member of for personal checks.",
+      "why": "Workspace views collect cards from many boards in one place and save filter changes automatically, which suits regular status reviews.",
+      "overlaps": [],
+      "related": [
+        "trello:plan-with-timeline-view"
+      ],
+      "refs": [
+        {
+          "title": "Workspace views",
+          "publisher": "Atlassian",
+          "type": "Atlassian docs",
+          "url": "https://support.atlassian.com/trello/docs/workspace-views"
+        },
+        {
+          "title": "Trello views",
+          "publisher": "Atlassian",
+          "type": "Atlassian docs",
+          "url": "https://support.atlassian.com/trello/docs/trello-views"
+        }
+      ]
+    },
+    {
+      "slug": "review-automation-logs",
+      "title": "Review Automation Logs And Limits",
+      "phase": "monitoring",
+      "topic": "automation",
+      "body": "Check that automations still do what you intended.\n\n- Open the log (lightbulb icon) on an automation to see when it triggered and whether it hit errors.\n- Disable an automation per board while you investigate, then re-enable it.\n- Test scheduled automations with Run now instead of waiting for the schedule.\n- Check the quotas page before adding many scheduled or rule-based automations, since each trigger counts as a run.\n- Be aware due date automations trigger at midnight in your device's time zone unless a time is set.",
+      "why": "Paid Workspaces have higher quotas, and logs are the documented way to see whether automations fire correctly or fail.",
+      "overlaps": [],
+      "related": [
+        "trello:automate-with-butler"
+      ],
+      "refs": [
+        {
+          "title": "Create and manage automations",
+          "publisher": "Atlassian",
+          "type": "Atlassian docs",
+          "url": "https://support.atlassian.com/trello/docs/creating-and-managing-butler-commands/"
+        },
+        {
+          "title": "Automation overview",
+          "publisher": "Atlassian",
+          "type": "Atlassian docs",
+          "url": "https://support.atlassian.com/trello/docs/butler-overview"
+        }
+      ]
+    },
+    {
+      "slug": "audit-members-and-guests",
+      "title": "Audit Members, Guests And Seats Regularly",
+      "phase": "monitoring",
+      "topic": "access",
+      "body": "Review who has access on a fixed schedule.\n\n- Check the Workspace members page for people who no longer need access.\n- Review guests: they see every card on the boards they are invited to, and multi-board guests on paid Workspaces use a seat.\n- Look at the Enterprise dashboard for licensed seats and admin status.\n- Users who have not logged in for 90 days are considered inactive.\n- Confirm board admins and Workspace admins are still the right people.",
+      "why": "Access and licence use drift as people change roles, and the documentation ties both guests and inactive users to seat and visibility questions.",
+      "overlaps": [],
+      "related": [
+        "trello:plan-guest-access",
+        "trello:offboard-members-cleanly"
+      ],
+      "refs": [
+        {
+          "title": "What is a Workspace guest?",
+          "publisher": "Atlassian",
+          "type": "Atlassian docs",
+          "url": "https://support.atlassian.com/trello/docs/board-guests/"
+        },
+        {
+          "title": "Trello admin tips",
+          "publisher": "Atlassian",
+          "type": "Atlassian blog",
+          "url": "https://www.atlassian.com/blog/trello/trello-admin-tips"
+        },
+        {
+          "title": "Configure board permissions",
+          "publisher": "Atlassian",
+          "type": "Atlassian docs",
+          "url": "https://support.atlassian.com/trello/docs/configure-board-permissions/"
+        }
+      ]
+    },
+    {
+      "slug": "archive-cards-and-close-boards",
+      "title": "Archive Cards And Close Finished Boards",
+      "phase": "closure",
+      "topic": "archiving",
+      "body": "Close out finished work in reversible steps before deleting anything.\n\n- Archive completed cards from the card back; archived cards remain archived indefinitely and can be restored from Archived items.\n- Delete only when sure: a card must be archived first, and deleted cards cannot be restored.\n- Close a finished board from the board menu; it is hidden and cannot be edited but not deleted, and can be reopened.\n- Only board admins and Premium Workspace admins can close a board.\n- Deleting a Workspace closes its boards rather than deleting them, and cannot be undone.",
+      "why": "Archiving and closing keep history available while removing clutter, and the documentation separates these from permanent deletion.",
+      "overlaps": [],
+      "related": [
+        "trello:offboard-members-cleanly",
+        "trello:run-retrospective-board"
+      ],
+      "refs": [
+        {
+          "title": "Archive or delete a card",
+          "publisher": "Atlassian",
+          "type": "Atlassian docs",
+          "url": "https://support.atlassian.com/trello/docs/archiving-and-deleting-cards"
+        },
+        {
+          "title": "Close a board",
+          "publisher": "Atlassian",
+          "type": "Atlassian docs",
+          "url": "https://support.atlassian.com/trello/docs/closing-a-board/"
+        },
+        {
+          "title": "Delete a Workspace",
+          "publisher": "Atlassian",
+          "type": "Atlassian docs",
+          "url": "https://support.atlassian.com/trello/docs/deleting-a-workspace"
+        }
+      ]
+    },
+    {
+      "slug": "offboard-members-cleanly",
+      "title": "Offboard Members And Admins Cleanly",
+      "phase": "closure",
+      "topic": "offboarding",
+      "body": "Handle leavers deliberately so work and licences stay in order.\n\n- Only Workspace admins can remove members; removing someone takes them off every board and card in the Workspace.\n- On paid Workspaces, deactivating keeps a user assigned to their cards and boards without using a licence.\n- Reassign or review their cards before removal if history matters.\n- A person must be a Workspace member to be made admin, and a sole admin must promote someone else before leaving.\n- For guests, remove them from every board they were added to.",
+      "why": "Remove and deactivate have different effects on cards and licences, so choosing the right one avoids lost assignments and unused seats.",
+      "overlaps": [],
+      "related": [
+        "trello:audit-members-and-guests"
+      ],
+      "refs": [
+        {
+          "title": "Remove a member from a Workspace",
+          "publisher": "Atlassian",
+          "type": "Atlassian docs",
+          "url": "https://support.atlassian.com/trello/docs/removing-people-from-a-workspace"
+        },
+        {
+          "title": "What is a deactivated user?",
+          "publisher": "Atlassian",
+          "type": "Atlassian docs",
+          "url": "https://support.atlassian.com/trello/docs/what-is-a-deactivated-user"
+        },
+        {
+          "title": "What is a Workspace guest?",
+          "publisher": "Atlassian",
+          "type": "Atlassian docs",
+          "url": "https://support.atlassian.com/trello/docs/board-guests/"
+        }
+      ]
+    },
+    {
+      "slug": "run-retrospective-board",
+      "title": "Run A Retrospective On A Board",
+      "phase": "closure",
+      "topic": "retrospective",
+      "body": "Capture what the team learned before archiving the project board.\n\n- Start from a published retrospective template, such as the Sprint Retrospective template from the Trello engineering team.\n- Have members add cards and vote so the most important issues surface.\n- Assign owners to the resulting actions.\n- Update your own board and card templates with what the team learned.\n- Archive or close the project board once actions are captured.",
+      "why": "A short, structured review turns the finished board into improvements for the next one, and a template makes it quick to repeat.",
+      "overlaps": [],
+      "related": [
+        "trello:archive-cards-and-close-boards"
+      ],
+      "refs": [
+        {
+          "title": "Sprint Retrospective Template",
+          "publisher": "Trello",
+          "type": "Vendor docs",
+          "url": "https://trello.com/templates/engineering/sprint-retrospective-template-trello-hkaQsLWx"
+        },
+        {
+          "title": "Turn your board into a template",
+          "publisher": "Atlassian",
+          "type": "Atlassian docs",
+          "url": "https://support.atlassian.com/trello/docs/creating-template-boards/"
+        }
+      ]
+    }
+  ]
+}

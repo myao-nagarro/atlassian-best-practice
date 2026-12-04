@@ -1,0 +1,424 @@
+{
+  "intro": "Atlassian Guard is the identity, access and data security layer for Atlassian cloud apps. It was previously sold as Atlassian Access and now comes in Standard and Premium plans. A successful adoption means managed accounts sign in through your identity provider, policies are tested before enforcement, sensitive data has clear controls, and someone reviews audit logs and alerts on a schedule.",
+  "facts": {
+    "tagline": "Identity, access and data security controls for Atlassian cloud apps",
+    "launched": 2018.45,
+    "launchedLabel": "Jun 2018 (as Atlassian Access; renamed Atlassian Guard, announced May 2024)",
+    "launchSrc": "https://www.atlassian.com/blog/announcements/atlassian-access-company-wide-visibility-control-security",
+    "adoption": "Over 80% of enterprise cloud customers use Guard (Atlassian product page, undated; no user count published)",
+    "adoptionSrc": "https://www.atlassian.com/software/guard",
+    "adoptionNumber": null
+  },
+  "solution": {
+    "refs": [
+      {
+        "title": "Atlassian Guard product page",
+        "publisher": "Atlassian",
+        "type": "Atlassian docs",
+        "url": "https://www.atlassian.com/software/guard"
+      },
+      {
+        "title": "Understand Atlassian Guard",
+        "publisher": "Atlassian",
+        "type": "Atlassian docs",
+        "url": "https://support.atlassian.com/security-and-access-policies/docs/understand-atlassian-guard/"
+      },
+      {
+        "title": "How do I keep my organization secure?",
+        "publisher": "Atlassian",
+        "type": "Atlassian docs",
+        "url": "https://support.atlassian.com/security-and-access-policies/docs/how-to-keep-my-organization-secure/"
+      },
+      {
+        "title": "An extra line of defense for your Atlassian cloud",
+        "publisher": "Atlassian",
+        "type": "Atlassian blog",
+        "url": "https://www.atlassian.com/blog/announcements/guard"
+      }
+    ]
+  },
+  "new": [
+    {
+      "slug": "map-cloud-landscape",
+      "title": "Map Your Cloud Landscape First",
+      "phase": "initiation",
+      "topic": "scope",
+      "body": "Before turning on any control, know which apps hold which data and who administers them.\n\n- List the Atlassian cloud apps your teams use and rate how sensitive the data in each is.\n- Create an organization and verify your corporate domain so accounts on that domain become managed.\n- Use units where you need collaboration boundaries or delegated administration.\n- If you do not use an organization or units, limit sensitive sites, apps or repositories to a restricted set of users.\n- Record which controls you need and which plan (Standard or Premium) each one requires.",
+      "why": "Atlassian's own security guidance starts with understanding your landscape, and several controls only apply to managed accounts or a specific plan.",
+      "overlaps": [],
+      "related": [
+        "guard:choose-plan-by-control",
+        "guard:sso-with-fallback-admin"
+      ],
+      "refs": [
+        {
+          "title": "How do I keep my organization secure?",
+          "publisher": "Atlassian",
+          "type": "Atlassian docs",
+          "url": "https://support.atlassian.com/security-and-access-policies/docs/how-to-keep-my-organization-secure/"
+        }
+      ]
+    },
+    {
+      "slug": "choose-plan-by-control",
+      "title": "Choose The Plan By Control",
+      "phase": "initiation",
+      "topic": "licensing",
+      "body": "Guard features are split across Standard and Premium, so match your requirements to the plan before committing.\n\n- Standard covers SSO, user provisioning, API token management, authentication policies and data security controls.\n- Premium adds data classification, sensitive data detection, threat detection and extended audit logs.\n- Atlassian offers a 30-day trial under Atlassian Administration > Security, which can be used to validate fit.\n- Check individual control pages, because some (for example classification-level coverage) need Premium even when the base control is in Standard.\n- Note that IP allowlisting is tied to a Premium or Enterprise product plan, not to Guard.",
+      "why": "Documentation states plan requirements per feature, and buying the wrong tier is a common source of missing controls.",
+      "overlaps": [],
+      "related": [
+        "guard:map-cloud-landscape"
+      ],
+      "refs": [
+        {
+          "title": "Understand Atlassian Guard",
+          "publisher": "Atlassian",
+          "type": "Atlassian docs",
+          "url": "https://support.atlassian.com/security-and-access-policies/docs/understand-atlassian-guard/"
+        },
+        {
+          "title": "Prevent data export",
+          "publisher": "Atlassian",
+          "type": "Atlassian docs",
+          "url": "https://support.atlassian.com/security-and-access-policies/docs/prevent-data-export/"
+        },
+        {
+          "title": "Specify IP addresses for app access",
+          "publisher": "Atlassian",
+          "type": "Atlassian docs",
+          "url": "https://support.atlassian.com/security-and-access-policies/docs/specify-ip-addresses-for-product-access"
+        }
+      ]
+    },
+    {
+      "slug": "design-policy-tiers",
+      "title": "Design Authentication Policy Tiers",
+      "phase": "planning",
+      "topic": "policies",
+      "body": "Plan separate authentication policies rather than one policy for everyone.\n\n- Every organization has a default policy; creating more than one needs Guard Standard, up to twenty policies.\n- Give bot and service accounts their own policy without password expiration and SSO.\n- Create stricter policies for people who access sensitive data.\n- Keep a separate policy for administrators so they can troubleshoot SSO or the identity provider integration.\n- Create a policy for users who are not in your identity provider and do not require SSO for them.",
+      "why": "Atlassian notes that enforcing SSO on users missing from the identity provider blocks their login, and that separate policies are how you avoid that.",
+      "overlaps": [],
+      "related": [
+        "guard:sso-with-fallback-admin",
+        "guard:pilot-before-enforcing"
+      ],
+      "refs": [
+        {
+          "title": "How do I keep my organization secure?",
+          "publisher": "Atlassian",
+          "type": "Atlassian docs",
+          "url": "https://support.atlassian.com/security-and-access-policies/docs/how-to-keep-my-organization-secure/"
+        },
+        {
+          "title": "Understand authentication policies",
+          "publisher": "Atlassian",
+          "type": "Atlassian docs",
+          "url": "https://support.atlassian.com/security-and-access-policies/docs/understand-authentication-policies/"
+        }
+      ]
+    },
+    {
+      "slug": "plan-token-and-session-rules",
+      "title": "Decide Session And Token Rules",
+      "phase": "planning",
+      "topic": "sessions",
+      "body": "Settle session and API token rules in advance so they can be applied per policy.\n\n- Choose idle session duration, and fixed session expiration (Guard Standard) where needed.\n- Mobile session length can be set from 7 to 365 days.\n- Decide whether members may create user API tokens; user tokens expire after one year by default, or 1 to 365 days if you set it.\n- Passkey sign-in is blocked for managed users by default; decide per policy whether to allow it.\n- Plan to warn members before resetting sessions, since they are logged out within about ten minutes.",
+      "why": "These settings are configured per authentication policy and can disrupt users and integrations if changed without notice.",
+      "overlaps": [],
+      "related": [
+        "guard:design-policy-tiers"
+      ],
+      "refs": [
+        {
+          "title": "Authentication policy settings for your organizations",
+          "publisher": "Atlassian",
+          "type": "Atlassian docs",
+          "url": "https://support.atlassian.com/security-and-access-policies/docs/authentication-policy-settings-for-your-organizations/"
+        }
+      ]
+    },
+    {
+      "slug": "plan-data-controls",
+      "title": "Plan Data Security Controls",
+      "phase": "planning",
+      "topic": "data",
+      "body": "Decide which data protections you need and where they should apply.\n\n- Data security policies can prevent data export, public links, anonymous access and attachment downloads.\n- They can also block Marketplace and custom app access and Atlassian MCP server access.\n- With Premium, create classification levels and rules, then tie controls to them (for example block exports for confidential content).\n- Note the documented limits: Marketplace and custom apps can still export content, and browser print or save is not blocked.\n- Use overrides for specific apps or spaces instead of broad exceptions.",
+      "why": "Knowing a control's documented limits up front keeps expectations realistic and avoids a false sense of coverage.",
+      "overlaps": [],
+      "related": [
+        "guard:roll-out-data-policies",
+        "guard:choose-plan-by-control"
+      ],
+      "refs": [
+        {
+          "title": "How do I keep my organization secure?",
+          "publisher": "Atlassian",
+          "type": "Atlassian docs",
+          "url": "https://support.atlassian.com/security-and-access-policies/docs/how-to-keep-my-organization-secure/"
+        },
+        {
+          "title": "Prevent data export",
+          "publisher": "Atlassian",
+          "type": "Atlassian docs",
+          "url": "https://support.atlassian.com/security-and-access-policies/docs/prevent-data-export/"
+        }
+      ]
+    },
+    {
+      "slug": "sso-with-fallback-admin",
+      "title": "Configure SSO With Fallback Admin",
+      "phase": "execution",
+      "topic": "sso",
+      "body": "Set up SAML SSO carefully so a misconfiguration cannot lock out administrators.\n\n- Verify your domains and link them to an identity provider directory in your organization.\n- Before configuring SAML, create a backup Atlassian account with site admin and organization admin access on a domain you do not verify.\n- Create a test authentication policy and enable SSO only for it after setup is complete.\n- Test with separate test accounts in the identity provider.\n- Apply the configuration organization-wide only after testing succeeds.\n- Once SSO is on, manage 2SV and password rules in the identity provider.",
+      "why": "Atlassian's SSO guide describes the fallback account as the way to keep access if SAML is misconfigured.",
+      "overlaps": [],
+      "related": [
+        "guard:pilot-before-enforcing",
+        "guard:design-policy-tiers"
+      ],
+      "refs": [
+        {
+          "title": "Configure SAML single sign-on for Okta",
+          "publisher": "Atlassian",
+          "type": "Atlassian docs",
+          "url": "https://support.atlassian.com/security-and-access-policies/docs/configure-saml-single-sign-on-with-okta/"
+        },
+        {
+          "title": "Authentication policy settings for your organizations",
+          "publisher": "Atlassian",
+          "type": "Atlassian docs",
+          "url": "https://support.atlassian.com/security-and-access-policies/docs/authentication-policy-settings-for-your-organizations/"
+        }
+      ]
+    },
+    {
+      "slug": "pilot-before-enforcing",
+      "title": "Pilot Policies On A Small Group",
+      "phase": "execution",
+      "topic": "rollout",
+      "body": "Roll out SSO and two-step verification in stages.\n\n- Test SSO or two-step verification on a small group before going company-wide.\n- Use a separate policy for the pilot accounts so the rest of the organization is unaffected.\n- Turn on individual two-step verification for high-privilege accounts first.\n- Enforce two-step verification organization-wide (Guard Standard) once the pilot works.\n- Consider blocking logins through Google, Microsoft, Apple and Slack accounts in policies that are not SSO-managed.",
+      "why": "Atlassian recommends this sequence explicitly because enforcement errors block real users from signing in.",
+      "overlaps": [],
+      "related": [
+        "guard:sso-with-fallback-admin",
+        "guard:design-policy-tiers"
+      ],
+      "refs": [
+        {
+          "title": "How do I keep my organization secure?",
+          "publisher": "Atlassian",
+          "type": "Atlassian docs",
+          "url": "https://support.atlassian.com/security-and-access-policies/docs/how-to-keep-my-organization-secure/"
+        }
+      ]
+    },
+    {
+      "slug": "scim-provisioning-safely",
+      "title": "Set Up SCIM Provisioning Safely",
+      "phase": "execution",
+      "topic": "provisioning",
+      "body": "Automate user and group lifecycle from your identity provider with SCIM 2.0.\n\n- You need the Organization admin role and Guard Standard, with domains verified and linked to the directory.\n- Use test accounts and groups for the first sync so existing users do not lose app access.\n- Copy the SCIM base URL and API key at setup; they are not shown again.\n- New or regenerated SCIM API keys expire after one year, so record the expiry date.\n- Grant synced groups access to apps through App access on the site.\n- Group sync works for Jira and Confluence only, not yet Bitbucket or Trello.",
+      "why": "The setup page warns about both the one-time key display and first-sync access loss, which are the usual causes of failed rollouts.",
+      "overlaps": [],
+      "related": [
+        "guard:sso-with-fallback-admin",
+        "guard:offboard-through-idp"
+      ],
+      "refs": [
+        {
+          "title": "Configure user provisioning with an identity provider",
+          "publisher": "Atlassian",
+          "type": "Atlassian docs",
+          "url": "https://support.atlassian.com/provisioning-users/docs/configure-user-provisioning-with-an-identity-provider/"
+        }
+      ]
+    },
+    {
+      "slug": "roll-out-data-policies",
+      "title": "Introduce Data Policies In Stages",
+      "phase": "execution",
+      "topic": "data",
+      "body": "Treat information protection and data security policies as changes to be tuned, not switched on at once.\n\n- Build information protection policies (Premium) as drafts first; drafts are not enforced.\n- Define scope, choose detections such as credit card numbers or passwords, and decide between a violation for review or automatic redaction.\n- Run the policy in Monitored state so matches are logged without redaction, then tune it.\n- Move it to Active when it behaves as intended.\n- For export controls, test the results after adding overrides.",
+      "why": "Atlassian documents Draft and Monitored states precisely so admins can verify a policy before it changes user content.",
+      "overlaps": [],
+      "related": [
+        "guard:plan-data-controls",
+        "guard:review-audit-logs"
+      ],
+      "refs": [
+        {
+          "title": "What is an information protection policy?",
+          "publisher": "Atlassian",
+          "type": "Atlassian docs",
+          "url": "https://support.atlassian.com/security-and-access-policies/docs/what-is-an-information-protection-policy/"
+        },
+        {
+          "title": "Prevent data export",
+          "publisher": "Atlassian",
+          "type": "Atlassian docs",
+          "url": "https://support.atlassian.com/security-and-access-policies/docs/prevent-data-export/"
+        }
+      ]
+    },
+    {
+      "slug": "ip-allowlist-without-lockout",
+      "title": "Activate IP Allowlists Without Lockout",
+      "phase": "execution",
+      "topic": "network",
+      "body": "IP allowlists restrict where users can reach your apps from, so activate them with care.\n\n- You need organization admin rights and a Premium or Enterprise plan.\n- Find the setting under Security > Device security > IP allowlists.\n- Confirm the allowlist includes your own IP or location before activating, or you lose access to admin settings.\n- Include your full organization IP ranges if you use Rovo, to avoid locking users out.\n- Remember Connect apps, some Forge apps and OAuth 2.0 (3LO) apps are exempt.",
+      "why": "The documentation lists lockout and exemption cases that determine whether the allowlist behaves as admins expect.",
+      "overlaps": [],
+      "related": [
+        "guard:choose-plan-by-control"
+      ],
+      "refs": [
+        {
+          "title": "Specify IP addresses for app access",
+          "publisher": "Atlassian",
+          "type": "Atlassian docs",
+          "url": "https://support.atlassian.com/security-and-access-policies/docs/specify-ip-addresses-for-product-access"
+        }
+      ]
+    },
+    {
+      "slug": "review-audit-logs",
+      "title": "Review And Archive Audit Logs",
+      "phase": "monitoring",
+      "topic": "audit",
+      "body": "Audit logs record admin activity and some user actions, but they are not kept indefinitely.\n\n- Review Jira and Confluence audit logs regularly for suspicious activity.\n- Exports cover the past 180 days and a CSV holds up to 10,000 activities.\n- Export on a schedule if you need longer history, since the download link expires after one day.\n- Use the organizations REST API or webhooks to send activities to other tools.\n- Periodically audit who has access to data and remove access that is not needed.",
+      "why": "Retention and export limits mean evidence is lost unless someone saves it deliberately.",
+      "overlaps": [],
+      "related": [
+        "guard:triage-detect-alerts",
+        "guard:roll-out-data-policies"
+      ],
+      "refs": [
+        {
+          "title": "Export audit log",
+          "publisher": "Atlassian",
+          "type": "Atlassian docs",
+          "url": "https://support.atlassian.com/security-and-access-policies/docs/export-audit-logs/"
+        },
+        {
+          "title": "How do I keep my organization secure?",
+          "publisher": "Atlassian",
+          "type": "Atlassian docs",
+          "url": "https://support.atlassian.com/security-and-access-policies/docs/how-to-keep-my-organization-secure/"
+        }
+      ]
+    },
+    {
+      "slug": "triage-detect-alerts",
+      "title": "Triage Guard Detect Alerts",
+      "phase": "monitoring",
+      "topic": "detection",
+      "body": "Guard Detect (Premium) monitors the whole organization for suspicious activity and sensitive data.\n\n- Assign the Organization admin or Guard Detect admin role to those who investigate.\n- Read the alert description and actor details, then work through the recommended investigation steps.\n- Use the actor activity sidebar and actor profile to compare devices, locations and sessions.\n- Consider suspending the actor early, since it is temporary and easily reversed.\n- Set an alert status, or create a Jira issue to hand off remediation.\n- Alerts stay for 180 days, so send them to a SIEM or chat tool for longer retention.",
+      "why": "Atlassian's guidance is to decide whether behavior is truly suspicious before remediating, and to record the outcome.",
+      "overlaps": [],
+      "related": [
+        "guard:review-audit-logs"
+      ],
+      "refs": [
+        {
+          "title": "Investigate and remediate an alert",
+          "publisher": "Atlassian",
+          "type": "Atlassian docs",
+          "url": "https://support.atlassian.com/security-and-access-policies/docs/investigate-and-remediate-an-alert"
+        },
+        {
+          "title": "What is Guard Detect?",
+          "publisher": "Atlassian",
+          "type": "Atlassian docs",
+          "url": "https://support.atlassian.com/security-and-access-policies/docs/what-is-guard-detect"
+        }
+      ]
+    },
+    {
+      "slug": "watch-expiries-and-admin-rights",
+      "title": "Track Key Expiry And Admin Rights",
+      "phase": "monitoring",
+      "topic": "hygiene",
+      "body": "Several Guard credentials expire and can silently break integrations.\n\n- Record the expiry date of each SCIM API key; new or regenerated keys expire after one year.\n- Review user API token expiry settings in each authentication policy, and expect expired tokens to fail.\n- Grant admin privileges only to people who need them.\n- Keep the fallback admin account and the administrator policy working by testing them occasionally.\n- Educate teams to use API tokens rather than passwords for REST API basic authentication.",
+      "why": "Expiry dates and admin sprawl are documented risks that are easy to miss without a recurring check.",
+      "overlaps": [],
+      "related": [
+        "guard:scim-provisioning-safely",
+        "guard:plan-token-and-session-rules"
+      ],
+      "refs": [
+        {
+          "title": "Configure user provisioning with an identity provider",
+          "publisher": "Atlassian",
+          "type": "Atlassian docs",
+          "url": "https://support.atlassian.com/provisioning-users/docs/configure-user-provisioning-with-an-identity-provider/"
+        },
+        {
+          "title": "Authentication policy settings for your organizations",
+          "publisher": "Atlassian",
+          "type": "Atlassian docs",
+          "url": "https://support.atlassian.com/security-and-access-policies/docs/authentication-policy-settings-for-your-organizations/"
+        },
+        {
+          "title": "How do I keep my organization secure?",
+          "publisher": "Atlassian",
+          "type": "Atlassian docs",
+          "url": "https://support.atlassian.com/security-and-access-policies/docs/how-to-keep-my-organization-secure/"
+        }
+      ]
+    },
+    {
+      "slug": "offboard-through-idp",
+      "title": "Offboard Users Through The IdP",
+      "phase": "closure",
+      "topic": "offboarding",
+      "body": "Leavers should be handled in the identity provider first so accounts are not recreated.\n\n- Deactivate provisioned users in the identity provider rather than in Atlassian Administration.\n- Deactivate when the person may return; the account is locked immediately and can be reactivated by an admin.\n- Delete only for permanent closure; the account is deactivated for 14 days and an organization admin can cancel within that window.\n- Remove the user from the identity provider before deleting, or the account is created again.\n- Deletion does not remove content; pages, issues and comments remain.",
+      "why": "Atlassian's deletion guidance warns that skipping the identity provider step lets the user log in again.",
+      "overlaps": [],
+      "related": [
+        "guard:scim-provisioning-safely"
+      ],
+      "refs": [
+        {
+          "title": "Delete a managed account",
+          "publisher": "Atlassian",
+          "type": "Atlassian docs",
+          "url": "https://support.atlassian.com/user-management/docs/delete-a-managed-account/"
+        },
+        {
+          "title": "Deactivate a managed account",
+          "publisher": "Atlassian",
+          "type": "Atlassian docs",
+          "url": "https://support.atlassian.com/user-management/docs/deactivate-a-managed-account/"
+        }
+      ]
+    },
+    {
+      "slug": "retire-policies-and-archive-evidence",
+      "title": "Retire Policies And Archive Evidence",
+      "phase": "closure",
+      "topic": "cleanup",
+      "body": "When a pilot ends, a policy is replaced or a Guard feature is retired, leave a clean record.\n\n- Export the audit log for the period before removing or changing policies, since only 180 days are available.\n- Send open Guard Detect alerts to a tracked Jira issue or final status before changing roles.\n- Move members out of temporary test policies and delete pilot policies that are no longer needed.\n- Record SCIM key rotations and policy decisions for the next admin.\n- Review how the rollout went and note which controls caused user support requests.",
+      "why": "Alerts and audit entries expire on fixed schedules, so handover evidence has to be saved before cleanup.",
+      "overlaps": [],
+      "related": [
+        "guard:review-audit-logs",
+        "guard:triage-detect-alerts"
+      ],
+      "refs": [
+        {
+          "title": "Export audit log",
+          "publisher": "Atlassian",
+          "type": "Atlassian docs",
+          "url": "https://support.atlassian.com/security-and-access-policies/docs/export-audit-logs/"
+        },
+        {
+          "title": "Investigate and remediate an alert",
+          "publisher": "Atlassian",
+          "type": "Atlassian docs",
+          "url": "https://support.atlassian.com/security-and-access-policies/docs/investigate-and-remediate-an-alert"
+        }
+      ]
+    }
+  ]
+}

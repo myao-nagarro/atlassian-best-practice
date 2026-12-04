@@ -1,6 +1,6 @@
 # Atlassian Best Practices
 
-Static mind-map site (no backend) for Jira, Jira Service Management, Assets (which depends on JSM) and Confluence best practices.
+Static mind-map site (no backend) of best practices for 11 Atlassian solutions: Jira, Jira Service Management, Confluence, Rovo, Assets (a moon of JSM), Guard, Statuspage, Jira Product Discovery, Loom, Trello and Jira Align. Only Jira, JSM and Confluence carry a Marketplace Apps satellite.
 
 **Flow:** solution → one of five phases (Initiation, Planning, Execution, Monitoring & Controlling, Closure) → best practice.
 Each node shows why it matters, the practice itself, related practices and sources.

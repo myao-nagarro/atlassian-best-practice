@@ -13,7 +13,7 @@
   const CONTACT = '<a href="https://www.linkedin.com/in/monanyao/" target="_blank" rel="noopener noreferrer">LinkedIn</a>' +
     ' · <a href="mailto:monan.yao01@nagarro.com">monan.yao01@nagarro.com</a>';
   const contactHtml = 'Monan Yao · ' + CONTACT + (UPDATED ? ' · Updated ' + fmtDate(UPDATED) : '');
-  $('#credit').innerHTML = '<span>' + contactHtml + '</span><span class="credit-tm">Jira, Jira Service Management, Assets and Confluence logos are trademarks of Atlassian. App names and logos belong to their vendors.</span>';
+  $('#credit').innerHTML = '<span>' + contactHtml + '</span><span class="credit-tm">Atlassian product names and logos are trademarks of Atlassian. App names and logos belong to their vendors.</span>';
 
   /* ---------- tiny markdown renderer (subset used by the guides) ---------- */
   const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -84,7 +84,11 @@
   /* ---------- graph + layout (world coordinates, y down) ----------
      Progressive disclosure: root -> solutions -> (select) phases -> (select) practices.
      A shared practice is ONE node; it is placed in the column of whichever solution is active. */
-  const SOL_POS = { jira: [-866, -500], jsm: [866, -500], confluence: [0, 1000], assets: [1700, 300], rovo: [-1700, 300] };
+  const SOL_POS = {
+    jira: [-2550, -1250], jsm: [-850, -1250], confluence: [850, -1250], rovo: [2550, -1250], assets: [-850, -2500],
+    trello: [-2550, 0], jpd: [-850, 0], loom: [850, 0], statuspage: [2550, 0],
+    guard: [-2550, 1250], align: [-850, 1250],
+  };
   const PH_X = 420, PH_GAP = 104;     // phases form one column to the right of the solution, listed top-down (Initiation first)
   const LEAF_DX = 330;                // practice column distance from the phase column
   const COL2_DX = 300;                // first column when a phase needs two (compact) columns
@@ -168,8 +172,8 @@
     if (n.kind === 'root') {
       el = mk('button', 'node node-root', '<img class="root-logo" src="img/atlassian.svg" alt="" width="56" height="56"><span class="node-title">Atlassian</span>');
     } else if (n.kind === 'solution') {
-      el = mk('button', 'node node-solution',
-        `<img class="node-logo" src="${esc(n.sol.logo)}" alt="" width="44" height="44"><span class="node-title">${esc(n.sol.name)}</span>`);
+      el = mk('button', 'node node-solution' + (n.sol.dependsOn ? ' is-moon' : ''),
+        `<img class="node-logo" src="${esc(n.sol.logo)}" alt="" width="44" height="44"><span class="node-title">${esc(n.sol.name)}</span><span class="node-label">${esc(n.sol.name)}</span>`);
       el.title = `${n.sol.name} — ${n.sol.subtitle}`;
       el.style.setProperty('--pk', diaOf(n.sol) / 200);
     } else if (n.kind === 'phase') {
@@ -235,16 +239,21 @@
      circles its planet. The layout was checked numerically so no two nodes overlap at any angle. */
   // planet size ~ sqrt(adoption weight); distance from the sun grows with the square root of years since the oldest launch (2002)
   const ROOT_S = 1.5;
-  const ORB = { f: 1.58, angle: { jira: 110.84, confluence: 261.61, jsm: 30.82, rovo: 167.22 }, moon: [384, 230], base: 390, k: 95, spin: 0.042, slow: 0.35, idleMs: 1200, travel: 1100 };
+  const ORB = { f: 1.52, angle: {}, moon: [237, 218], base: 390, k: 95, spin: 0.042, slow: 0.35, idleMs: 1200, travel: 1100 };
   // The orbit shape adapts to the page: wide pages get flatter, wider ellipses, tall pages near-circular ones, so the system fills the space.
   // Each preset (viewport aspect w/h) was found by numeric search: no two bodies ever overlap (gap >= 45 px) at any rotation angle.
   const PRESETS = [
-    { aspect: 3.25, f: 2.32, angle: [194.43, 31.24, 304.27, 128.86], moon: [307.22, 230.1] },
-    { aspect: 2.0, f: 1.93, angle: [191.16, 247.05, 55.82, 311.46], moon: [311.13, 230.08] },
-    { aspect: 1.44, f: 1.2, angle: [140.43, 1.06, 228.2, 122.45], moon: [269.67, 230.55] },
-    { aspect: 0.7, f: 0.93, angle: [217.17, 163.42, 110.91, 173.18], moon: [232.49, 309.5] },
+    { aspect: 3.25, f: 1.55, angle: { jira: 20.2, confluence: 171.2, jsm: 103.8, rovo: 40, guard: 149.4, statuspage: 265.3, jpd: 329.2, loom: 229.6, trello: 25.5, align: 242.4 }, moon: [450, 234] },
+    { aspect: 2.0, f: 1.55, angle: { jira: 20.2, confluence: 171.2, jsm: 103.8, rovo: 40, guard: 149.4, statuspage: 265.3, jpd: 329.2, loom: 229.6, trello: 25.5, align: 242.4 }, moon: [450, 234] },
+    { aspect: 1.44, f: 1.12, angle: { jira: 20.2, confluence: 171.2, jsm: 105.2, rovo: 40, guard: 149.4, statuspage: 265.3, jpd: 329.2, loom: 229.6, trello: 25.5, align: 242.4 }, moon: [350, 241] },
+    { aspect: 0.7, f: 0.91, angle: { jira: 210.1, confluence: 164.9, jsm: 318, rovo: 78, guard: 352, statuspage: 42.4, jpd: 20.4, loom: 221.7, trello: 21.7, align: 241 }, moon: [228, 269] },
   ];
-  const rhoOf = (sol) => ORB.base + ORB.k * Math.sqrt(Math.max(0, sol.launched - 2002));
+  // distance follows launch order (sqrt of years since 2002), but neighbouring orbits are kept at least LANE px apart so the rings stay readable
+  const LANE = 46, RHO = {};
+  SOLS.filter((x) => !x.dependsOn).sort((x, y) => x.launched - y.launched).forEach((x, i, all) => {
+    RHO[x.id] = Math.max(ORB.base + ORB.k * Math.sqrt(Math.max(0, x.launched - 2002)), i ? RHO[all[i - 1].id] + LANE : 0);
+  });
+  const rhoOf = (sol) => RHO[sol.id];
   const orb = { theta: 0, phi: 0.8, k: parseHash().sol ? 1 : 0, kt: 0, omega: 0, focus: null, last: 0, raf: 0, act: performance.now() };
   orb.kt = orb.k;
   const smooth = (t) => t * t * (3 - 2 * t);
@@ -280,20 +289,22 @@
     const p = PRESETS.reduce((b, c) => (Math.abs(Math.log(c.aspect / a)) < Math.abs(Math.log(b.aspect / a)) ? c : b));
     if (p === presetAt) return;
     presetAt = p; ORB.f = p.f; ORB.moon = p.moon;
-    ['jira', 'confluence', 'jsm', 'rovo'].forEach((id, i) => { ORB.angle[id] = p.angle[i]; });
+    Object.assign(ORB.angle, p.angle);
     computeExt();
   }
+  // hovering a planet highlights its own orbit, so the many faint rings stay legible
+  const hotRing = (sol, on) => { if (sol.ringEl) sol.ringEl.classList.toggle('is-hot', on); };
+  SOLS.forEach((sol) => { sol.node.el.addEventListener('pointerenter', () => hotRing(sol, true)); sol.node.el.addEventListener('pointerleave', () => hotRing(sol, false)); });
   function drawStartLinks() {
     const ring = (sol, node) => {
       const el = document.createElementNS(NS, 'ellipse');
       el.setAttribute('class', 'orbit-ring');
       links.appendChild(el);
       linkRecs.push({ ring: el, node, sol });
+      sol.ringEl = el;
     };
     SOLS.filter((s) => !s.dependsOn).forEach((s) => ring(s, null));
     SOLS.filter((s) => s.dependsOn).forEach((s) => ring(s, solById[s.dependsOn].node));
-    SOLS.filter((s) => !s.dependsOn).forEach((s) => drawLink(root, s.node, 'link-root', null));
-    SOLS.filter((s) => s.dependsOn).forEach((s) => drawLink(solById[s.dependsOn].node, s.node, 'link-dep', s.accent));
     updateLinks();
   }
   function updateLinks() {
@@ -579,7 +590,7 @@
       const used = kids.length ? `<p class="dep-note">Works together with ${kids.join(', ')}, which depends on it.</p>` : '';
       const lnk = (u, t) => (u ? `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)} ↗</a>` : esc(t));
       const facts = `<dl class="facts"><dt>Launched</dt><dd>${lnk(sol.launchSrc, sol.launchedLabel)}</dd><dt>Adoption</dt><dd>${lnk(sol.adoptionSrc, sol.adoption)}</dd></dl>`;
-      html = `<p class="eyebrow">Solution</p><h2 class="with-logo"><img src="${esc(sol.logo)}" alt="" width="36" height="36">${esc(sol.name)}</h2>` + facts + dep + used +
+      html = `<p class="eyebrow">Solution</p><h2 class="with-logo"><img src="${esc(sol.logo)}" alt="" width="36" height="36">${esc(sol.name)}</h2>` + (sol.tagline ? `<p class="tagline">${esc(sol.tagline)}</p>` : '') + facts + dep + used +
         `<div class="prose lead">${md(sol.intro)}</div>` +
         `<h3 class="section-label">Implementation phases</h3><ol class="phase-list">${groupsHtml}</ol>` +
         `<p class="legend"><span>⇄</span> shared with other solutions &nbsp; <span>i</span> reference</p>` +

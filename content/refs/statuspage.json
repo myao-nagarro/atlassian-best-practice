@@ -1,0 +1,421 @@
+{
+  "intro": "Statuspage is Atlassian's tool for telling customers and staff about outages and planned maintenance through a hosted status page, subscriber notifications and an API. It does not monitor services itself. A successful adoption gives you a page that reflects your real components, a rehearsed incident workflow with templates, and a clear owner for every update.",
+  "facts": {
+    "tagline": "Incident communication tool that keeps users informed in real time during service incidents",
+    "launched": 2013.5,
+    "launchedLabel": "2013 (founded; acquired by Atlassian July 2016)",
+    "launchSrc": "https://www.atlassian.com/blog/statuspage/atlassian-acquires-statuspage",
+    "adoption": "Atlassian states 'Trusted by thousands of companies' (product page, 2026); no exact figure published",
+    "adoptionSrc": "https://www.atlassian.com/software/statuspage",
+    "adoptionNumber": null
+  },
+  "solution": {
+    "refs": [
+      {
+        "title": "What is Statuspage?",
+        "publisher": "Atlassian",
+        "type": "Atlassian docs",
+        "url": "https://support.atlassian.com/statuspage/docs/what-is-statuspage/"
+      },
+      {
+        "title": "Read the Statuspage user guide",
+        "publisher": "Atlassian",
+        "type": "Atlassian docs",
+        "url": "https://support.atlassian.com/statuspage/docs/read-the-statuspage-user-guide/"
+      },
+      {
+        "title": "Create, manage, and communicate incidents",
+        "publisher": "Atlassian",
+        "type": "Atlassian docs",
+        "url": "https://support.atlassian.com/statuspage/docs/create-manage-and-communicate-incidents/"
+      },
+      {
+        "title": "Statuspage product overview",
+        "publisher": "Atlassian",
+        "type": "Atlassian docs",
+        "url": "https://www.atlassian.com/software/statuspage"
+      }
+    ]
+  },
+  "new": [
+    {
+      "slug": "choose-page-type",
+      "title": "Choose The Right Page Type",
+      "phase": "initiation",
+      "topic": "audience",
+      "body": "Decide who needs to see status before you build anything, because the page type controls who can view the page and subscribe.\n\n- Use a public page for anyone with an internet connection, such as external customers.\n- Use a private page when only people who can log in should see status, for example employees.\n- Use an audience-specific page to limit viewing and subscriptions to pre-specified users and groups, such as single-tenant customers or clusters.\n- Remember that audience-specific pages need a unique username and password per user.\n- Check plan requirements for the page type before committing.",
+      "why": "Page type is a structural choice that determines authentication and subscription behaviour, so settling it early avoids rebuilding the page later.",
+      "overlaps": [],
+      "related": [
+        "statuspage:secure-private-pages"
+      ],
+      "refs": [
+        {
+          "title": "What is Statuspage?",
+          "publisher": "Atlassian",
+          "type": "Atlassian docs",
+          "url": "https://support.atlassian.com/statuspage/docs/what-is-statuspage/"
+        },
+        {
+          "title": "What are audience-specific pages?",
+          "publisher": "Atlassian",
+          "type": "Atlassian docs",
+          "url": "https://support.atlassian.com/statuspage/docs/what-are-audience-specific-pages/"
+        }
+      ]
+    },
+    {
+      "slug": "introduce-to-team",
+      "title": "Introduce Statuspage To Your Team",
+      "phase": "initiation",
+      "topic": "adoption",
+      "body": "Incident response involves many roles, from DevOps to Customer Support, so announce the tool before the first incident.\n\n- Send an introduction email using Atlassian's template, adding why and how you are adopting it.\n- Position Statuspage as the single source of truth for incident communication.\n- Ask all staff to visit the page, click Subscribe and confirm the subscription.\n- Tell the incident response team to accept their invite and read the Getting Started guide.\n- Give people a reply address for access problems.",
+      "why": "Atlassian frames the tool as a way to let teams focus on fixing problems instead of coordinating across many channels, which only works if everyone knows it exists.",
+      "overlaps": [],
+      "related": [
+        "statuspage:run-launch-checklist"
+      ],
+      "refs": [
+        {
+          "title": "Introduce Statuspage to your team",
+          "publisher": "Atlassian",
+          "type": "Atlassian docs",
+          "url": "https://support.atlassian.com/statuspage/docs/introduce-statuspage-to-your-team/"
+        }
+      ]
+    },
+    {
+      "slug": "run-launch-checklist",
+      "title": "Work Through The Launch Checklist",
+      "phase": "initiation",
+      "topic": "launch",
+      "body": "Atlassian says most customers can launch a basic page in under 30 minutes, but the checklist covers more than components.\n\n- Create components with clear names and descriptions.\n- Brand the page and set up a custom domain.\n- Delete test incidents created during evaluation so customers are not confused by events that never happened.\n- Assign a page owner, give the right people management access and write an incident response plan.\n- Set up subscribers, then announce the page by email, in your app, footer or help center.",
+      "why": "The checklist ensures the page is credible and staffed on day one rather than discovered to be incomplete during a real outage.",
+      "overlaps": [],
+      "related": [
+        "statuspage:model-components",
+        "statuspage:create-incident-templates"
+      ],
+      "refs": [
+        {
+          "title": "Launch your status page",
+          "publisher": "Atlassian",
+          "type": "Atlassian docs",
+          "url": "https://support.atlassian.com/statuspage/docs/launch-your-status-page/"
+        }
+      ]
+    },
+    {
+      "slug": "model-components",
+      "title": "Model Components Users Depend On",
+      "phase": "planning",
+      "topic": "components",
+      "body": "Components are the parts of your service that users rely on, so design them around the user's view rather than your internal architecture.\n\n- Ask which product areas users depend on most, and include features with past outages or performance problems.\n- Use component groups for a second level of hierarchy.\n- Add short descriptions to complex components; they show on hover.\n- Pick from the five statuses: Operational, Partial outage, Degraded performance, Major outage, Under maintenance.\n- Consider third-party components, which update when the provider's page changes and can be overridden.",
+      "why": "Incidents and subscriptions are tied to components, so a clear component list determines how precise your updates and notifications can be.",
+      "overlaps": [],
+      "related": [
+        "statuspage:control-notifications"
+      ],
+      "refs": [
+        {
+          "title": "Show service status with components",
+          "publisher": "Atlassian",
+          "type": "Atlassian docs",
+          "url": "https://support.atlassian.com/statuspage/docs/show-service-status-with-components/"
+        }
+      ]
+    },
+    {
+      "slug": "create-incident-templates",
+      "title": "Prepare Incident Templates In Advance",
+      "phase": "planning",
+      "topic": "templates",
+      "body": "Writing wording during an outage costs time, so prepare templates for the incidents you expect.\n\n- Create templates under Incidents > Templates; each has a name and a message.\n- Base them on incidents you see often, such as a recurring email provider outage.\n- Apply a template from Create incident using Apply template, then adjust the details.\n- Write the first message to acknowledge the problem, summarize known impact and promise further updates.\n- Review templates after real incidents and refine them.",
+      "why": "Atlassian recommends templates so common scenarios are fast to publish and communication stays consistent.",
+      "overlaps": [],
+      "related": [
+        "statuspage:communicate-early-and-often"
+      ],
+      "refs": [
+        {
+          "title": "Create an incident template",
+          "publisher": "Atlassian",
+          "type": "Atlassian docs",
+          "url": "https://support.atlassian.com/statuspage/docs/create-an-incident-template/"
+        },
+        {
+          "title": "Incident communication tips",
+          "publisher": "Atlassian",
+          "type": "Atlassian docs",
+          "url": "https://support.atlassian.com/statuspage/docs/incident-communication-tips/"
+        }
+      ]
+    },
+    {
+      "slug": "assign-page-roles",
+      "title": "Assign Role-Based Page Permissions",
+      "phase": "planning",
+      "topic": "access",
+      "body": "Give people only the Statuspage permissions their job needs, where your plan supports role-based access control.\n\n- Confirm the page is on a Business, Corporate, Enterprise or Audience Specific plan.\n- Use the three per-page roles: Manage incidents, Manage maintenances and Configure page.\n- Remember that a user with page access but no roles is read-only.\n- Assign roles through avatar > Users > Edit permissions.\n- Note that users invited via admin.atlassian.com receive all page and role permissions by default.",
+      "why": "Separating who can post incidents from who can change page configuration reduces the chance of accidental changes during an incident.",
+      "overlaps": [],
+      "related": [
+        "statuspage:run-launch-checklist"
+      ],
+      "refs": [
+        {
+          "title": "Set up role based access control",
+          "publisher": "Atlassian",
+          "type": "Atlassian docs",
+          "url": "https://support.atlassian.com/statuspage/docs/set-up-role-based-access-control/"
+        }
+      ]
+    },
+    {
+      "slug": "automate-with-care",
+      "title": "Use A Hybrid Automation Approach",
+      "phase": "planning",
+      "topic": "automation",
+      "body": "Statuspage is a communication tool, not a monitoring tool, and Atlassian states it never recommends fully automating the page.\n\n- Keep incident messaging manual so a person adds context.\n- Automate selectively, for example component updates from monitors or publishing after an alert is acknowledged.\n- Choose supported integrations: Opsgenie, PagerDuty, VictorOps and xMatters can create incidents and update components.\n- Prefer an integration or the Manage API over email automation, which is less reliable.\n- Use third-party components for providers you depend on.",
+      "why": "Full automation can cause false positives and negatives, missing context and repeated flapping notifications.",
+      "overlaps": [],
+      "related": [
+        "statuspage:protect-api-keys"
+      ],
+      "refs": [
+        {
+          "title": "Know when to automate your status page",
+          "publisher": "Atlassian",
+          "type": "Atlassian docs",
+          "url": "https://support.atlassian.com/statuspage/docs/know-when-to-automate-your-status-page/"
+        }
+      ]
+    },
+    {
+      "slug": "secure-private-pages",
+      "title": "Secure Private And Audience Pages",
+      "phase": "planning",
+      "topic": "security",
+      "body": "If the page is not public, decide how viewers authenticate before inviting them.\n\n- Use SAML single sign-on for private pages, which Atlassian documents as a way to require login through your identity provider.\n- Consider IP allowlisting as an alternative; it is available for private pages on the Growth plan and higher.\n- Note that allowlisted viewers cannot use the API to get page information from other IP addresses.\n- Enter allowed IPs comma-separated; subnet slash notation is supported.\n- Remember audience-specific pages require unique credentials per user.",
+      "why": "Private status pages often describe internal or customer-specific impact, so access method is a security decision, not only a convenience.",
+      "overlaps": [],
+      "related": [
+        "statuspage:choose-page-type"
+      ],
+      "refs": [
+        {
+          "title": "Set up IP allowlisting authentication",
+          "publisher": "Atlassian",
+          "type": "Atlassian docs",
+          "url": "https://support.atlassian.com/statuspage/docs/set-up-ip-allowlisting-authentication/"
+        },
+        {
+          "title": "Require SAML for private pages",
+          "publisher": "Atlassian",
+          "type": "Atlassian docs",
+          "url": "https://support.atlassian.com/statuspage/docs/require-saml-for-private-pages/"
+        }
+      ]
+    },
+    {
+      "slug": "communicate-early-and-often",
+      "title": "Communicate Early, Often And Precisely",
+      "phase": "execution",
+      "topic": "incidents",
+      "body": "Atlassian's incident communication tips set the tone for every update you publish.\n\n- Acknowledge the problem quickly, summarize known impact and promise further updates.\n- Address security or data-loss concerns if you can.\n- Post updates roughly every 30 minutes, or at the pace the situation needs, until resolved.\n- Use plain, honest language about what happened and who is affected.\n- Keep email, social and status page messages aligned, and own the problem even if another provider caused it.",
+      "why": "Regular, consistent updates keep customers informed and reduce uncertainty while the cause is still being investigated.",
+      "overlaps": [],
+      "related": [
+        "statuspage:use-incident-lifecycle",
+        "statuspage:create-incident-templates"
+      ],
+      "refs": [
+        {
+          "title": "Incident communication tips",
+          "publisher": "Atlassian",
+          "type": "Atlassian docs",
+          "url": "https://support.atlassian.com/statuspage/docs/incident-communication-tips/"
+        }
+      ]
+    },
+    {
+      "slug": "use-incident-lifecycle",
+      "title": "Follow The Four Incident Statuses",
+      "phase": "execution",
+      "topic": "incidents",
+      "body": "Create an incident when you need to communicate downtime, and move it through the defined statuses as the situation changes.\n\n- Name the incident after the overall issue, for example DB connectivity issues.\n- Use Investigating when symptoms are seen and the cause is unknown.\n- Use Identified once the root cause is found and a fix is in progress, then Monitoring once a fix is applied.\n- Mark Resolved when the root cause is eliminated.\n- Select affected components so component status and incident updates stay in sync.",
+      "why": "Consistent status meanings tell subscribers how far along the response is, and linked components keep the page accurate.",
+      "overlaps": [],
+      "related": [
+        "statuspage:control-notifications",
+        "statuspage:communicate-early-and-often"
+      ],
+      "refs": [
+        {
+          "title": "Create an incident",
+          "publisher": "Atlassian",
+          "type": "Atlassian docs",
+          "url": "https://support.atlassian.com/statuspage/docs/create-an-incident/"
+        }
+      ]
+    },
+    {
+      "slug": "control-notifications",
+      "title": "Control Who Gets Notified",
+      "phase": "execution",
+      "topic": "notifications",
+      "body": "Know which events trigger which channel so you do not over-notify or silently skip someone.\n\n- Remember that only incidents notify subscribers; a component status change on its own does not email anyone.\n- Email is sent for every incident, maintenance and postmortem event.\n- SMS is limited: realtime incident created or resolved, and scheduled events created, in progress or resolved.\n- Webhook and Slack subscribers are triggered by every event, including component changes.\n- Use the notify choice on each incident or maintenance, which takes precedence over the table.",
+      "why": "The documented trigger table shows channels behave differently, so deliberate choices prevent surprises for subscribers.",
+      "overlaps": [],
+      "related": [
+        "statuspage:model-components"
+      ],
+      "refs": [
+        {
+          "title": "Notification event triggers",
+          "publisher": "Atlassian",
+          "type": "Atlassian docs",
+          "url": "https://support.atlassian.com/statuspage/docs/notification-event-triggers/"
+        },
+        {
+          "title": "Add and manage end user subscriptions",
+          "publisher": "Atlassian",
+          "type": "Atlassian docs",
+          "url": "https://support.atlassian.com/statuspage/docs/add-and-manage-end-user-subscriptions/"
+        }
+      ]
+    },
+    {
+      "slug": "schedule-maintenance-ahead",
+      "title": "Schedule Maintenance With Automation",
+      "phase": "execution",
+      "topic": "maintenance",
+      "body": "Use scheduled maintenance to warn customers about planned downtime instead of posting ad hoc incidents.\n\n- Set the start time, duration (which can span days) and affected components.\n- Notify subscribers when the maintenance is created if you want early warning; email and SMS subscribers get a reminder 60 minutes before start.\n- Let the status move automatically to in progress and completed, with optional notifications.\n- Optionally set components to Under maintenance at the start and back to Operational at the end.\n- Remember completed maintenances cannot be reopened.",
+      "why": "Automatic transitions and reminders keep the page accurate without someone updating it at the exact start and end times.",
+      "overlaps": [],
+      "related": [
+        "statuspage:control-notifications"
+      ],
+      "refs": [
+        {
+          "title": "Schedule maintenance",
+          "publisher": "Atlassian",
+          "type": "Atlassian docs",
+          "url": "https://support.atlassian.com/statuspage/docs/schedule-maintenance/"
+        }
+      ]
+    },
+    {
+      "slug": "show-system-metrics",
+      "title": "Publish System Metrics Reliably",
+      "phase": "monitoring",
+      "topic": "metrics",
+      "body": "System metrics show real performance data such as uptime or response time alongside incidents.\n\n- Send data via the Metrics API or add metrics from Pingdom, New Relic or Datadog.\n- Submit at least one data point every 5 minutes.\n- Expect points to snap to 30-second intervals; if several land close together, only the last is stored.\n- Backfill missing data up to 28 days in the past.\n- On audience-specific pages, control which users and groups see each metric.",
+      "why": "Atlassian presents metric transparency as a way to build customer trust and reduce inbound support requests, but gaps appear if data arrives late.",
+      "overlaps": [],
+      "related": [
+        "statuspage:review-subscribers"
+      ],
+      "refs": [
+        {
+          "title": "What are system metrics?",
+          "publisher": "Atlassian",
+          "type": "Atlassian docs",
+          "url": "https://support.atlassian.com/statuspage/docs/what-are-system-metrics/"
+        }
+      ]
+    },
+    {
+      "slug": "review-subscribers",
+      "title": "Review Subscriber Health Regularly",
+      "phase": "monitoring",
+      "topic": "subscribers",
+      "body": "A status page only helps if notifications reach the right people, so check the subscriber base periodically.\n\n- Review quarantined subscribers, whose emails failed with a permanent delivery error.\n- Check SMS supported countries before relying on text messages.\n- Export subscribers in JSON or CSV for audit or backup.\n- Use page analytics and subscriber counts to see how the page is performing.\n- Enable component subscriptions (Business plan or higher) so people only get the incidents they care about.",
+      "why": "Delivery failures and unmanaged subscriptions quietly reduce the value of incident notifications.",
+      "overlaps": [],
+      "related": [
+        "statuspage:control-notifications"
+      ],
+      "refs": [
+        {
+          "title": "Add and manage end user subscriptions",
+          "publisher": "Atlassian",
+          "type": "Atlassian docs",
+          "url": "https://support.atlassian.com/statuspage/docs/add-and-manage-end-user-subscriptions/"
+        },
+        {
+          "title": "Create an incident",
+          "publisher": "Atlassian",
+          "type": "Atlassian docs",
+          "url": "https://support.atlassian.com/statuspage/docs/create-an-incident/"
+        }
+      ]
+    },
+    {
+      "slug": "protect-api-keys",
+      "title": "Protect And Audit API Keys",
+      "phase": "monitoring",
+      "topic": "api",
+      "body": "Integrations use the Manage API, whose keys carry full read and write power, so treat them as secrets.\n\n- Keep keys server-side and out of client code; a leaked key can make any API call on the page.\n- Remember there is no read-only key and no account-wide key.\n- Use a server-side proxy for private or trial pages, since CORS is not allowed there.\n- Plan for the Manage API limit of 60 requests per minute.\n- Note that keys remain active after the creating user loses access, so review them when staff leave.",
+      "why": "Keys outlive the people who created them and cannot be scoped, so periodic review is the only control available.",
+      "overlaps": [],
+      "related": [
+        "statuspage:automate-with-care"
+      ],
+      "refs": [
+        {
+          "title": "What are the different APIs under Statuspage?",
+          "publisher": "Atlassian",
+          "type": "Atlassian docs",
+          "url": "https://support.atlassian.com/statuspage/docs/what-are-the-different-apis-under-statuspage/"
+        }
+      ]
+    },
+    {
+      "slug": "publish-postmortems",
+      "title": "Publish Postmortems After Major Incidents",
+      "phase": "closure",
+      "topic": "postmortem",
+      "body": "Close out significant incidents with a postmortem so customers see what went wrong and what changes.\n\n- Write it from the Incidents tab using Write postmortem; it is only available after the incident is resolved.\n- Include an apology, a demonstration that you understand what happened, and your remediation plan.\n- Decide based on product importance and severity; postmortems are especially worthwhile for major outages.\n- Use the autosaved draft to review before clicking Publish.\n- Use GitHub Flavored Markdown and custom CSS if you want to adjust styling.",
+      "why": "Atlassian recommends these three elements to rebuild trust and show that lessons lead to concrete fixes.",
+      "overlaps": [],
+      "related": [
+        "statuspage:use-incident-lifecycle"
+      ],
+      "refs": [
+        {
+          "title": "Create a postmortem",
+          "publisher": "Atlassian",
+          "type": "Atlassian docs",
+          "url": "https://support.atlassian.com/statuspage/docs/create-a-postmortem/"
+        }
+      ]
+    },
+    {
+      "slug": "retire-pages-safely",
+      "title": "Retire Pages And Clean Up Safely",
+      "phase": "closure",
+      "topic": "cleanup",
+      "body": "When a page is no longer needed, remove it deliberately because deletion is permanent.\n\n- Cancel the page's subscription first.\n- Delete from Your page > Delete page and confirm; deletion completes within 60 days and the page is suspended meanwhile.\n- Expect product admins to be emailed at the request and again 24 hours and 1 hour before processing.\n- Cancel the request within the 60 days if it was a mistake.\n- Use backfill when keeping a page, since backfilled past incidents do not notify subscribers.",
+      "why": "The documentation calls page deletion irrecoverable, so the suspension window and notices are the safety net.",
+      "overlaps": [],
+      "related": [
+        "statuspage:run-launch-checklist"
+      ],
+      "refs": [
+        {
+          "title": "Delete a page or organization",
+          "publisher": "Atlassian",
+          "type": "Atlassian docs",
+          "url": "https://support.atlassian.com/statuspage/docs/delete-a-page-or-organization/"
+        },
+        {
+          "title": "Backfill an incident",
+          "publisher": "Atlassian",
+          "type": "Atlassian docs",
+          "url": "https://support.atlassian.com/statuspage/docs/backfill-an-incident/"
+        }
+      ]
+    }
+  ]
+}

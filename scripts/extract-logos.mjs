@@ -7,7 +7,7 @@ import { fileURLToPath } from 'node:url';
 const base = process.argv[2];
 const out = join(dirname(fileURLToPath(import.meta.url)), '..', 'img');
 mkdirSync(out, { recursive: true });
-for (const [dir, name] of [['jira', 'jira'], ['jira-service-management', 'jsm'], ['confluence', 'confluence'], ['rovo', 'rovo']]) {
+for (const [dir, name] of [['jira', 'jira'], ['jira-service-management', 'jsm'], ['confluence', 'confluence'], ['rovo', 'rovo'], ['guard', 'guard'], ['statuspage', 'statuspage'], ['jira-product-discovery', 'jpd'], ['loom', 'loom'], ['trello', 'trello'], ['align', 'align']]) {
   const src = readFileSync(join(base, dir, 'icon.js'), 'utf8');
   const m = /var svg = ("(?:[^"\\]|\\.)*");/.exec(src);
   let svg = JSON.parse(m[1]);

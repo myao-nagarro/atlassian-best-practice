@@ -203,6 +203,7 @@ window.BP_DATA = {
    "accent": "#6f8fa8",
    "logo": "img/jira.svg",
    "dependsOn": null,
+   "tagline": "Plan, track and ship work for software and business teams",
    "launched": 2002,
    "launchedLabel": "2002",
    "launchSrc": "https://en.wikipedia.org/wiki/Jira_(software)",
@@ -431,6 +432,7 @@ window.BP_DATA = {
    "accent": "#7f9f8a",
    "logo": "img/jsm.svg",
    "dependsOn": null,
+   "tagline": "Service desk, incident and change management for IT and business teams",
    "launched": 2013.75,
    "launchedLabel": "Oct 2013 (as Jira Service Desk)",
    "launchSrc": "https://www.atlassian.com/blog/2013/10/introducing-jira-service-desk",
@@ -652,6 +654,7 @@ window.BP_DATA = {
    "accent": "#b49a7c",
    "logo": "img/confluence.svg",
    "dependsOn": null,
+   "tagline": "A connected workspace for team knowledge, documents and decisions",
    "launched": 2004.2,
    "launchedLabel": "Mar 2004",
    "launchSrc": "https://en.wikipedia.org/wiki/Confluence_(software)",
@@ -863,6 +866,7 @@ window.BP_DATA = {
    "accent": "#8a86b5",
    "logo": "img/rovo.svg",
    "dependsOn": null,
+   "tagline": "AI search, chat and agents across Atlassian and connected apps",
    "launched": 2024.77,
    "launchedLabel": "Oct 2024 (general availability)",
    "launchSrc": "https://techcrunch.com/2024/10/09/atlassians-rovo-ai-is-now-generally-available/",
@@ -911,6 +915,7 @@ window.BP_DATA = {
    "accent": "#a88a9c",
    "logo": "img/assets.svg",
    "dependsOn": "jsm",
+   "tagline": "Track assets and configuration items, and how they relate",
    "launched": 2021,
    "launchedLabel": "2021 (as Insight in Jira Service Management; Mindville acquired 2020)",
    "launchSrc": "https://www.atlassian.com/blog/company-news/atlassian-acquires-mindville",
@@ -942,6 +947,258 @@ window.BP_DATA = {
      "publisher": "PeopleCert",
      "type": "ITIL",
      "url": "https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil-4-practitioner-service-configuration-management-3800"
+    }
+   ],
+   "apps": []
+  },
+  {
+   "id": "guard",
+   "name": "Guard",
+   "subtitle": "Identity & security",
+   "accent": "#7d8d99",
+   "logo": "img/guard.svg",
+   "dependsOn": null,
+   "tagline": "Identity, access and data security controls for Atlassian cloud apps",
+   "launched": 2018.45,
+   "launchedLabel": "Jun 2018 (as Atlassian Access; renamed Atlassian Guard, announced May 2024)",
+   "launchSrc": "https://www.atlassian.com/blog/announcements/atlassian-access-company-wide-visibility-control-security",
+   "weight": 0.3,
+   "adoption": "Over 80% of enterprise cloud customers use Guard (Atlassian product page, undated; no user count published)",
+   "adoptionSrc": "https://www.atlassian.com/software/guard",
+   "intro": "Atlassian Guard is the identity, access and data security layer for Atlassian cloud apps. It was previously sold as Atlassian Access and now comes in Standard and Premium plans. A successful adoption means managed accounts sign in through your identity provider, policies are tested before enforcement, sensitive data has clear controls, and someone reviews audit logs and alerts on a schedule.",
+   "refs": [
+    {
+     "title": "Atlassian Guard product page",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://www.atlassian.com/software/guard"
+    },
+    {
+     "title": "Understand Atlassian Guard",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/security-and-access-policies/docs/understand-atlassian-guard/"
+    },
+    {
+     "title": "How do I keep my organization secure?",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/security-and-access-policies/docs/how-to-keep-my-organization-secure/"
+    },
+    {
+     "title": "An extra line of defense for your Atlassian cloud",
+     "publisher": "Atlassian",
+     "type": "Atlassian blog",
+     "url": "https://www.atlassian.com/blog/announcements/guard"
+    }
+   ],
+   "apps": []
+  },
+  {
+   "id": "statuspage",
+   "name": "Statuspage",
+   "subtitle": "Incident communication",
+   "accent": "#8fa59a",
+   "logo": "img/statuspage.svg",
+   "dependsOn": null,
+   "tagline": "Incident communication tool that keeps users informed in real time during service incidents",
+   "launched": 2013.5,
+   "launchedLabel": "2013 (founded; acquired by Atlassian July 2016)",
+   "launchSrc": "https://www.atlassian.com/blog/statuspage/atlassian-acquires-statuspage",
+   "weight": 0.22,
+   "adoption": "Atlassian states 'Trusted by thousands of companies' (product page, 2026); no exact figure published",
+   "adoptionSrc": "https://www.atlassian.com/software/statuspage",
+   "intro": "Statuspage is Atlassian's tool for telling customers and staff about outages and planned maintenance through a hosted status page, subscriber notifications and an API. It does not monitor services itself. A successful adoption gives you a page that reflects your real components, a rehearsed incident workflow with templates, and a clear owner for every update.",
+   "refs": [
+    {
+     "title": "What is Statuspage?",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/statuspage/docs/what-is-statuspage/"
+    },
+    {
+     "title": "Read the Statuspage user guide",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/statuspage/docs/read-the-statuspage-user-guide/"
+    },
+    {
+     "title": "Create, manage, and communicate incidents",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/statuspage/docs/create-manage-and-communicate-incidents/"
+    },
+    {
+     "title": "Statuspage product overview",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://www.atlassian.com/software/statuspage"
+    }
+   ],
+   "apps": []
+  },
+  {
+   "id": "jpd",
+   "name": "Jira Product Discovery",
+   "subtitle": "Product discovery & roadmaps",
+   "accent": "#a493b8",
+   "logo": "img/jpd.svg",
+   "dependsOn": null,
+   "tagline": "Capture ideas, attach evidence, prioritize and roadmap, then link to Jira delivery",
+   "launched": 2023.45,
+   "launchedLabel": "Open beta announced 2022; generally available June 2023 (GA announcement posted 8 June 2023)",
+   "launchSrc": "https://community.atlassian.com/t5/Jira-articles/Jira-Product-Discovery-is-now-generally-available-for-all/ba-p/2384206",
+   "weight": 0.22,
+   "adoption": "No general-availability customer count published; Atlassian cited thousands of customers (e.g. Canva, Cisco) during the beta (Unleash 2023)",
+   "adoptionSrc": "https://www.atlassian.com/blog/development/atlassian-unleash-2023-agile-devops-jira-product-highlights",
+   "intro": "Jira Product Discovery is Atlassian's tool for product teams to capture ideas, attach evidence to them, prioritize with scoring fields and views, and link ideas to Jira work items for delivery. A successful adoption gives product, engineering and stakeholders one shared backlog of ideas, a consistent scoring approach, and delivery progress visible from the idea itself.",
+   "refs": [
+    {
+     "title": "What is Jira Product Discovery?",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/jira-product-discovery/docs/what-is-jira-product-discovery/"
+    },
+    {
+     "title": "8 steps to get started with Jira Product Discovery",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://www.atlassian.com/software/jira/product-discovery/guides/getting-started/quick-start"
+    },
+    {
+     "title": "Jira Product Discovery documentation resources",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/jira-product-discovery/resources/"
+    }
+   ],
+   "apps": []
+  },
+  {
+   "id": "loom",
+   "name": "Loom",
+   "subtitle": "Async video",
+   "accent": "#b0899a",
+   "logo": "img/loom.svg",
+   "dependsOn": null,
+   "tagline": "Video messaging to communicate complex work with simple visual recordings",
+   "launched": 2016.45,
+   "launchedLabel": "Launched June 2016 (company founded around 2015); Atlassian acquisition announced 12 October 2023",
+   "launchSrc": "https://www.atlassian.com/blog/loom/loom-atlassian",
+   "weight": 0.3,
+   "adoption": "25+ million registered users and 200,000+ paid customers, as stated in Atlassian's acquisition announcement (October 2023); no newer figure found",
+   "adoptionSrc": "https://www.atlassian.com/blog/loom/loom-atlassian",
+   "intro": "Loom is Atlassian's asynchronous video messaging product: people record their screen and camera, share a link, and viewers react, comment and read transcripts. A successful adoption has clear admin ownership, deliberate privacy and retention defaults, identity controls tied to your directory, and video used inside the Jira, Confluence and Slack workflows where teams already work.",
+   "refs": [
+    {
+     "title": "Loom video messaging",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://www.atlassian.com/software/loom"
+    },
+    {
+     "title": "Understand workspaces, roles and permissions",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/loom/docs/understand-workspaces-roles-and-permissions/"
+    },
+    {
+     "title": "Workspace administration",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/loom/docs/workspace-administration/"
+    },
+    {
+     "title": "Loom customer integration with Atlassian FAQ",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/loom/docs/loom-customer-integration-with-atlassian-faq/"
+    }
+   ],
+   "apps": []
+  },
+  {
+   "id": "trello",
+   "name": "Trello",
+   "subtitle": "Visual boards",
+   "accent": "#7c9bb5",
+   "logo": "img/trello.svg",
+   "dependsOn": null,
+   "tagline": "Boards, lists and cards for organising and tracking work with a team",
+   "launched": 2011.7,
+   "launchedLabel": "Launched September 2011 at TechCrunch Disrupt by Fog Creek Software; acquisition by Atlassian announced January 2017",
+   "launchSrc": "https://trello.com/about",
+   "weight": 0.4,
+   "adoption": "Trello's Premium page states '+100 million users worldwide' (undated marketing figure); the last dated figure found was 19 million registered users at the January 2017 acquisition announcement",
+   "adoptionSrc": "https://trello.com/en-US/premium",
+   "intro": "Trello is Atlassian's board-based work tool: work is organised as cards on lists on boards, and boards live in Workspaces that carry membership, permissions, automation and paid features. A successful adoption has a small number of well-structured Workspaces, clear visibility and guest rules, a governed set of Power-Ups and automations, and a habit of closing out boards and offboarding people when work ends.",
+   "refs": [
+    {
+     "title": "About Us: Trello History",
+     "publisher": "Trello",
+     "type": "Vendor docs",
+     "url": "https://trello.com/about"
+    },
+    {
+     "title": "Trello 101: How to Use Trello Boards and Cards",
+     "publisher": "Trello",
+     "type": "Vendor docs",
+     "url": "https://trello.com/guide/trello-101"
+    },
+    {
+     "title": "Workspace admin capabilities",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/trello/docs/workspace-admin-capabilities"
+    },
+    {
+     "title": "Atlassian to Acquire Trello to Expand Teamwork Platform",
+     "publisher": "Atlassian",
+     "type": "Atlassian blog",
+     "url": "https://www.atlassian.com/company/news/press-releases/atlassian-to-acquire-trello-to-expand-teamwork-platform0"
+    }
+   ],
+   "apps": []
+  },
+  {
+   "id": "align",
+   "name": "Jira Align",
+   "subtitle": "Enterprise agility",
+   "accent": "#9a9a78",
+   "logo": "img/align.svg",
+   "dependsOn": null,
+   "tagline": "Enterprise execution layer linking strategy to team work for scaled agile organizations",
+   "launched": 2019.3,
+   "launchedLabel": "Atlassian closed its acquisition of AgileCraft in early April 2019 and announced the rebrand as Jira Align at Atlassian Summit 2019",
+   "launchSrc": "https://www.sec.gov/Archives/edgar/data/1650372/000165037219000008/teamq32019shareholderlet.htm",
+   "weight": 0.18,
+   "adoption": "Atlassian publishes no Jira Align customer or user count; its product page lists named customers only",
+   "adoptionSrc": "https://www.atlassian.com/software/jira/align",
+   "intro": "Jira Align is Atlassian's enterprise planning and delivery tool for scaled agile organizations. It links strategy, portfolio and program planning to the work teams track in Jira, and supports frameworks such as SAFe. A successful adoption has a stable Jira connection, clear roles, a regular PI planning rhythm, and program reporting that leaders use to decide what to commit to next.",
+   "refs": [
+    {
+     "title": "Jira Align product overview",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://www.atlassian.com/software/jira/align"
+    },
+    {
+     "title": "Jira Align support",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/jira-align/"
+    },
+    {
+     "title": "4 tools for agile program management",
+     "publisher": "Atlassian",
+     "type": "Atlassian blog",
+     "url": "https://www.atlassian.com/blog/jira-align/tools-for-agile-program-management"
+    },
+    {
+     "title": "Jira Align for Program Management",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://www.atlassian.com/software/jira-align/program-manager"
     }
    ],
    "apps": []
@@ -4466,6 +4723,2560 @@ window.BP_DATA = {
     "s-asset-model"
    ],
    "topic": "object-schema"
+  },
+  {
+   "id": "guard-map-cloud-landscape",
+   "kind": "step",
+   "title": "Map Your Cloud Landscape First",
+   "phase": "initiation",
+   "solutions": [
+    "guard"
+   ],
+   "body": "Before turning on any control, know which apps hold which data and who administers them.\n\n- List the Atlassian cloud apps your teams use and rate how sensitive the data in each is.\n- Create an organization and verify your corporate domain so accounts on that domain become managed.\n- Use units where you need collaboration boundaries or delegated administration.\n- If you do not use an organization or units, limit sensitive sites, apps or repositories to a restricted set of users.\n- Record which controls you need and which plan (Standard or Premium) each one requires.",
+   "why": "Atlassian's own security guidance starts with understanding your landscape, and several controls only apply to managed accounts or a specific plan.",
+   "refs": [
+    {
+     "title": "How do I keep my organization secure?",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/security-and-access-policies/docs/how-to-keep-my-organization-secure/"
+    }
+   ],
+   "related": [
+    "guard-choose-plan-by-control",
+    "guard-sso-with-fallback-admin"
+   ],
+   "topic": "scope"
+  },
+  {
+   "id": "guard-choose-plan-by-control",
+   "kind": "step",
+   "title": "Choose The Plan By Control",
+   "phase": "initiation",
+   "solutions": [
+    "guard"
+   ],
+   "body": "Guard features are split across Standard and Premium, so match your requirements to the plan before committing.\n\n- Standard covers SSO, user provisioning, API token management, authentication policies and data security controls.\n- Premium adds data classification, sensitive data detection, threat detection and extended audit logs.\n- Atlassian offers a 30-day trial under Atlassian Administration > Security, which can be used to validate fit.\n- Check individual control pages, because some (for example classification-level coverage) need Premium even when the base control is in Standard.\n- Note that IP allowlisting is tied to a Premium or Enterprise product plan, not to Guard.",
+   "why": "Documentation states plan requirements per feature, and buying the wrong tier is a common source of missing controls.",
+   "refs": [
+    {
+     "title": "Understand Atlassian Guard",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/security-and-access-policies/docs/understand-atlassian-guard/"
+    },
+    {
+     "title": "Prevent data export",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/security-and-access-policies/docs/prevent-data-export/"
+    },
+    {
+     "title": "Specify IP addresses for app access",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/security-and-access-policies/docs/specify-ip-addresses-for-product-access"
+    }
+   ],
+   "related": [
+    "guard-map-cloud-landscape",
+    "guard-plan-data-controls",
+    "guard-ip-allowlist-without-lockout"
+   ],
+   "topic": "licensing"
+  },
+  {
+   "id": "guard-design-policy-tiers",
+   "kind": "step",
+   "title": "Design Authentication Policy Tiers",
+   "phase": "planning",
+   "solutions": [
+    "guard"
+   ],
+   "body": "Plan separate authentication policies rather than one policy for everyone.\n\n- Every organization has a default policy; creating more than one needs Guard Standard, up to twenty policies.\n- Give bot and service accounts their own policy without password expiration and SSO.\n- Create stricter policies for people who access sensitive data.\n- Keep a separate policy for administrators so they can troubleshoot SSO or the identity provider integration.\n- Create a policy for users who are not in your identity provider and do not require SSO for them.",
+   "why": "Atlassian notes that enforcing SSO on users missing from the identity provider blocks their login, and that separate policies are how you avoid that.",
+   "refs": [
+    {
+     "title": "How do I keep my organization secure?",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/security-and-access-policies/docs/how-to-keep-my-organization-secure/"
+    },
+    {
+     "title": "Understand authentication policies",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/security-and-access-policies/docs/understand-authentication-policies/"
+    }
+   ],
+   "related": [
+    "guard-sso-with-fallback-admin",
+    "guard-pilot-before-enforcing",
+    "guard-plan-token-and-session-rules"
+   ],
+   "topic": "policies"
+  },
+  {
+   "id": "guard-plan-token-and-session-rules",
+   "kind": "step",
+   "title": "Decide Session And Token Rules",
+   "phase": "planning",
+   "solutions": [
+    "guard"
+   ],
+   "body": "Settle session and API token rules in advance so they can be applied per policy.\n\n- Choose idle session duration, and fixed session expiration (Guard Standard) where needed.\n- Mobile session length can be set from 7 to 365 days.\n- Decide whether members may create user API tokens; user tokens expire after one year by default, or 1 to 365 days if you set it.\n- Passkey sign-in is blocked for managed users by default; decide per policy whether to allow it.\n- Plan to warn members before resetting sessions, since they are logged out within about ten minutes.",
+   "why": "These settings are configured per authentication policy and can disrupt users and integrations if changed without notice.",
+   "refs": [
+    {
+     "title": "Authentication policy settings for your organizations",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/security-and-access-policies/docs/authentication-policy-settings-for-your-organizations/"
+    }
+   ],
+   "related": [
+    "guard-design-policy-tiers",
+    "guard-watch-expiries-and-admin-rights"
+   ],
+   "topic": "sessions"
+  },
+  {
+   "id": "guard-plan-data-controls",
+   "kind": "step",
+   "title": "Plan Data Security Controls",
+   "phase": "planning",
+   "solutions": [
+    "guard"
+   ],
+   "body": "Decide which data protections you need and where they should apply.\n\n- Data security policies can prevent data export, public links, anonymous access and attachment downloads.\n- They can also block Marketplace and custom app access and Atlassian MCP server access.\n- With Premium, create classification levels and rules, then tie controls to them (for example block exports for confidential content).\n- Note the documented limits: Marketplace and custom apps can still export content, and browser print or save is not blocked.\n- Use overrides for specific apps or spaces instead of broad exceptions.",
+   "why": "Knowing a control's documented limits up front keeps expectations realistic and avoids a false sense of coverage.",
+   "refs": [
+    {
+     "title": "How do I keep my organization secure?",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/security-and-access-policies/docs/how-to-keep-my-organization-secure/"
+    },
+    {
+     "title": "Prevent data export",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/security-and-access-policies/docs/prevent-data-export/"
+    }
+   ],
+   "related": [
+    "guard-roll-out-data-policies",
+    "guard-choose-plan-by-control"
+   ],
+   "topic": "data"
+  },
+  {
+   "id": "guard-sso-with-fallback-admin",
+   "kind": "step",
+   "title": "Configure SSO With Fallback Admin",
+   "phase": "execution",
+   "solutions": [
+    "guard"
+   ],
+   "body": "Set up SAML SSO carefully so a misconfiguration cannot lock out administrators.\n\n- Verify your domains and link them to an identity provider directory in your organization.\n- Before configuring SAML, create a backup Atlassian account with site admin and organization admin access on a domain you do not verify.\n- Create a test authentication policy and enable SSO only for it after setup is complete.\n- Test with separate test accounts in the identity provider.\n- Apply the configuration organization-wide only after testing succeeds.\n- Once SSO is on, manage 2SV and password rules in the identity provider.",
+   "why": "Atlassian's SSO guide describes the fallback account as the way to keep access if SAML is misconfigured.",
+   "refs": [
+    {
+     "title": "Configure SAML single sign-on for Okta",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/security-and-access-policies/docs/configure-saml-single-sign-on-with-okta/"
+    },
+    {
+     "title": "Authentication policy settings for your organizations",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/security-and-access-policies/docs/authentication-policy-settings-for-your-organizations/"
+    }
+   ],
+   "related": [
+    "guard-pilot-before-enforcing",
+    "guard-design-policy-tiers",
+    "guard-map-cloud-landscape",
+    "guard-scim-provisioning-safely"
+   ],
+   "topic": "sso"
+  },
+  {
+   "id": "guard-pilot-before-enforcing",
+   "kind": "step",
+   "title": "Pilot Policies On A Small Group",
+   "phase": "execution",
+   "solutions": [
+    "guard"
+   ],
+   "body": "Roll out SSO and two-step verification in stages.\n\n- Test SSO or two-step verification on a small group before going company-wide.\n- Use a separate policy for the pilot accounts so the rest of the organization is unaffected.\n- Turn on individual two-step verification for high-privilege accounts first.\n- Enforce two-step verification organization-wide (Guard Standard) once the pilot works.\n- Consider blocking logins through Google, Microsoft, Apple and Slack accounts in policies that are not SSO-managed.",
+   "why": "Atlassian recommends this sequence explicitly because enforcement errors block real users from signing in.",
+   "refs": [
+    {
+     "title": "How do I keep my organization secure?",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/security-and-access-policies/docs/how-to-keep-my-organization-secure/"
+    }
+   ],
+   "related": [
+    "guard-sso-with-fallback-admin",
+    "guard-design-policy-tiers"
+   ],
+   "topic": "rollout"
+  },
+  {
+   "id": "guard-scim-provisioning-safely",
+   "kind": "step",
+   "title": "Set Up SCIM Provisioning Safely",
+   "phase": "execution",
+   "solutions": [
+    "guard"
+   ],
+   "body": "Automate user and group lifecycle from your identity provider with SCIM 2.0.\n\n- You need the Organization admin role and Guard Standard, with domains verified and linked to the directory.\n- Use test accounts and groups for the first sync so existing users do not lose app access.\n- Copy the SCIM base URL and API key at setup; they are not shown again.\n- New or regenerated SCIM API keys expire after one year, so record the expiry date.\n- Grant synced groups access to apps through App access on the site.\n- Group sync works for Jira and Confluence only, not yet Bitbucket or Trello.",
+   "why": "The setup page warns about both the one-time key display and first-sync access loss, which are the usual causes of failed rollouts.",
+   "refs": [
+    {
+     "title": "Configure user provisioning with an identity provider",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/provisioning-users/docs/configure-user-provisioning-with-an-identity-provider/"
+    }
+   ],
+   "related": [
+    "guard-sso-with-fallback-admin",
+    "guard-offboard-through-idp",
+    "guard-watch-expiries-and-admin-rights"
+   ],
+   "topic": "provisioning"
+  },
+  {
+   "id": "guard-roll-out-data-policies",
+   "kind": "step",
+   "title": "Introduce Data Policies In Stages",
+   "phase": "execution",
+   "solutions": [
+    "guard"
+   ],
+   "body": "Treat information protection and data security policies as changes to be tuned, not switched on at once.\n\n- Build information protection policies (Premium) as drafts first; drafts are not enforced.\n- Define scope, choose detections such as credit card numbers or passwords, and decide between a violation for review or automatic redaction.\n- Run the policy in Monitored state so matches are logged without redaction, then tune it.\n- Move it to Active when it behaves as intended.\n- For export controls, test the results after adding overrides.",
+   "why": "Atlassian documents Draft and Monitored states precisely so admins can verify a policy before it changes user content.",
+   "refs": [
+    {
+     "title": "What is an information protection policy?",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/security-and-access-policies/docs/what-is-an-information-protection-policy/"
+    },
+    {
+     "title": "Prevent data export",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/security-and-access-policies/docs/prevent-data-export/"
+    }
+   ],
+   "related": [
+    "guard-plan-data-controls",
+    "guard-review-audit-logs"
+   ],
+   "topic": "data"
+  },
+  {
+   "id": "guard-ip-allowlist-without-lockout",
+   "kind": "step",
+   "title": "Activate IP Allowlists Without Lockout",
+   "phase": "execution",
+   "solutions": [
+    "guard"
+   ],
+   "body": "IP allowlists restrict where users can reach your apps from, so activate them with care.\n\n- You need organization admin rights and a Premium or Enterprise plan.\n- Find the setting under Security > Device security > IP allowlists.\n- Confirm the allowlist includes your own IP or location before activating, or you lose access to admin settings.\n- Include your full organization IP ranges if you use Rovo, to avoid locking users out.\n- Remember Connect apps, some Forge apps and OAuth 2.0 (3LO) apps are exempt.",
+   "why": "The documentation lists lockout and exemption cases that determine whether the allowlist behaves as admins expect.",
+   "refs": [
+    {
+     "title": "Specify IP addresses for app access",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/security-and-access-policies/docs/specify-ip-addresses-for-product-access"
+    }
+   ],
+   "related": [
+    "guard-choose-plan-by-control"
+   ],
+   "topic": "network"
+  },
+  {
+   "id": "guard-review-audit-logs",
+   "kind": "step",
+   "title": "Review And Archive Audit Logs",
+   "phase": "monitoring",
+   "solutions": [
+    "guard"
+   ],
+   "body": "Audit logs record admin activity and some user actions, but they are not kept indefinitely.\n\n- Review Jira and Confluence audit logs regularly for suspicious activity.\n- Exports cover the past 180 days and a CSV holds up to 10,000 activities.\n- Export on a schedule if you need longer history, since the download link expires after one day.\n- Use the organizations REST API or webhooks to send activities to other tools.\n- Periodically audit who has access to data and remove access that is not needed.",
+   "why": "Retention and export limits mean evidence is lost unless someone saves it deliberately.",
+   "refs": [
+    {
+     "title": "Export audit log",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/security-and-access-policies/docs/export-audit-logs/"
+    },
+    {
+     "title": "How do I keep my organization secure?",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/security-and-access-policies/docs/how-to-keep-my-organization-secure/"
+    }
+   ],
+   "related": [
+    "guard-triage-detect-alerts",
+    "guard-roll-out-data-policies",
+    "guard-retire-policies-and-archive-evidence"
+   ],
+   "topic": "audit"
+  },
+  {
+   "id": "guard-triage-detect-alerts",
+   "kind": "step",
+   "title": "Triage Guard Detect Alerts",
+   "phase": "monitoring",
+   "solutions": [
+    "guard"
+   ],
+   "body": "Guard Detect (Premium) monitors the whole organization for suspicious activity and sensitive data.\n\n- Assign the Organization admin or Guard Detect admin role to those who investigate.\n- Read the alert description and actor details, then work through the recommended investigation steps.\n- Use the actor activity sidebar and actor profile to compare devices, locations and sessions.\n- Consider suspending the actor early, since it is temporary and easily reversed.\n- Set an alert status, or create a Jira issue to hand off remediation.\n- Alerts stay for 180 days, so send them to a SIEM or chat tool for longer retention.",
+   "why": "Atlassian's guidance is to decide whether behavior is truly suspicious before remediating, and to record the outcome.",
+   "refs": [
+    {
+     "title": "Investigate and remediate an alert",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/security-and-access-policies/docs/investigate-and-remediate-an-alert"
+    },
+    {
+     "title": "What is Guard Detect?",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/security-and-access-policies/docs/what-is-guard-detect"
+    }
+   ],
+   "related": [
+    "guard-review-audit-logs",
+    "guard-retire-policies-and-archive-evidence"
+   ],
+   "topic": "detection"
+  },
+  {
+   "id": "guard-watch-expiries-and-admin-rights",
+   "kind": "step",
+   "title": "Track Key Expiry And Admin Rights",
+   "phase": "monitoring",
+   "solutions": [
+    "guard"
+   ],
+   "body": "Several Guard credentials expire and can silently break integrations.\n\n- Record the expiry date of each SCIM API key; new or regenerated keys expire after one year.\n- Review user API token expiry settings in each authentication policy, and expect expired tokens to fail.\n- Grant admin privileges only to people who need them.\n- Keep the fallback admin account and the administrator policy working by testing them occasionally.\n- Educate teams to use API tokens rather than passwords for REST API basic authentication.",
+   "why": "Expiry dates and admin sprawl are documented risks that are easy to miss without a recurring check.",
+   "refs": [
+    {
+     "title": "Configure user provisioning with an identity provider",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/provisioning-users/docs/configure-user-provisioning-with-an-identity-provider/"
+    },
+    {
+     "title": "Authentication policy settings for your organizations",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/security-and-access-policies/docs/authentication-policy-settings-for-your-organizations/"
+    },
+    {
+     "title": "How do I keep my organization secure?",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/security-and-access-policies/docs/how-to-keep-my-organization-secure/"
+    }
+   ],
+   "related": [
+    "guard-scim-provisioning-safely",
+    "guard-plan-token-and-session-rules"
+   ],
+   "topic": "hygiene"
+  },
+  {
+   "id": "guard-offboard-through-idp",
+   "kind": "step",
+   "title": "Offboard Users Through The IdP",
+   "phase": "closure",
+   "solutions": [
+    "guard"
+   ],
+   "body": "Leavers should be handled in the identity provider first so accounts are not recreated.\n\n- Deactivate provisioned users in the identity provider rather than in Atlassian Administration.\n- Deactivate when the person may return; the account is locked immediately and can be reactivated by an admin.\n- Delete only for permanent closure; the account is deactivated for 14 days and an organization admin can cancel within that window.\n- Remove the user from the identity provider before deleting, or the account is created again.\n- Deletion does not remove content; pages, issues and comments remain.",
+   "why": "Atlassian's deletion guidance warns that skipping the identity provider step lets the user log in again.",
+   "refs": [
+    {
+     "title": "Delete a managed account",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/user-management/docs/delete-a-managed-account/"
+    },
+    {
+     "title": "Deactivate a managed account",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/user-management/docs/deactivate-a-managed-account/"
+    }
+   ],
+   "related": [
+    "guard-scim-provisioning-safely"
+   ],
+   "topic": "offboarding"
+  },
+  {
+   "id": "guard-retire-policies-and-archive-evidence",
+   "kind": "step",
+   "title": "Retire Policies And Archive Evidence",
+   "phase": "closure",
+   "solutions": [
+    "guard"
+   ],
+   "body": "When a pilot ends, a policy is replaced or a Guard feature is retired, leave a clean record.\n\n- Export the audit log for the period before removing or changing policies, since only 180 days are available.\n- Send open Guard Detect alerts to a tracked Jira issue or final status before changing roles.\n- Move members out of temporary test policies and delete pilot policies that are no longer needed.\n- Record SCIM key rotations and policy decisions for the next admin.\n- Review how the rollout went and note which controls caused user support requests.",
+   "why": "Alerts and audit entries expire on fixed schedules, so handover evidence has to be saved before cleanup.",
+   "refs": [
+    {
+     "title": "Export audit log",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/security-and-access-policies/docs/export-audit-logs/"
+    },
+    {
+     "title": "Investigate and remediate an alert",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/security-and-access-policies/docs/investigate-and-remediate-an-alert"
+    }
+   ],
+   "related": [
+    "guard-review-audit-logs",
+    "guard-triage-detect-alerts"
+   ],
+   "topic": "cleanup"
+  },
+  {
+   "id": "statuspage-choose-page-type",
+   "kind": "step",
+   "title": "Choose The Right Page Type",
+   "phase": "initiation",
+   "solutions": [
+    "statuspage"
+   ],
+   "body": "Decide who needs to see status before you build anything, because the page type controls who can view the page and subscribe.\n\n- Use a public page for anyone with an internet connection, such as external customers.\n- Use a private page when only people who can log in should see status, for example employees.\n- Use an audience-specific page to limit viewing and subscriptions to pre-specified users and groups, such as single-tenant customers or clusters.\n- Remember that audience-specific pages need a unique username and password per user.\n- Check plan requirements for the page type before committing.",
+   "why": "Page type is a structural choice that determines authentication and subscription behaviour, so settling it early avoids rebuilding the page later.",
+   "refs": [
+    {
+     "title": "What is Statuspage?",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/statuspage/docs/what-is-statuspage/"
+    },
+    {
+     "title": "What are audience-specific pages?",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/statuspage/docs/what-are-audience-specific-pages/"
+    }
+   ],
+   "related": [
+    "statuspage-secure-private-pages"
+   ],
+   "topic": "audience"
+  },
+  {
+   "id": "statuspage-introduce-to-team",
+   "kind": "step",
+   "title": "Introduce Statuspage To Your Team",
+   "phase": "initiation",
+   "solutions": [
+    "statuspage"
+   ],
+   "body": "Incident response involves many roles, from DevOps to Customer Support, so announce the tool before the first incident.\n\n- Send an introduction email using Atlassian's template, adding why and how you are adopting it.\n- Position Statuspage as the single source of truth for incident communication.\n- Ask all staff to visit the page, click Subscribe and confirm the subscription.\n- Tell the incident response team to accept their invite and read the Getting Started guide.\n- Give people a reply address for access problems.",
+   "why": "Atlassian frames the tool as a way to let teams focus on fixing problems instead of coordinating across many channels, which only works if everyone knows it exists.",
+   "refs": [
+    {
+     "title": "Introduce Statuspage to your team",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/statuspage/docs/introduce-statuspage-to-your-team/"
+    }
+   ],
+   "related": [
+    "statuspage-run-launch-checklist"
+   ],
+   "topic": "adoption"
+  },
+  {
+   "id": "statuspage-run-launch-checklist",
+   "kind": "step",
+   "title": "Work Through The Launch Checklist",
+   "phase": "initiation",
+   "solutions": [
+    "statuspage"
+   ],
+   "body": "Atlassian says most customers can launch a basic page in under 30 minutes, but the checklist covers more than components.\n\n- Create components with clear names and descriptions.\n- Brand the page and set up a custom domain.\n- Delete test incidents created during evaluation so customers are not confused by events that never happened.\n- Assign a page owner, give the right people management access and write an incident response plan.\n- Set up subscribers, then announce the page by email, in your app, footer or help center.",
+   "why": "The checklist ensures the page is credible and staffed on day one rather than discovered to be incomplete during a real outage.",
+   "refs": [
+    {
+     "title": "Launch your status page",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/statuspage/docs/launch-your-status-page/"
+    }
+   ],
+   "related": [
+    "statuspage-model-components",
+    "statuspage-create-incident-templates",
+    "statuspage-introduce-to-team",
+    "statuspage-assign-page-roles",
+    "statuspage-retire-pages-safely"
+   ],
+   "topic": "launch"
+  },
+  {
+   "id": "statuspage-model-components",
+   "kind": "step",
+   "title": "Model Components Users Depend On",
+   "phase": "planning",
+   "solutions": [
+    "statuspage"
+   ],
+   "body": "Components are the parts of your service that users rely on, so design them around the user's view rather than your internal architecture.\n\n- Ask which product areas users depend on most, and include features with past outages or performance problems.\n- Use component groups for a second level of hierarchy.\n- Add short descriptions to complex components; they show on hover.\n- Pick from the five statuses: Operational, Partial outage, Degraded performance, Major outage, Under maintenance.\n- Consider third-party components, which update when the provider's page changes and can be overridden.",
+   "why": "Incidents and subscriptions are tied to components, so a clear component list determines how precise your updates and notifications can be.",
+   "refs": [
+    {
+     "title": "Show service status with components",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/statuspage/docs/show-service-status-with-components/"
+    }
+   ],
+   "related": [
+    "statuspage-control-notifications",
+    "statuspage-run-launch-checklist"
+   ],
+   "topic": "components"
+  },
+  {
+   "id": "statuspage-create-incident-templates",
+   "kind": "step",
+   "title": "Prepare Incident Templates In Advance",
+   "phase": "planning",
+   "solutions": [
+    "statuspage"
+   ],
+   "body": "Writing wording during an outage costs time, so prepare templates for the incidents you expect.\n\n- Create templates under Incidents > Templates; each has a name and a message.\n- Base them on incidents you see often, such as a recurring email provider outage.\n- Apply a template from Create incident using Apply template, then adjust the details.\n- Write the first message to acknowledge the problem, summarize known impact and promise further updates.\n- Review templates after real incidents and refine them.",
+   "why": "Atlassian recommends templates so common scenarios are fast to publish and communication stays consistent.",
+   "refs": [
+    {
+     "title": "Create an incident template",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/statuspage/docs/create-an-incident-template/"
+    },
+    {
+     "title": "Incident communication tips",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/statuspage/docs/incident-communication-tips/"
+    }
+   ],
+   "related": [
+    "statuspage-communicate-early-and-often",
+    "statuspage-run-launch-checklist"
+   ],
+   "topic": "templates"
+  },
+  {
+   "id": "statuspage-assign-page-roles",
+   "kind": "step",
+   "title": "Assign Role-Based Page Permissions",
+   "phase": "planning",
+   "solutions": [
+    "statuspage"
+   ],
+   "body": "Give people only the Statuspage permissions their job needs, where your plan supports role-based access control.\n\n- Confirm the page is on a Business, Corporate, Enterprise or Audience Specific plan.\n- Use the three per-page roles: Manage incidents, Manage maintenances and Configure page.\n- Remember that a user with page access but no roles is read-only.\n- Assign roles through avatar > Users > Edit permissions.\n- Note that users invited via admin.atlassian.com receive all page and role permissions by default.",
+   "why": "Separating who can post incidents from who can change page configuration reduces the chance of accidental changes during an incident.",
+   "refs": [
+    {
+     "title": "Set up role based access control",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/statuspage/docs/set-up-role-based-access-control/"
+    }
+   ],
+   "related": [
+    "statuspage-run-launch-checklist"
+   ],
+   "topic": "access"
+  },
+  {
+   "id": "statuspage-automate-with-care",
+   "kind": "step",
+   "title": "Use A Hybrid Automation Approach",
+   "phase": "planning",
+   "solutions": [
+    "statuspage"
+   ],
+   "body": "Statuspage is a communication tool, not a monitoring tool, and Atlassian states it never recommends fully automating the page.\n\n- Keep incident messaging manual so a person adds context.\n- Automate selectively, for example component updates from monitors or publishing after an alert is acknowledged.\n- Choose supported integrations: Opsgenie, PagerDuty, VictorOps and xMatters can create incidents and update components.\n- Prefer an integration or the Manage API over email automation, which is less reliable.\n- Use third-party components for providers you depend on.",
+   "why": "Full automation can cause false positives and negatives, missing context and repeated flapping notifications.",
+   "refs": [
+    {
+     "title": "Know when to automate your status page",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/statuspage/docs/know-when-to-automate-your-status-page/"
+    }
+   ],
+   "related": [
+    "statuspage-protect-api-keys"
+   ],
+   "topic": "automation"
+  },
+  {
+   "id": "statuspage-secure-private-pages",
+   "kind": "step",
+   "title": "Secure Private And Audience Pages",
+   "phase": "planning",
+   "solutions": [
+    "statuspage"
+   ],
+   "body": "If the page is not public, decide how viewers authenticate before inviting them.\n\n- Use SAML single sign-on for private pages, which Atlassian documents as a way to require login through your identity provider.\n- Consider IP allowlisting as an alternative; it is available for private pages on the Growth plan and higher.\n- Note that allowlisted viewers cannot use the API to get page information from other IP addresses.\n- Enter allowed IPs comma-separated; subnet slash notation is supported.\n- Remember audience-specific pages require unique credentials per user.",
+   "why": "Private status pages often describe internal or customer-specific impact, so access method is a security decision, not only a convenience.",
+   "refs": [
+    {
+     "title": "Set up IP allowlisting authentication",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/statuspage/docs/set-up-ip-allowlisting-authentication/"
+    },
+    {
+     "title": "Require SAML for private pages",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/statuspage/docs/require-saml-for-private-pages/"
+    }
+   ],
+   "related": [
+    "statuspage-choose-page-type"
+   ],
+   "topic": "security"
+  },
+  {
+   "id": "statuspage-communicate-early-and-often",
+   "kind": "step",
+   "title": "Communicate Early, Often And Precisely",
+   "phase": "execution",
+   "solutions": [
+    "statuspage"
+   ],
+   "body": "Atlassian's incident communication tips set the tone for every update you publish.\n\n- Acknowledge the problem quickly, summarize known impact and promise further updates.\n- Address security or data-loss concerns if you can.\n- Post updates roughly every 30 minutes, or at the pace the situation needs, until resolved.\n- Use plain, honest language about what happened and who is affected.\n- Keep email, social and status page messages aligned, and own the problem even if another provider caused it.",
+   "why": "Regular, consistent updates keep customers informed and reduce uncertainty while the cause is still being investigated.",
+   "refs": [
+    {
+     "title": "Incident communication tips",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/statuspage/docs/incident-communication-tips/"
+    }
+   ],
+   "related": [
+    "statuspage-use-incident-lifecycle",
+    "statuspage-create-incident-templates"
+   ],
+   "topic": "incidents"
+  },
+  {
+   "id": "statuspage-use-incident-lifecycle",
+   "kind": "step",
+   "title": "Follow The Four Incident Statuses",
+   "phase": "execution",
+   "solutions": [
+    "statuspage"
+   ],
+   "body": "Create an incident when you need to communicate downtime, and move it through the defined statuses as the situation changes.\n\n- Name the incident after the overall issue, for example DB connectivity issues.\n- Use Investigating when symptoms are seen and the cause is unknown.\n- Use Identified once the root cause is found and a fix is in progress, then Monitoring once a fix is applied.\n- Mark Resolved when the root cause is eliminated.\n- Select affected components so component status and incident updates stay in sync.",
+   "why": "Consistent status meanings tell subscribers how far along the response is, and linked components keep the page accurate.",
+   "refs": [
+    {
+     "title": "Create an incident",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/statuspage/docs/create-an-incident/"
+    }
+   ],
+   "related": [
+    "statuspage-control-notifications",
+    "statuspage-communicate-early-and-often",
+    "statuspage-publish-postmortems"
+   ],
+   "topic": "incidents"
+  },
+  {
+   "id": "statuspage-control-notifications",
+   "kind": "step",
+   "title": "Control Who Gets Notified",
+   "phase": "execution",
+   "solutions": [
+    "statuspage"
+   ],
+   "body": "Know which events trigger which channel so you do not over-notify or silently skip someone.\n\n- Remember that only incidents notify subscribers; a component status change on its own does not email anyone.\n- Email is sent for every incident, maintenance and postmortem event.\n- SMS is limited: realtime incident created or resolved, and scheduled events created, in progress or resolved.\n- Webhook and Slack subscribers are triggered by every event, including component changes.\n- Use the notify choice on each incident or maintenance, which takes precedence over the table.",
+   "why": "The documented trigger table shows channels behave differently, so deliberate choices prevent surprises for subscribers.",
+   "refs": [
+    {
+     "title": "Notification event triggers",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/statuspage/docs/notification-event-triggers/"
+    },
+    {
+     "title": "Add and manage end user subscriptions",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/statuspage/docs/add-and-manage-end-user-subscriptions/"
+    }
+   ],
+   "related": [
+    "statuspage-model-components",
+    "statuspage-use-incident-lifecycle",
+    "statuspage-schedule-maintenance-ahead",
+    "statuspage-review-subscribers"
+   ],
+   "topic": "notifications"
+  },
+  {
+   "id": "statuspage-schedule-maintenance-ahead",
+   "kind": "step",
+   "title": "Schedule Maintenance With Automation",
+   "phase": "execution",
+   "solutions": [
+    "statuspage"
+   ],
+   "body": "Use scheduled maintenance to warn customers about planned downtime instead of posting ad hoc incidents.\n\n- Set the start time, duration (which can span days) and affected components.\n- Notify subscribers when the maintenance is created if you want early warning; email and SMS subscribers get a reminder 60 minutes before start.\n- Let the status move automatically to in progress and completed, with optional notifications.\n- Optionally set components to Under maintenance at the start and back to Operational at the end.\n- Remember completed maintenances cannot be reopened.",
+   "why": "Automatic transitions and reminders keep the page accurate without someone updating it at the exact start and end times.",
+   "refs": [
+    {
+     "title": "Schedule maintenance",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/statuspage/docs/schedule-maintenance/"
+    }
+   ],
+   "related": [
+    "statuspage-control-notifications"
+   ],
+   "topic": "maintenance"
+  },
+  {
+   "id": "statuspage-show-system-metrics",
+   "kind": "step",
+   "title": "Publish System Metrics Reliably",
+   "phase": "monitoring",
+   "solutions": [
+    "statuspage"
+   ],
+   "body": "System metrics show real performance data such as uptime or response time alongside incidents.\n\n- Send data via the Metrics API or add metrics from Pingdom, New Relic or Datadog.\n- Submit at least one data point every 5 minutes.\n- Expect points to snap to 30-second intervals; if several land close together, only the last is stored.\n- Backfill missing data up to 28 days in the past.\n- On audience-specific pages, control which users and groups see each metric.",
+   "why": "Atlassian presents metric transparency as a way to build customer trust and reduce inbound support requests, but gaps appear if data arrives late.",
+   "refs": [
+    {
+     "title": "What are system metrics?",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/statuspage/docs/what-are-system-metrics/"
+    }
+   ],
+   "related": [
+    "statuspage-review-subscribers"
+   ],
+   "topic": "metrics"
+  },
+  {
+   "id": "statuspage-review-subscribers",
+   "kind": "step",
+   "title": "Review Subscriber Health Regularly",
+   "phase": "monitoring",
+   "solutions": [
+    "statuspage"
+   ],
+   "body": "A status page only helps if notifications reach the right people, so check the subscriber base periodically.\n\n- Review quarantined subscribers, whose emails failed with a permanent delivery error.\n- Check SMS supported countries before relying on text messages.\n- Export subscribers in JSON or CSV for audit or backup.\n- Use page analytics and subscriber counts to see how the page is performing.\n- Enable component subscriptions (Business plan or higher) so people only get the incidents they care about.",
+   "why": "Delivery failures and unmanaged subscriptions quietly reduce the value of incident notifications.",
+   "refs": [
+    {
+     "title": "Add and manage end user subscriptions",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/statuspage/docs/add-and-manage-end-user-subscriptions/"
+    },
+    {
+     "title": "Create an incident",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/statuspage/docs/create-an-incident/"
+    }
+   ],
+   "related": [
+    "statuspage-control-notifications",
+    "statuspage-show-system-metrics"
+   ],
+   "topic": "subscribers"
+  },
+  {
+   "id": "statuspage-protect-api-keys",
+   "kind": "step",
+   "title": "Protect And Audit API Keys",
+   "phase": "monitoring",
+   "solutions": [
+    "statuspage"
+   ],
+   "body": "Integrations use the Manage API, whose keys carry full read and write power, so treat them as secrets.\n\n- Keep keys server-side and out of client code; a leaked key can make any API call on the page.\n- Remember there is no read-only key and no account-wide key.\n- Use a server-side proxy for private or trial pages, since CORS is not allowed there.\n- Plan for the Manage API limit of 60 requests per minute.\n- Note that keys remain active after the creating user loses access, so review them when staff leave.",
+   "why": "Keys outlive the people who created them and cannot be scoped, so periodic review is the only control available.",
+   "refs": [
+    {
+     "title": "What are the different APIs under Statuspage?",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/statuspage/docs/what-are-the-different-apis-under-statuspage/"
+    }
+   ],
+   "related": [
+    "statuspage-automate-with-care"
+   ],
+   "topic": "api"
+  },
+  {
+   "id": "statuspage-publish-postmortems",
+   "kind": "step",
+   "title": "Publish Postmortems After Major Incidents",
+   "phase": "closure",
+   "solutions": [
+    "statuspage"
+   ],
+   "body": "Close out significant incidents with a postmortem so customers see what went wrong and what changes.\n\n- Write it from the Incidents tab using Write postmortem; it is only available after the incident is resolved.\n- Include an apology, a demonstration that you understand what happened, and your remediation plan.\n- Decide based on product importance and severity; postmortems are especially worthwhile for major outages.\n- Use the autosaved draft to review before clicking Publish.\n- Use GitHub Flavored Markdown and custom CSS if you want to adjust styling.",
+   "why": "Atlassian recommends these three elements to rebuild trust and show that lessons lead to concrete fixes.",
+   "refs": [
+    {
+     "title": "Create a postmortem",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/statuspage/docs/create-a-postmortem/"
+    }
+   ],
+   "related": [
+    "statuspage-use-incident-lifecycle"
+   ],
+   "topic": "postmortem"
+  },
+  {
+   "id": "statuspage-retire-pages-safely",
+   "kind": "step",
+   "title": "Retire Pages And Clean Up Safely",
+   "phase": "closure",
+   "solutions": [
+    "statuspage"
+   ],
+   "body": "When a page is no longer needed, remove it deliberately because deletion is permanent.\n\n- Cancel the page's subscription first.\n- Delete from Your page > Delete page and confirm; deletion completes within 60 days and the page is suspended meanwhile.\n- Expect product admins to be emailed at the request and again 24 hours and 1 hour before processing.\n- Cancel the request within the 60 days if it was a mistake.\n- Use backfill when keeping a page, since backfilled past incidents do not notify subscribers.",
+   "why": "The documentation calls page deletion irrecoverable, so the suspension window and notices are the safety net.",
+   "refs": [
+    {
+     "title": "Delete a page or organization",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/statuspage/docs/delete-a-page-or-organization/"
+    },
+    {
+     "title": "Backfill an incident",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/statuspage/docs/backfill-an-incident/"
+    }
+   ],
+   "related": [
+    "statuspage-run-launch-checklist"
+   ],
+   "topic": "cleanup"
+  },
+  {
+   "id": "jpd-start-from-discovery-template",
+   "kind": "step",
+   "title": "Start From the Discovery Template",
+   "phase": "initiation",
+   "solutions": [
+    "jpd"
+   ],
+   "body": "Atlassian's quick start guide begins with creating a space from the product discovery template rather than building one from scratch.\n\n- Create the space from the Projects menu and choose the Product discovery template.\n- Pick a clear space name and scope, such as one product area or one team.\n- Add a handful of real ideas first, then adjust fields and views to fit them.\n- Follow the guide's order: roles, ideas, fields, insights, prioritization, roadmap, then connecting to Jira.\n- Treat the first weeks as a pilot and refine before inviting a wider audience.",
+   "why": "The template and the guided order give a working baseline, so configuration decisions are made against real ideas instead of guesses.",
+   "refs": [
+    {
+     "title": "8 steps to get started with Jira Product Discovery",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://www.atlassian.com/software/jira/product-discovery/guides/getting-started/quick-start"
+    }
+   ],
+   "related": [
+    "jpd-assign-roles-deliberately"
+   ],
+   "topic": "setup"
+  },
+  {
+   "id": "jpd-assign-roles-deliberately",
+   "kind": "step",
+   "title": "Assign Roles and Access Deliberately",
+   "phase": "initiation",
+   "solutions": [
+    "jpd"
+   ],
+   "body": "Space roles decide who needs a license and who can change fields, workflows and views, so set them before ideas pile up.\n\n- Keep administrators and creators to the people who run discovery; both must be licensed users.\n- Use contributors for stakeholders: they are unlicensed and can add comments, insights, votes and reactions.\n- Allow contributors to create ideas only if you want that, via Space settings > Features > Create ideas.\n- Choose the space access level on purpose: open gives everyone on the site the creator role, limited gives the contributor role, private restricts to added people.\n- Use custom roles for extra permissions such as publishing views.",
+   "why": "Only admins can edit fields, workflows and types, and access defaults differ sharply between open, limited and private spaces.",
+   "refs": [
+    {
+     "title": "Manage space roles",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/jira-product-discovery/docs/manage-space-roles/"
+    }
+   ],
+   "related": [
+    "jpd-publish-views-with-care",
+    "jpd-start-from-discovery-template"
+   ],
+   "topic": "access"
+  },
+  {
+   "id": "jpd-define-idea-types",
+   "kind": "step",
+   "title": "Define Idea Types Before Scaling",
+   "phase": "initiation",
+   "solutions": [
+    "jpd"
+   ],
+   "body": "Ideas are the basic unit of a space, and custom types let you separate different kinds of discovery work.\n\n- Define types that match how your team talks, such as user problem, opportunity, bet or solution.\n- Add types under Space settings > Types and workflows; this needs the Administer space permission.\n- Give each type the fields that matter to it, such as goals, team or impact.\n- Each type can have its own workflow of statuses and transitions.\n- Connection fields between types are a Premium feature and carry no built-in hierarchy; build the visual hierarchy with filters and grouping.",
+   "why": "Atlassian describes types and their fields as the structure of a space, and changing them later affects every view built on them.",
+   "refs": [
+    {
+     "title": "Configure your type of ideas and their hierarchies",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/jira-product-discovery/docs/create-and-configure-idea-types/"
+    }
+   ],
+   "related": [
+    "jpd-build-scoring-from-fields",
+    "jpd-design-workflow-statuses"
+   ],
+   "topic": "ideas"
+  },
+  {
+   "id": "jpd-build-scoring-from-fields",
+   "kind": "step",
+   "title": "Build a Scoring Model From Fields",
+   "phase": "planning",
+   "solutions": [
+    "jpd"
+   ],
+   "body": "There are no dedicated impact or effort field types; you assemble scoring from standard fields and formulas.\n\n- Use Rating (1 to 5) or Slider (1 to 100) for impact, effort, confidence and risk.\n- Use a Number field for values such as reach in a RICE score.\n- Combine them in a Formula field, using Weighted Score, Roll-up or a custom expression.\n- Give Select and Multi-select options weights where a choice should carry a numeric value.\n- Document the meaning of each scale in the field description so scorers stay consistent.",
+   "why": "Scores are only comparable when everyone interprets the same fields the same way, and formulas keep the calculation visible and repeatable.",
+   "refs": [
+    {
+     "title": "Jira Product Discovery fields reference",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/jira-product-discovery/docs/jira-product-discovery-fields-reference/"
+    }
+   ],
+   "related": [
+    "jpd-compare-ideas-in-matrix-view",
+    "jpd-define-idea-types",
+    "jpd-use-global-fields-across-spaces",
+    "jpd-collect-insights-as-evidence"
+   ],
+   "topic": "prioritization"
+  },
+  {
+   "id": "jpd-use-global-fields-across-spaces",
+   "kind": "step",
+   "title": "Use Global Fields Across Spaces",
+   "phase": "planning",
+   "solutions": [
+    "jpd"
+   ],
+   "body": "When several spaces should score or categorize ideas the same way, a Jira admin can define a shared global field.\n\n- Create global fields from the Global fields page under Jira apps, then add them to chosen spaces.\n- Name, description and options stay identical in every space that uses the field.\n- Space admins can migrate existing values, but only between fields of the same type; formula fields cannot be migrated.\n- Vote fields cannot be global custom fields.\n- Contact affected space admins before deleting one: deletion removes the stored data in every space.",
+   "why": "A single definition keeps properties consistent across spaces and lets you update a field from one place.",
+   "refs": [
+    {
+     "title": "Create and manage global fields",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/jira-product-discovery/docs/create-and-manage-global-fields/"
+    }
+   ],
+   "related": [
+    "jpd-build-scoring-from-fields"
+   ],
+   "topic": "fields"
+  },
+  {
+   "id": "jpd-design-workflow-statuses",
+   "kind": "step",
+   "title": "Design a Simple Idea Workflow",
+   "phase": "planning",
+   "solutions": [
+    "jpd"
+   ],
+   "body": "A discovery workflow maps an idea from first capture to implementation using statuses, transitions and rules.\n\n- Edit it under Space settings > Workflow; you need creator permissions.\n- Keep statuses few and meaningful, then drag them into order in the diagram.\n- Transitions also become drop zones when cards move on the board view.\n- Use rules to restrict a transition or trigger an action; limits are 200 transitions per workflow and 10 rules per transition.\n- Save changes with Update workflow.",
+   "why": "Statuses drive board columns and filtering, so a small, agreed set keeps views readable and reviews short.",
+   "refs": [
+    {
+     "title": "Manage your discovery space workflows",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/jira-product-discovery/docs/manage-your-discovery-space-workflows/"
+    }
+   ],
+   "related": [
+    "jpd-define-idea-types"
+   ],
+   "topic": "workflow"
+  },
+  {
+   "id": "jpd-template-idea-descriptions",
+   "kind": "step",
+   "title": "Standardize Ideas With Description Templates",
+   "phase": "execution",
+   "solutions": [
+    "jpd"
+   ],
+   "body": "Description templates make ideas consistent so they can be compared and reviewed quickly.\n\n- Open an idea and select Templates under the description field.\n- Start from the predefined templates, such as hypothesis testing and problem definition.\n- Create your own with +Create a template, giving it a title, content and short description.\n- Use one template per idea type or stage so authors know what to fill in.\n- Atlassian links Team Playbook plays for each template as inspiration.",
+   "why": "Consistent descriptions reduce back-and-forth when ideas are reviewed and merged.",
+   "refs": [
+    {
+     "title": "Use templates for your idea description",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/jira-product-discovery/docs/use-templates-for-your-idea-description/"
+    }
+   ],
+   "related": [
+    "jpd-collect-insights-as-evidence"
+   ],
+   "topic": "ideas"
+  },
+  {
+   "id": "jpd-collect-insights-as-evidence",
+   "kind": "step",
+   "title": "Collect Insights as Evidence",
+   "phase": "execution",
+   "solutions": [
+    "jpd"
+   ],
+   "body": "Insights are pieces of user evidence that explain why an idea deserves priority.\n\n- Add insights from an idea's insights panel, the Chrome extension, or Slack and Teams.\n- Add a description, and a link to a Zendesk or Jira Service Management ticket or a Salesforce opportunity where relevant.\n- Rate each insight so its significance can be aggregated into a field.\n- Use labels to categorize, for example feedback from VIP customers.\n- Capture Confluence interview notes with the Chrome extension by selecting text and adding it to an idea.",
+   "why": "Ratings and linked data let prioritization rest on evidence rather than on who argued loudest.",
+   "refs": [
+    {
+     "title": "What are insights?",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/jira-product-discovery/docs/what-are-insights/"
+    },
+    {
+     "title": "Use Confluence with Jira Product Discovery",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/jira-product-discovery/docs/use-confluence-with-jira-product-discovery/"
+    }
+   ],
+   "related": [
+    "jpd-build-scoring-from-fields",
+    "jpd-template-idea-descriptions"
+   ],
+   "topic": "insights"
+  },
+  {
+   "id": "jpd-compare-ideas-in-matrix-view",
+   "kind": "step",
+   "title": "Compare Ideas in the Matrix View",
+   "phase": "execution",
+   "solutions": [
+    "jpd"
+   ],
+   "body": "The matrix view plots ideas against pairs of scores so trade-offs are visible at a glance.\n\n- Plot a pair such as effort level against business impact.\n- Look for ideas that score well on both axes.\n- Use it to narrow a large backlog to ideas that meet your criteria.\n- Keep a list view beside it for sorting, filtering and detail.\n- Use board and timeline views for roadmap conversations.",
+   "why": "Atlassian positions the matrix as a faster way to compare ideas than reading scores one idea at a time.",
+   "refs": [
+    {
+     "title": "Work with the matrix view",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/jira-product-discovery/docs/work-with-the-matrix-view/"
+    }
+   ],
+   "related": [
+    "jpd-build-scoring-from-fields"
+   ],
+   "topic": "views"
+  },
+  {
+   "id": "jpd-link-ideas-to-delivery",
+   "kind": "step",
+   "title": "Link Ideas to Jira Delivery Work",
+   "phase": "execution",
+   "solutions": [
+    "jpd"
+   ],
+   "body": "The Delivery tab connects an idea to Jira work items so discovery and delivery stay in sync.\n\n- Open the idea, choose the Delivery tab, then Create work item or Link a Jira work item.\n- Optionally embed the idea's description and fields into the new work item.\n- You need to be a creator or admin in Jira Product Discovery, with matching Jira permissions.\n- Linked items drive the Delivery progress bar, based on item counts or story points per status.\n- Cross-site Cloud links work; connecting Data Center is a Premium feature.",
+   "why": "Progress shown on the idea removes manual status reporting between product and engineering.",
+   "refs": [
+    {
+     "title": "Link an idea to a Jira work item",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/jira-product-discovery/docs/link-an-idea-to-a-jira-issue/"
+    }
+   ],
+   "related": [
+    "jpd-track-delivery-progress"
+   ],
+   "topic": "delivery"
+  },
+  {
+   "id": "jpd-publish-views-with-care",
+   "kind": "step",
+   "title": "Publish Views With Care",
+   "phase": "execution",
+   "solutions": [
+    "jpd"
+   ],
+   "body": "Published views let stakeholders without a license or space access see a view through a link.\n\n- A site admin must first enable published views under Jira apps > Jira Product Discovery > Access; it is off by default.\n- Space admins can publish; give other creators the Publish a view permission through a custom role.\n- Use Share > Publish to choose which fields and description to show, and check with Preview.\n- Unpublish from the same menu; a green globe marks published views.\n- Views sorted, filtered or grouped by fields such as votes, insights or custom formulas cannot be published.",
+   "why": "Sharing is off by default and can reach the internet, so it needs an explicit admin decision and a deliberate choice of visible fields.",
+   "refs": [
+    {
+     "title": "Publish views",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/jira-product-discovery/docs/share-project-views/"
+    }
+   ],
+   "related": [
+    "jpd-assign-roles-deliberately",
+    "jpd-curate-roadmaps-for-audiences"
+   ],
+   "topic": "sharing"
+  },
+  {
+   "id": "jpd-track-delivery-progress",
+   "kind": "step",
+   "title": "Track Delivery Progress on Ideas",
+   "phase": "monitoring",
+   "solutions": [
+    "jpd"
+   ],
+   "body": "Delivery fields show how far linked Jira work has progressed, directly in your discovery views.\n\n- Add the Delivery status and Delivery progress system fields to list or board views.\n- Choose between counting work items per status or using story points per status.\n- Configure autofill dates so idea dates come from linked work items or Atlassian projects.\n- Use the timeline view to review dates against what is actually moving.\n- Review these fields in a regular product and engineering sync.",
+   "why": "The progress fields are calculated from linked work items, so they stay current without separate reporting.",
+   "refs": [
+    {
+     "title": "Jira Product Discovery fields reference",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/jira-product-discovery/docs/jira-product-discovery-fields-reference/"
+    },
+    {
+     "title": "Manage your delivery tab",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/jira-product-discovery/docs/manage-your-delivery-tab/"
+    }
+   ],
+   "related": [
+    "jpd-link-ideas-to-delivery"
+   ],
+   "topic": "delivery"
+  },
+  {
+   "id": "jpd-curate-roadmaps-for-audiences",
+   "kind": "step",
+   "title": "Curate Roadmaps for Each Audience",
+   "phase": "monitoring",
+   "solutions": [
+    "jpd"
+   ],
+   "body": "A roadmap brings ideas from one or more spaces into a single view for tracking initiatives.\n\n- Create separate roadmap views for different audiences rather than one view for all.\n- Filter ideas at roadmap level to exclude what a given audience should not see.\n- Set roadmap permissions to control who can edit and who can view.\n- Embed a JPD view in a Confluence page by pasting its URL.\n- Review and refresh shared views on a fixed cadence.",
+   "why": "Atlassian's roadmap documentation covers views and permissions specifically so one set of ideas can serve several audiences.",
+   "refs": [
+    {
+     "title": "Create and manage roadmaps",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/jira-product-discovery/docs/create-and-manage-roadmaps/"
+    },
+    {
+     "title": "Use Confluence with Jira Product Discovery",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/jira-product-discovery/docs/use-confluence-with-jira-product-discovery/"
+    }
+   ],
+   "related": [
+    "jpd-publish-views-with-care"
+   ],
+   "topic": "roadmaps"
+  },
+  {
+   "id": "jpd-merge-duplicate-ideas",
+   "kind": "step",
+   "title": "Merge Duplicate Ideas Regularly",
+   "phase": "closure",
+   "solutions": [
+    "jpd"
+   ],
+   "body": "Merging combines similar or duplicate ideas into one target idea so evidence is not split.\n\n- In the list view, select the ideas and choose Merge, or use the Merge option in an idea's side panel.\n- Choose the target idea, the content to merge, and which description and values to keep.\n- Merged ideas can be restored from the target idea's merged from section if a merge was wrong.\n- Schedule a periodic backlog grooming pass for duplicates.",
+   "why": "A single idea with consolidated evidence gives a truer picture of demand than several thin duplicates.",
+   "refs": [
+    {
+     "title": "Merge ideas",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/jira-product-discovery/docs/merge-ideas/"
+    }
+   ],
+   "related": [
+    "jpd-archive-ideas-and-close-loop"
+   ],
+   "topic": "cleanup"
+  },
+  {
+   "id": "jpd-archive-ideas-and-close-loop",
+   "kind": "step",
+   "title": "Archive Finished Ideas, Close the Loop",
+   "phase": "closure",
+   "solutions": [
+    "jpd"
+   ],
+   "body": "Archiving removes ideas from the active backlog without deleting them, keeping views focused.\n\n- Select ideas in a view and click Archive on the floating bar.\n- Restore later via the space name menu > View archived ideas.\n- Before archiving, record the outcome in a comment so contributors who followed the idea can see it.\n- Update or unpublish shared views that still show the idea.\n- Run a retrospective on shipped ideas using the Solution retrospective resources Atlassian links from the template page.",
+   "why": "Archiving is reversible, so it is a safe way to keep the backlog current while preserving history.",
+   "refs": [
+    {
+     "title": "Archive and restore ideas",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/jira-product-discovery/docs/archive-and-restore-ideas/"
+    },
+    {
+     "title": "Use templates for your idea description",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/jira-product-discovery/docs/use-templates-for-your-idea-description/"
+    }
+   ],
+   "related": [
+    "jpd-merge-duplicate-ideas"
+   ],
+   "topic": "archive"
+  },
+  {
+   "id": "loom-assess-security-and-compliance-fit",
+   "kind": "step",
+   "title": "Assess Security and Compliance Fit",
+   "phase": "initiation",
+   "solutions": [
+    "loom"
+   ],
+   "body": "Before rolling Loom out, confirm it fits your organization's compliance and data location requirements.\n\n- Download the Loom SOC 2 report from the Atlassian Trust portal and have security review it.\n- Note that Loom's help center states it is not HIPAA compliant, so keep regulated content out of scope.\n- Check where raw video, audio and transcript content is stored if you have data residency needs.\n- Remember that the pinned region is set when a workspace is provisioned and cannot be changed later.\n- Record any exclusions in your acceptable-use guidance.",
+   "why": "Residency is fixed at provisioning and some content types are out of scope, so these checks are cheapest before any videos exist.",
+   "refs": [
+    {
+     "title": "Security and privacy common questions",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/loom/docs/security-and-privacy-common-questions/"
+    },
+    {
+     "title": "Understand Loom data residency",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/loom/docs/understand-loom-data-residency/"
+    },
+    {
+     "title": "Download the Loom SOC 2 report",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/loom/docs/download-the-loom-soc-2-report/"
+    }
+   ],
+   "related": [
+    "loom-set-default-video-privacy",
+    "loom-decide-loom-ai-scope"
+   ],
+   "topic": "security"
+  },
+  {
+   "id": "loom-plan-plans-roles-and-admins",
+   "kind": "step",
+   "title": "Plan Plans, Roles and Admins",
+   "phase": "initiation",
+   "solutions": [
+    "loom"
+   ],
+   "body": "Match plan and roles to the controls you need, and decide who administers the workspace.\n\n- Compare plans against role limits and the features you need, such as retention, downloads control and SSO.\n- Many controls are limited to Enterprise or Premium (Business+AI) and to Atlassian-managed workspaces.\n- Name at least two admins so one departure does not leave the workspace unmanaged.\n- If the workspace is integrated with Atlassian, expect user and billing management in Atlassian Administration.\n- Remember only admins can invite members, change roles and add integrations.",
+   "why": "Each workspace needs at least one admin, and Loom advises two; plan tier decides which governance features exist at all.",
+   "refs": [
+    {
+     "title": "Understand workspaces, roles and permissions",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/loom/docs/understand-workspaces-roles-and-permissions/"
+    },
+    {
+     "title": "Loom customer integration with Atlassian FAQ",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/loom/docs/loom-customer-integration-with-atlassian-faq/"
+    }
+   ],
+   "related": [
+    "loom-hand-over-admin-rights-before-departures"
+   ],
+   "topic": "roles"
+  },
+  {
+   "id": "loom-set-default-video-privacy",
+   "kind": "step",
+   "title": "Set Default Video Privacy Deliberately",
+   "phase": "planning",
+   "solutions": [
+    "loom"
+   ],
+   "body": "Loom videos have three privacy levels, and the workspace default decides what new videos start with.\n\n- Know the levels: Public, Open to workspace, and Restricted.\n- On Business and Enterprise, admins set the workspace default under Workspace settings, Security, Access & viewing.\n- The documented default is Public unless an admin changes it, so choose on purpose.\n- Defaults apply to new videos only; existing videos keep their setting.\n- Decide whether to enable Slack embeds, which show titles and previews to everyone a video is shared with in Slack.",
+   "why": "The default is public unless changed and does not retroactively fix existing videos, so it is best set before adoption grows.",
+   "refs": [
+    {
+     "title": "Use Loom's privacy settings",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/loom/docs/use-looms-privacy-settings/"
+    }
+   ],
+   "related": [
+    "loom-restrict-public-links-and-downloads",
+    "loom-assess-security-and-compliance-fit",
+    "loom-record-inside-jira-and-confluence",
+    "loom-connect-slack-workspace-first"
+   ],
+   "topic": "privacy"
+  },
+  {
+   "id": "loom-plan-sso-and-scim",
+   "kind": "step",
+   "title": "Plan SSO and Directory Sync",
+   "phase": "planning",
+   "solutions": [
+    "loom"
+   ],
+   "body": "Enterprise workspaces can tie membership to your identity provider.\n\n- Confirm the plan: SSO and provisioning need Enterprise; Business plans need Atlassian Guard bought separately.\n- Verify your domains first, by email or DNS TXT record; public domains such as Gmail cannot be used.\n- Test with Enforce SSO off, and check for existing members on outside domains, who will be blocked once SSO is enforced.\n- Onboard SCIM users with the default role first, then move them into role groups.\n- Choose the deprovisioning behavior, deactivate or delete, before go-live.",
+   "why": "Verified domains cannot currently be removed without Loom Support, and enforcement affects existing members, so sequencing matters.",
+   "refs": [
+    {
+     "title": "Configure SSO and Directory Sync (SCIM)",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/loom/docs/configure-sso-and-directory-sync-scim/"
+    }
+   ],
+   "related": [
+    "loom-deprovision-users-and-transfer-content"
+   ],
+   "topic": "identity"
+  },
+  {
+   "id": "loom-design-spaces-structure",
+   "kind": "step",
+   "title": "Design a Spaces Structure",
+   "phase": "planning",
+   "solutions": [
+    "loom"
+   ],
+   "body": "Spaces group videos by project, team or topic and are the unit later used for retention and cleanup.\n\n- Create spaces on a Business, Business+AI, Enterprise or Education plan, and pick open or closed privacy.\n- Name spaces by project or team so ownership is obvious.\n- Remember videos can sit in several spaces but a folder lives in only one.\n- Note that removing a video from a space does not delete it.\n- Enterprise admins can see all spaces and change privacy; only they can delete a space.",
+   "why": "Spaces carry per-space retention rules and archive options, so a clear structure makes governance later much simpler.",
+   "refs": [
+    {
+     "title": "Use spaces",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/loom/docs/use-spaces/"
+    },
+    {
+     "title": "Organize and control your content",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/loom/docs/organize-and-control-your-content/"
+    }
+   ],
+   "related": [
+    "loom-apply-data-retention-rules",
+    "loom-archive-and-delete-content-deliberately"
+   ],
+   "topic": "organization"
+  },
+  {
+   "id": "loom-decide-loom-ai-scope",
+   "kind": "step",
+   "title": "Decide Loom AI Scope",
+   "phase": "planning",
+   "solutions": [
+    "loom"
+   ],
+   "body": "Business+AI and Enterprise plans include Loom AI by default, so decide whether to keep it on.\n\n- Review what AI covers: titles, summaries, chapters, tasks, semantic search, AI workflows and AI comments.\n- Only workspace admins can turn it off.\n- For integrated workspaces, change access in Atlassian Administration under AI and Rovo; otherwise use the Loom AI tab in Workspace settings.\n- Note that edit by transcript, auto CTAs, filler word removal and silence removal stay on.\n- Check the help page again, as the admin location of AI settings was scheduled to move.",
+   "why": "AI is on by default for these plans, and the documented control sits in different places depending on integration status.",
+   "refs": [
+    {
+     "title": "Turn off Loom AI (Business + AI and Enterprise)",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/loom/docs/turn-off-loom-ai-business-ai-and-enterprise/"
+    }
+   ],
+   "related": [
+    "loom-assess-security-and-compliance-fit"
+   ],
+   "topic": "ai"
+  },
+  {
+   "id": "loom-record-inside-jira-and-confluence",
+   "kind": "step",
+   "title": "Record Inside Jira and Confluence",
+   "phase": "execution",
+   "solutions": [
+    "loom"
+   ],
+   "body": "Teams get most value when video lives next to the work item or page it explains.\n\n- In Jira Cloud, use Add attachment, then Record a Loom video, and paste the link into the issue or a comment.\n- In Confluence Cloud, record from Create, from a page using /loom, or insert an existing video by link.\n- Remember videos are stored in the Loom library and follow workspace defaults.\n- Viewers may need access under both the Loom privacy setting and the Jira or Confluence restrictions.\n- Describe in the title what a viewer will learn.",
+   "why": "Visibility depends on both Loom privacy and the host page's restrictions, so people must know a link is not automatically viewable.",
+   "refs": [
+    {
+     "title": "Use Loom in Jira Cloud",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/jira-software-cloud/docs/use-loom-in-jira-cloud/"
+    },
+    {
+     "title": "Use Loom in Confluence Cloud",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/confluence-cloud/docs/use-loom-in-confluence-cloud/"
+    }
+   ],
+   "related": [
+    "loom-set-default-video-privacy"
+   ],
+   "topic": "integration"
+  },
+  {
+   "id": "loom-connect-slack-workspace-first",
+   "kind": "step",
+   "title": "Connect Slack at Workspace Level",
+   "phase": "execution",
+   "solutions": [
+    "loom"
+   ],
+   "body": "Slack is where many Loom links are shared, so connect it in the right order.\n\n- A Loom admin connects the workspace under Settings, Workspace, Integrations; no Slack admin role is required.\n- Each user then connects their own account to receive notifications.\n- Connecting the workspace enables link unfurling but not notifications.\n- Keep Loom and Slack email addresses aligned to avoid recording into the wrong workspace.\n- Loom recommends connecting only one workspace for stability.\n- Admins can turn off private video thumbnails after connecting.",
+   "why": "Workspace and user connections are separate steps, and mismatched emails can send people into the wrong workspace.",
+   "refs": [
+    {
+     "title": "Use Loom's Slack integration",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/loom/docs/use-looms-slack-integration/"
+    },
+    {
+     "title": "Integrate Loom with other tools",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/loom/docs/integrate-loom-with-other-tools/"
+    }
+   ],
+   "related": [
+    "loom-set-default-video-privacy"
+   ],
+   "topic": "integration"
+  },
+  {
+   "id": "loom-restrict-public-links-and-downloads",
+   "kind": "step",
+   "title": "Restrict Public Links and Downloads",
+   "phase": "execution",
+   "solutions": [
+    "loom"
+   ],
+   "body": "Enterprise and Premium admins can tighten sharing for sensitive teams.\n\n- Use privacy restrictions to limit public link creation to exempted groups; with no exempted groups, nobody can create public links.\n- Set public link expiration, with a custom duration if needed; creators can override it on their own videos.\n- Disable downloads under Security, Access and viewing; this also blocks transcript downloads.\n- Note that sharing still works under your configured settings.\n- Remember changes affect new videos, and existing public videos stay public.",
+   "why": "These controls are plan-limited and not retroactive, so existing public videos need a separate review.",
+   "refs": [
+    {
+     "title": "Use Loom's privacy settings",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/loom/docs/use-looms-privacy-settings/"
+    },
+    {
+     "title": "Disable downloads for your workspace",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/loom/docs/disable-downloads-for-your-workspace-enterprise-only"
+    }
+   ],
+   "related": [
+    "loom-set-default-video-privacy",
+    "loom-review-activity-logs-and-insights",
+    "loom-audit-videos-with-admin-view"
+   ],
+   "topic": "privacy"
+  },
+  {
+   "id": "loom-review-activity-logs-and-insights",
+   "kind": "step",
+   "title": "Review Activity Logs and Insights",
+   "phase": "monitoring",
+   "solutions": [
+    "loom"
+   ],
+   "body": "Use the built-in reporting to see how Loom is used and what changed.\n\n- Export workspace activity logs as CSV from the Data tab, choosing a date range.\n- Logs record items such as logins and video deletions; they are available to admins on eligible plans.\n- Export Engagement Insights from the Data tab for views, reactions and completion data.\n- Use the Overview and Insights pages if on Premium or Enterprise.\n- Where you have Atlassian Guard, check Atlassian audit logs for Loom admin events.",
+   "why": "Activity logs give a record of workspace changes, and Engagement Insights show whether videos are actually being watched.",
+   "refs": [
+    {
+     "title": "Access your Workspace's activity logs",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/loom/docs/access-your-workspaces-activity-logs-enterprise-only/"
+    },
+    {
+     "title": "Access admin insights and overview",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/loom/docs/access-admin-insights/"
+    }
+   ],
+   "related": [
+    "loom-audit-videos-with-admin-view",
+    "loom-restrict-public-links-and-downloads"
+   ],
+   "topic": "auditing"
+  },
+  {
+   "id": "loom-audit-videos-with-admin-view",
+   "kind": "step",
+   "title": "Audit Videos with Admin View",
+   "phase": "monitoring",
+   "solutions": [
+    "loom"
+   ],
+   "body": "Enterprise admins can periodically review shared content rather than rely on creators alone.\n\n- Use the Global Admin Video View under Manage to see all workspace and public videos.\n- Change a video's owner or access level where policy requires it.\n- Note that admins do not gain access to private videos.\n- Check Slack embeds and public link settings after policy changes.\n- Revisit groups and exemptions when teams change.",
+   "why": "Restriction changes only affect new videos, so reviewing existing public content is the way to close gaps.",
+   "refs": [
+    {
+     "title": "Use Loom's privacy settings",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/loom/docs/use-looms-privacy-settings/"
+    }
+   ],
+   "related": [
+    "loom-restrict-public-links-and-downloads",
+    "loom-review-activity-logs-and-insights"
+   ],
+   "topic": "auditing"
+  },
+  {
+   "id": "loom-apply-data-retention-rules",
+   "kind": "step",
+   "title": "Apply Data Retention Rules",
+   "phase": "closure",
+   "solutions": [
+    "loom"
+   ],
+   "body": "Retention rules delete old content automatically, so set them with care.\n\n- Available on Enterprise and Premium (Business+AI), for Atlassian-managed workspaces only.\n- Set videos and screenshots separately from meeting recordings, under the Data tab.\n- Override per space, and set a space to keep forever to protect its content.\n- Periods count from creation date; the most restrictive rule applies to multi-space videos.\n- Deletion is permanent and includes transcripts, AI summaries and comments.\n- Content already past its period is deleted within 24 hours of enabling.",
+   "why": "Deletion is irreversible and starts quickly, so rules should be agreed with stakeholders and protected spaces set first.",
+   "refs": [
+    {
+     "title": "Configure data retention rules for your team",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/loom/docs/configure-data-retention-rules-for-your-team/"
+    }
+   ],
+   "related": [
+    "loom-design-spaces-structure",
+    "loom-archive-and-delete-content-deliberately"
+   ],
+   "topic": "retention"
+  },
+  {
+   "id": "loom-deprovision-users-and-transfer-content",
+   "kind": "step",
+   "title": "Deprovision Users and Transfer Content",
+   "phase": "closure",
+   "solutions": [
+    "loom"
+   ],
+   "body": "Offboarding should decide what happens to a leaver's videos before the account is removed.\n\n- Deactivate first; the default deprovisioning behavior keeps content tied to the deactivated account.\n- Permanently deleting a profile lets you keep or delete shared content; deleted content cannot be recovered.\n- On non-Enterprise plans only content in open spaces is kept; Enterprise transfers all content to an admin.\n- Use the Transferrable Content filter to preview what would move.\n- A transfer target must be an Admin or Creator.",
+   "why": "What is kept depends on plan and where content was shared, and content deleted with a member is gone permanently.",
+   "refs": [
+    {
+     "title": "Delete members in a Workspace",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/loom/docs/delete-members-in-a-workspace/"
+    },
+    {
+     "title": "Configure SSO and Directory Sync (SCIM)",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/loom/docs/configure-sso-and-directory-sync-scim/"
+    }
+   ],
+   "related": [
+    "loom-plan-sso-and-scim"
+   ],
+   "topic": "offboarding"
+  },
+  {
+   "id": "loom-hand-over-admin-rights-before-departures",
+   "kind": "step",
+   "title": "Hand Over Admin Rights Early",
+   "phase": "closure",
+   "solutions": [
+    "loom"
+   ],
+   "body": "Move admin duties before an admin leaves, not after.\n\n- Make another active user an admin while the current admin is still reachable.\n- Do not permanently delete a former admin until you understand what happens to their content.\n- If an admin has already left, IT can recreate the email address to regain access, or Loom Support can verify ownership.\n- A new admin without a paid seat results in prorated charges.\n- As a last resort, create a new workspace and move content with the content transfer guide.",
+   "why": "Loom's help center treats recreating the former admin's email as the primary recovery route, which is avoidable with early handover.",
+   "refs": [
+    {
+     "title": "Transfer Loom workspace admin rights",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/loom/docs/transfer-loom-workspace-admin-rights/"
+    }
+   ],
+   "related": [
+    "loom-plan-plans-roles-and-admins"
+   ],
+   "topic": "handover"
+  },
+  {
+   "id": "loom-archive-and-delete-content-deliberately",
+   "kind": "step",
+   "title": "Archive and Delete Content Deliberately",
+   "phase": "closure",
+   "solutions": [
+    "loom"
+   ],
+   "body": "Archiving and deleting behave differently, so choose per case.\n\n- Archive videos or spaces to hide them without purging; they can be restored.\n- Any space member can archive a space; only Enterprise admins can delete one.\n- Deleting a space cannot be undone, though its videos remain accessible.\n- Manual video deletion is immediate and permanent, and Loom Support cannot recover it.\n- Use bulk update to move, archive or delete several videos at once.",
+   "why": "Archive is reversible while deletion is not, so default to archiving unless content must be destroyed.",
+   "refs": [
+    {
+     "title": "Understand permanent video deletion",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/loom/docs/understand-permanent-video-deletion/"
+    },
+    {
+     "title": "Archive or delete a space",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/loom/docs/archive-or-delete-a-space/"
+    },
+    {
+     "title": "Bulk update videos",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/loom/docs/bulk-update-videos/"
+    }
+   ],
+   "related": [
+    "loom-apply-data-retention-rules",
+    "loom-design-spaces-structure"
+   ],
+   "topic": "archiving"
+  },
+  {
+   "id": "trello-design-workspace-structure",
+   "kind": "step",
+   "title": "Design Workspace And Board Structure",
+   "phase": "initiation",
+   "solutions": [
+    "trello"
+   ],
+   "body": "Decide how work maps to Workspaces, boards and lists before inviting anyone.\n\n- Use a board for a large project, team or workflow, as Trello's own guide describes it.\n- Use lists as the stages of a workflow, with cards moving from start to finish, or as a place to keep ideas and reference information.\n- Keep one Workspace per team or department so membership and admin rights stay easy to reason about.\n- Name boards and lists consistently so people can find them with search.\n- Write the conventions down on a pinned card or a short team page.",
+   "why": "Trello lets you create any number of lists and boards, so structure comes from agreed conventions rather than from the tool. Agreeing them first avoids reorganising boards later.",
+   "refs": [
+    {
+     "title": "Trello 101: How to Use Trello Boards and Cards",
+     "publisher": "Trello",
+     "type": "Vendor docs",
+     "url": "https://trello.com/guide/trello-101"
+    }
+   ],
+   "related": [
+    "trello-set-visibility-defaults",
+    "trello-map-workflow-to-lists"
+   ],
+   "topic": "structure"
+  },
+  {
+   "id": "trello-set-visibility-defaults",
+   "kind": "step",
+   "title": "Set Visibility And Admin Defaults Early",
+   "phase": "initiation",
+   "solutions": [
+    "trello"
+   ],
+   "body": "Decide who can see and create what before boards multiply.\n\n- Know the admin model: on free Workspaces all members are admins by default, while on Standard and Premium admin rights become admin-only.\n- On Enterprise, use the Enterprise dashboard to set visibility, board creation and invitation restrictions across all Workspaces.\n- Atlassian suggests letting Workspace admins decide visibility within simple guidelines, with Organization as the default and Private for sensitive work.\n- Restrict public board creation and deletion to Nobody unless a documented exception exists.\n- Nominate at least two admins per Workspace.",
+   "why": "Trello's own admin guidance recommends keeping visibility rules simple and restricting public boards so collaboration stays open without exposing information.",
+   "refs": [
+    {
+     "title": "Workspace admin capabilities",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/trello/docs/workspace-admin-capabilities"
+    },
+    {
+     "title": "Trello admin tips",
+     "publisher": "Atlassian",
+     "type": "Atlassian blog",
+     "url": "https://www.atlassian.com/blog/trello/trello-admin-tips"
+    },
+    {
+     "title": "Enterprise-wide permissions",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/trello/docs/enterprise-wide-permissions"
+    }
+   ],
+   "related": [
+    "trello-configure-board-permissions",
+    "trello-govern-power-ups",
+    "trello-design-workspace-structure"
+   ],
+   "topic": "security"
+  },
+  {
+   "id": "trello-configure-board-permissions",
+   "kind": "step",
+   "title": "Configure Board Permissions Deliberately",
+   "phase": "planning",
+   "solutions": [
+    "trello"
+   ],
+   "body": "Set board-level permissions to match how the team works, rather than accepting every default.\n\n- Choose commenting: Disabled, Members (the default), Members and Observers, Workspace members or Any Trello user (public boards only).\n- Choose whether all members or only admins can add and remove members; only board admins can remove users.\n- Use Observers for read-only access where the Workspace has Premium.\n- Turn on Workspace editing only if any Workspace member should be able to join without an invitation.\n- Remember that Workspace admins of paid Workspaces also hold board admin rights.",
+   "why": "Board admins control visibility, commenting and membership, so deciding these settings up front keeps access predictable as the board grows.",
+   "refs": [
+    {
+     "title": "Change permissions on a board",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/trello/docs/changing-permissions-on-a-board"
+    },
+    {
+     "title": "Configure board permissions",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/trello/docs/configure-board-permissions/"
+    }
+   ],
+   "related": [
+    "trello-set-visibility-defaults",
+    "trello-plan-guest-access"
+   ],
+   "topic": "permissions"
+  },
+  {
+   "id": "trello-plan-guest-access",
+   "kind": "step",
+   "title": "Plan Guest Access And Collaborator Limits",
+   "phase": "planning",
+   "solutions": [
+    "trello"
+   ],
+   "body": "Decide how outsiders and extra collaborators are handled before invitations start.\n\n- A guest is a board member who is not a member of the board's Workspace and sees only the boards they were invited to.\n- Guests see every card on a board; you cannot hide specific cards from them.\n- Single-board guests are not billable, but multi-board guests on Standard or Premium boards use a seat.\n- Workspace admins can restrict invitations to Workspace members only, which blocks guest sharing.\n- Free Workspaces are limited to 10 collaborators, and guests count toward that limit.",
+   "why": "Guest rules affect both confidentiality and licensing, and the documentation shows both change depending on plan and number of boards.",
+   "refs": [
+    {
+     "title": "What is a Workspace guest?",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/trello/docs/board-guests/"
+    },
+    {
+     "title": "Manage Workspace members and boards",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/trello/docs/manage-workspace-members-and-boards/"
+    }
+   ],
+   "related": [
+    "trello-configure-board-permissions",
+    "trello-audit-members-and-guests"
+   ],
+   "topic": "guests"
+  },
+  {
+   "id": "trello-govern-power-ups",
+   "kind": "step",
+   "title": "Govern Power-Ups With An Allowlist",
+   "phase": "planning",
+   "solutions": [
+    "trello"
+   ],
+   "body": "On Enterprise, decide which Power-Ups are approved before teams adopt them.\n\n- Power-Up administration is off by default, so any Enterprise member can add any Power-Up to any board.\n- Turn it on from the Power-Ups tab of the Enterprise dashboard; Power-Ups already in use stay allowed, others are blocked immediately.\n- Allow or block Power-Ups one at a time, or in bulk with checkboxes and Change Permissions.\n- While it is on, admins can see which Power-Ups are used and on how many boards.\n- Review the list when teams request new Power-Ups.",
+   "why": "Without administration, admins have neither control nor visibility of Power-Ups in use, which Atlassian's guidance treats as a security and data-sharing concern.",
+   "refs": [
+    {
+     "title": "Enterprise Power-Up administration",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/trello/docs/enterprise-power-up-administration"
+    },
+    {
+     "title": "Trello admin tips",
+     "publisher": "Atlassian",
+     "type": "Atlassian blog",
+     "url": "https://www.atlassian.com/blog/trello/trello-admin-tips"
+    }
+   ],
+   "related": [
+    "trello-set-visibility-defaults"
+   ],
+   "topic": "power-ups"
+  },
+  {
+   "id": "trello-build-board-and-card-templates",
+   "kind": "step",
+   "title": "Build Reusable Board And Card Templates",
+   "phase": "planning",
+   "solutions": [
+    "trello"
+   ],
+   "body": "Turn proven setups into templates so new work starts consistently.\n\n- Board admins can use Make template from the board menu; add an About this template description, as it is the only panel visitors see.\n- Template visibility can be Private, Workspace visible, Company visible (Enterprise) or Public; anyone who can view it can create a board from it.\n- For cards, add description, Custom Fields and checklists, then choose what copies: title, description and Custom Fields copy by default, other items can be toggled.\n- Keep an intake template at the top of the relevant list.",
+   "why": "Templates copy the exact content of a working board or card, which removes repeated set-up and keeps checklists and fields consistent between teams.",
+   "refs": [
+    {
+     "title": "Turn your board into a template",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/trello/docs/creating-template-boards/"
+    },
+    {
+     "title": "Trello card templates",
+     "publisher": "Atlassian",
+     "type": "Atlassian blog",
+     "url": "https://www.atlassian.com/blog/trello/trello-card-templates"
+    }
+   ],
+   "related": [
+    "trello-map-workflow-to-lists"
+   ],
+   "topic": "templates"
+  },
+  {
+   "id": "trello-map-workflow-to-lists",
+   "kind": "step",
+   "title": "Map Your Workflow To Lists",
+   "phase": "execution",
+   "solutions": [
+    "trello"
+   ],
+   "body": "Make the board a visible picture of how work actually flows.\n\n- Create one list per workflow stage and move cards between lists to show progress.\n- Open a card to add detail such as description and due dates, and keep one card per unit of work.\n- Paste a line-separated list into a new card field to create several cards at once.\n- Use the board menu to manage permissions, search cards, Power-Ups, automations and the activity feed.\n- Keep reference information in a separate list rather than mixing it with active work.",
+   "why": "Trello's guide frames lists as workflow stages and cards as the units that move through them, so a clear mapping is what makes status readable at a glance.",
+   "refs": [
+    {
+     "title": "Trello 101: How to Use Trello Boards and Cards",
+     "publisher": "Trello",
+     "type": "Vendor docs",
+     "url": "https://trello.com/guide/trello-101"
+    }
+   ],
+   "related": [
+    "trello-automate-with-butler",
+    "trello-plan-with-timeline-view",
+    "trello-design-workspace-structure",
+    "trello-build-board-and-card-templates"
+   ],
+   "topic": "workflow"
+  },
+  {
+   "id": "trello-automate-with-butler",
+   "kind": "step",
+   "title": "Automate Repetitive Steps With Butler",
+   "phase": "execution",
+   "solutions": [
+    "trello"
+   ],
+   "body": "Use built-in automation for routine card handling.\n\n- Pick the type that fits: rule, card button, board button, scheduled or due date automation.\n- Start from suggested automations or the list automation builder.\n- Atlassian examples: mark the due date complete when a card moves to Done, sort a list by priority, assign members in turn when a card enters Up Next.\n- Each automation supports up to 20 actions; add a second with the same trigger for more.\n- Use tags and copy to build a library you can reuse on other boards.",
+   "why": "Automation is available in all Workspaces and removes manual card housekeeping, but quotas differ by plan, so start small and check limits.",
+   "refs": [
+    {
+     "title": "Automation overview",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/trello/docs/butler-overview"
+    },
+    {
+     "title": "Create and manage automations",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/trello/docs/creating-and-managing-butler-commands/"
+    },
+    {
+     "title": "Five easy Butler rules",
+     "publisher": "Atlassian",
+     "type": "Atlassian blog",
+     "url": "https://www.atlassian.com/blog/trello/five-easy-butler-rules"
+    }
+   ],
+   "related": [
+    "trello-review-automation-logs",
+    "trello-map-workflow-to-lists"
+   ],
+   "topic": "automation"
+  },
+  {
+   "id": "trello-plan-with-timeline-view",
+   "kind": "step",
+   "title": "Plan Schedules With Timeline And Calendar",
+   "phase": "execution",
+   "solutions": [
+    "trello"
+   ],
+   "body": "Give dated work a time-based view without leaving the board.\n\n- Enable Timeline from the view switcher; it needs a Premium or Enterprise board and is not available on mobile.\n- Add start and end dates on a card, or stretch a card across the timeline.\n- Group cards by list, member, label or none to check workload.\n- Switch granularity between day, week, month, quarter and year.\n- Use Calendar view to see due dates and drag cards to change them.\n- Remember only board members can see the board's views.",
+   "why": "Timeline is described as showing how work fits together over time so plans can be adjusted to meet deadlines.",
+   "refs": [
+    {
+     "title": "Timeline view",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/trello/docs/timeline-view/"
+    },
+    {
+     "title": "Trello views",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/trello/docs/trello-views"
+    }
+   ],
+   "related": [
+    "trello-map-workflow-to-lists",
+    "trello-track-across-boards"
+   ],
+   "topic": "views"
+  },
+  {
+   "id": "trello-track-across-boards",
+   "kind": "step",
+   "title": "Track Progress Across Boards With Views",
+   "phase": "monitoring",
+   "solutions": [
+    "trello"
+   ],
+   "body": "Use cross-board views to see status without opening every board.\n\n- Create Workspace views in Table or Calendar format; they require a Premium or Enterprise Workspace.\n- Choose which boards to include, then filter or group by label, list or member.\n- Set each view to Private or Workspace visible so it matches its audience.\n- Use the Dashboard view on a single board for statistics and graphs of its cards.\n- Save frequent searches and use the page of all cards you are a member of for personal checks.",
+   "why": "Workspace views collect cards from many boards in one place and save filter changes automatically, which suits regular status reviews.",
+   "refs": [
+    {
+     "title": "Workspace views",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/trello/docs/workspace-views"
+    },
+    {
+     "title": "Trello views",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/trello/docs/trello-views"
+    }
+   ],
+   "related": [
+    "trello-plan-with-timeline-view"
+   ],
+   "topic": "views"
+  },
+  {
+   "id": "trello-review-automation-logs",
+   "kind": "step",
+   "title": "Review Automation Logs And Limits",
+   "phase": "monitoring",
+   "solutions": [
+    "trello"
+   ],
+   "body": "Check that automations still do what you intended.\n\n- Open the log (lightbulb icon) on an automation to see when it triggered and whether it hit errors.\n- Disable an automation per board while you investigate, then re-enable it.\n- Test scheduled automations with Run now instead of waiting for the schedule.\n- Check the quotas page before adding many scheduled or rule-based automations, since each trigger counts as a run.\n- Be aware due date automations trigger at midnight in your device's time zone unless a time is set.",
+   "why": "Paid Workspaces have higher quotas, and logs are the documented way to see whether automations fire correctly or fail.",
+   "refs": [
+    {
+     "title": "Create and manage automations",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/trello/docs/creating-and-managing-butler-commands/"
+    },
+    {
+     "title": "Automation overview",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/trello/docs/butler-overview"
+    }
+   ],
+   "related": [
+    "trello-automate-with-butler"
+   ],
+   "topic": "automation"
+  },
+  {
+   "id": "trello-audit-members-and-guests",
+   "kind": "step",
+   "title": "Audit Members, Guests And Seats Regularly",
+   "phase": "monitoring",
+   "solutions": [
+    "trello"
+   ],
+   "body": "Review who has access on a fixed schedule.\n\n- Check the Workspace members page for people who no longer need access.\n- Review guests: they see every card on the boards they are invited to, and multi-board guests on paid Workspaces use a seat.\n- Look at the Enterprise dashboard for licensed seats and admin status.\n- Users who have not logged in for 90 days are considered inactive.\n- Confirm board admins and Workspace admins are still the right people.",
+   "why": "Access and licence use drift as people change roles, and the documentation ties both guests and inactive users to seat and visibility questions.",
+   "refs": [
+    {
+     "title": "What is a Workspace guest?",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/trello/docs/board-guests/"
+    },
+    {
+     "title": "Trello admin tips",
+     "publisher": "Atlassian",
+     "type": "Atlassian blog",
+     "url": "https://www.atlassian.com/blog/trello/trello-admin-tips"
+    },
+    {
+     "title": "Configure board permissions",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/trello/docs/configure-board-permissions/"
+    }
+   ],
+   "related": [
+    "trello-plan-guest-access",
+    "trello-offboard-members-cleanly"
+   ],
+   "topic": "access"
+  },
+  {
+   "id": "trello-archive-cards-and-close-boards",
+   "kind": "step",
+   "title": "Archive Cards And Close Finished Boards",
+   "phase": "closure",
+   "solutions": [
+    "trello"
+   ],
+   "body": "Close out finished work in reversible steps before deleting anything.\n\n- Archive completed cards from the card back; archived cards remain archived indefinitely and can be restored from Archived items.\n- Delete only when sure: a card must be archived first, and deleted cards cannot be restored.\n- Close a finished board from the board menu; it is hidden and cannot be edited but not deleted, and can be reopened.\n- Only board admins and Premium Workspace admins can close a board.\n- Deleting a Workspace closes its boards rather than deleting them, and cannot be undone.",
+   "why": "Archiving and closing keep history available while removing clutter, and the documentation separates these from permanent deletion.",
+   "refs": [
+    {
+     "title": "Archive or delete a card",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/trello/docs/archiving-and-deleting-cards"
+    },
+    {
+     "title": "Close a board",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/trello/docs/closing-a-board/"
+    },
+    {
+     "title": "Delete a Workspace",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/trello/docs/deleting-a-workspace"
+    }
+   ],
+   "related": [
+    "trello-offboard-members-cleanly",
+    "trello-run-retrospective-board"
+   ],
+   "topic": "archiving"
+  },
+  {
+   "id": "trello-offboard-members-cleanly",
+   "kind": "step",
+   "title": "Offboard Members And Admins Cleanly",
+   "phase": "closure",
+   "solutions": [
+    "trello"
+   ],
+   "body": "Handle leavers deliberately so work and licences stay in order.\n\n- Only Workspace admins can remove members; removing someone takes them off every board and card in the Workspace.\n- On paid Workspaces, deactivating keeps a user assigned to their cards and boards without using a licence.\n- Reassign or review their cards before removal if history matters.\n- A person must be a Workspace member to be made admin, and a sole admin must promote someone else before leaving.\n- For guests, remove them from every board they were added to.",
+   "why": "Remove and deactivate have different effects on cards and licences, so choosing the right one avoids lost assignments and unused seats.",
+   "refs": [
+    {
+     "title": "Remove a member from a Workspace",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/trello/docs/removing-people-from-a-workspace"
+    },
+    {
+     "title": "What is a deactivated user?",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/trello/docs/what-is-a-deactivated-user"
+    },
+    {
+     "title": "What is a Workspace guest?",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/trello/docs/board-guests/"
+    }
+   ],
+   "related": [
+    "trello-audit-members-and-guests",
+    "trello-archive-cards-and-close-boards"
+   ],
+   "topic": "offboarding"
+  },
+  {
+   "id": "trello-run-retrospective-board",
+   "kind": "step",
+   "title": "Run A Retrospective On A Board",
+   "phase": "closure",
+   "solutions": [
+    "trello"
+   ],
+   "body": "Capture what the team learned before archiving the project board.\n\n- Start from a published retrospective template, such as the Sprint Retrospective template from the Trello engineering team.\n- Have members add cards and vote so the most important issues surface.\n- Assign owners to the resulting actions.\n- Update your own board and card templates with what the team learned.\n- Archive or close the project board once actions are captured.",
+   "why": "A short, structured review turns the finished board into improvements for the next one, and a template makes it quick to repeat.",
+   "refs": [
+    {
+     "title": "Sprint Retrospective Template",
+     "publisher": "Trello",
+     "type": "Vendor docs",
+     "url": "https://trello.com/templates/engineering/sprint-retrospective-template-trello-hkaQsLWx"
+    },
+    {
+     "title": "Turn your board into a template",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/trello/docs/creating-template-boards/"
+    }
+   ],
+   "related": [
+    "trello-archive-cards-and-close-boards"
+   ],
+   "topic": "retrospective"
+  },
+  {
+   "id": "align-plan-roles-and-authorization",
+   "kind": "step",
+   "title": "Plan Roles and Authorization Early",
+   "phase": "initiation",
+   "solutions": [
+    "align"
+   ],
+   "body": "Jira Align manages permissions inside the product, so decide who can do what before you invite users.\n\n- Remember that SSO with a directory such as Active Directory covers authentication only.\n- Create users and assign roles inside Jira Align; permissions cannot come from directory groups.\n- Design a small set of roles around real jobs (portfolio, program, team lead) instead of one role per person.\n- Note that the System, Super Admin and Team Member roles cannot be deleted; other unused roles can be removed.\n- Deleting a role moves its users to the default role, so check assignments first.\n- Require the Manage Roles permission only for the few people who administer roles.",
+   "why": "Atlassian's support articles state that authorization and auditing live only in Jira Align, so role design is a manual admin task that is easier to settle before rollout.",
+   "refs": [
+    {
+     "title": "Can user/group/role management be offloaded to an external Active Directory?",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/jira-align/kb/in-jira-align-can-the-user-group-role-management-be-offloaded-to-an-external-active-directory/"
+    },
+    {
+     "title": "How to remove the out-of-the-box Jira Align user roles",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/jira-align/kb/how-to-remove-the-out-of-the-box-jira-align-user-roles/"
+    }
+   ],
+   "related": [
+    "align-control-pi-start-and-close"
+   ],
+   "topic": "permissions"
+  },
+  {
+   "id": "align-use-service-account-connector",
+   "kind": "step",
+   "title": "Connect Jira With a Service Account",
+   "phase": "initiation",
+   "solutions": [
+    "align"
+   ],
+   "body": "The Jira connector carries all sync traffic, so give it its own least-privilege identity.\n\n- Create a service account in Atlassian Administration and give it the Jira app with the User role.\n- Add it to a dedicated group and manage its permissions through that group for easier audits and offboarding.\n- Create an API token with an expiry date (maximum 365 days) and only the scopes the connector needs, and note the renewal date.\n- Avoid site-admin or organization-admin roles for this account.\n- In Jira Align, create the connector with the API service account token authentication type and the api.atlassian.com URL built from your Cloud ID.\n- Create one connector per Jira site.",
+   "why": "Atlassian documents this setup, notes that OAuth 1.0a is not supported for Jira Align, and recommends minimum permissions.",
+   "refs": [
+    {
+     "title": "Configuring Jira connector credentials using a Jira Cloud API service account",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/jira-align/kb/configuring-jira-connector-credentials-using-jira-cloud-api-service-account/"
+    }
+   ],
+   "related": [
+    "align-map-jira-statuses-to-align"
+   ],
+   "topic": "integration"
+  },
+  {
+   "id": "align-start-okrs-where-you-are",
+   "kind": "step",
+   "title": "Start OKRs Where You Are",
+   "phase": "initiation",
+   "solutions": [
+    "align"
+   ],
+   "body": "Objectives and key results give Jira Align a link between strategy and work, but you do not need every level in place first.\n\n- Write objectives as qualitative statements and key results as quantitative measures.\n- Limit the number of objectives and attach two or three key results to each.\n- Pair key results so that pushing one cannot quietly damage quality.\n- Prefer alignment and transparency over slow top-down cascading.\n- Use the Program Increment as the usual timeline for program and team OKRs, with longer timeframes higher up.\n- At portfolio level, tie strategic themes and investment objectives to OKRs on portfolio epics.",
+   "why": "Atlassian's guidance says value starts at any level and that cascading from the top is slow and reduces team autonomy.",
+   "refs": [
+    {
+     "title": "OKRs in a scaled agile transformation",
+     "publisher": "Atlassian",
+     "type": "Atlassian blog",
+     "url": "https://www.atlassian.com/blog/jira-align/scaled-agile-okrs"
+    }
+   ],
+   "related": [
+    "align-run-quality-pi-planning"
+   ],
+   "topic": "strategy"
+  },
+  {
+   "id": "align-run-quality-pi-planning",
+   "kind": "step",
+   "title": "Prepare Virtual PI Planning Thoroughly",
+   "phase": "planning",
+   "solutions": [
+    "align"
+   ],
+   "body": "Atlassian's own virtual PI planning experience shows that preparation decides whether the event works.\n\n- Keep presentation blocks to 20 minutes or less, with several breaks each day.\n- Stagger sessions across time zones and expect the event to run longer than two days.\n- Publish pre-reads such as the executive briefing, product vision and architecture briefings in Confluence with comments enabled.\n- Write a playbook with the agenda, working agreements, team lead contacts and communication channels.\n- Rehearse facilitation and presenter hand-offs with experienced scrum masters.\n- Use the planning tool as the shared record: strategy view, team backlog and sprint view, risk report, action items and program board.",
+   "why": "The goal is a planned increment with clear team objectives, and Atlassian reports that screen-based events need shorter, better-structured sessions.",
+   "refs": [
+    {
+     "title": "Four best practices for a successful virtual PI planning event",
+     "publisher": "Atlassian",
+     "type": "Atlassian blog",
+     "url": "https://www.atlassian.com/blog/jira-align/virtual-pi-planning"
+    }
+   ],
+   "related": [
+    "align-review-risks-with-roam",
+    "align-start-okrs-where-you-are"
+   ],
+   "topic": "pi-planning"
+  },
+  {
+   "id": "align-map-jira-statuses-to-align",
+   "kind": "step",
+   "title": "Map Jira Statuses to Align States",
+   "phase": "planning",
+   "solutions": [
+    "align"
+   ],
+   "body": "Agree on how Jira workflow statuses translate before syncing at scale.\n\n- Use Jira Align states when the Jira workflow has six or fewer statuses; the six states are system-defined.\n- Use process steps when you need more than six or want names that match Jira statuses exactly.\n- Remember that company-managed projects share mappings at the connector level.\n- Remember that team-managed projects need mappings per project.\n- Pull Jira statuses into Align through the Resync Configuration data pull before mapping.\n- Review the audit log, which records every create, update and delete of a mapping.",
+   "why": "The mapping article describes the options and scopes, and choosing them up front avoids rework once many projects are connected.",
+   "refs": [
+    {
+     "title": "Mapping states, process steps, and statuses between Align and Jira via API",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/jira-align/kb/mapping-states-process-steps-and-statuses-between-align-and-jira-via-api/"
+    }
+   ],
+   "related": [
+    "align-use-service-account-connector",
+    "align-configure-task-and-story-sync"
+   ],
+   "topic": "integration"
+  },
+  {
+   "id": "align-configure-task-and-story-sync",
+   "kind": "step",
+   "title": "Configure Task and Story Sync Deliberately",
+   "phase": "planning",
+   "solutions": [
+    "align"
+   ],
+   "body": "Sync direction and issue type IDs are the usual reasons work items fail to appear on one side.\n\n- Map Jira Sub-Tasks to Jira Align Tasks, which is the usual and recommended setup.\n- Set the Task issue type numeric ID and name correctly in Jira Setup.\n- Never reuse the same numeric ID in both the Task issue type and a Custom Issue Types entry.\n- Set Allow task sync and Allow story sync from Jira Align to Jira to Bidirectional when you want changes to flow back.\n- Remember that new and updated tasks from Jira always sync to Jira Align.\n- To sync Jira Tasks too, map them to Stories of Type Task under Custom Issue Types.",
+   "why": "Atlassian lists these settings as the causes of tasks not synchronising, so setting them correctly during planning saves later troubleshooting.",
+   "refs": [
+    {
+     "title": "Tasks are not synchronising between Jira Align and Jira when using the Jira Connector",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/jira-align/kb/tasks-are-not-synchronising-between-jira-align-and-jira-when-using-the-jira-connector/"
+    }
+   ],
+   "related": [
+    "align-map-jira-statuses-to-align",
+    "align-sync-backlog-rank",
+    "align-force-targeted-syncs",
+    "align-move-decommissioned-program-stories"
+   ],
+   "topic": "integration"
+  },
+  {
+   "id": "align-sync-backlog-rank",
+   "kind": "step",
+   "title": "Decide How Backlog Rank Syncs",
+   "phase": "planning",
+   "solutions": [
+    "align"
+   ],
+   "body": "Jira Align and Jira Software rank Feature (Jira Epic) backlogs independently, so pick one place for ranking decisions.\n\n- Keep a single global Rank field in Jira, not assigned to specific projects.\n- Enter the Rank field ID as a number only, without the customfield_ prefix.\n- Set the rank sync option to Bidirectional in Jira Setup.\n- Open the Feature backlog scoped to the Program with no PIs selected, then use Pull Rank to bring Jira's rank in or push Align's rank out.\n- Grant the Rank Items in External tools permission to roles that pull ranks.",
+   "why": "The rank sync is a manual, program-level action, so teams need an agreed owner of priority order.",
+   "refs": [
+    {
+     "title": "How to sync backlog rank for Features (Jira Epics) between Jira Align and Jira Software",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/jira-align/kb/how-to-sync-backlog-rank-for-features-jira-epics-between-jira-align-and-jira-software/"
+    }
+   ],
+   "related": [
+    "align-configure-task-and-story-sync"
+   ],
+   "topic": "prioritization"
+  },
+  {
+   "id": "align-log-dependencies-as-agreements",
+   "kind": "step",
+   "title": "Log Dependencies As Team Agreements",
+   "phase": "planning",
+   "solutions": [
+    "align"
+   ],
+   "body": "Surface dependencies before the plan is committed, then record them where everyone can see them.\n\n- Identify dependencies early with a work breakdown structure, network diagram or Gantt chart.\n- Log each one as an agreement between the parties involved.\n- Cover every combination: phase to phase, agile team to non-agile stage, program to project, and project to external entity.\n- Review dependencies together across programs rather than one team at a time.\n- Visualize them on the program board and filter by epic, feature or capability.",
+   "why": "Atlassian's guidance for blended organizations treats dependencies as shared commitments, not private notes.",
+   "refs": [
+    {
+     "title": "Waterfall-ish playbook: One solution for blended orgs",
+     "publisher": "Atlassian",
+     "type": "Atlassian blog",
+     "url": "https://www.atlassian.com/blog/jira-align/one-solution-for-agile-and-traditional-projects"
+    },
+    {
+     "title": "4 tools for agile program management",
+     "publisher": "Atlassian",
+     "type": "Atlassian blog",
+     "url": "https://www.atlassian.com/blog/jira-align/tools-for-agile-program-management"
+    }
+   ],
+   "related": [
+    "align-use-program-board-as-radiator"
+   ],
+   "topic": "dependencies"
+  },
+  {
+   "id": "align-review-risks-with-roam",
+   "kind": "step",
+   "title": "Review Risks With ROAM",
+   "phase": "execution",
+   "solutions": [
+    "align"
+   ],
+   "body": "Treat risks as tracked program artifacts, not side notes from the planning event.\n\n- Have the release train engineer and scrum masters review each risk.\n- Mark each one resolved, owned, accepted or mitigated (ROAM).\n- Track status and owners in one place using the risk report.\n- Capture actions during the event, assign owners, and review them across teams in real time.\n- Keep reviewing risks and dependencies during the increment, not only at planning.",
+   "why": "Atlassian describes a single shared view of risks and actions as what replaces the physical planning wall in virtual events.",
+   "refs": [
+    {
+     "title": "Four best practices for a successful virtual PI planning event",
+     "publisher": "Atlassian",
+     "type": "Atlassian blog",
+     "url": "https://www.atlassian.com/blog/jira-align/virtual-pi-planning"
+    },
+    {
+     "title": "4 tools for agile program management",
+     "publisher": "Atlassian",
+     "type": "Atlassian blog",
+     "url": "https://www.atlassian.com/blog/jira-align/tools-for-agile-program-management"
+    }
+   ],
+   "related": [
+    "align-run-quality-pi-planning",
+    "align-use-program-board-as-radiator"
+   ],
+   "topic": "risk"
+  },
+  {
+   "id": "align-use-program-board-as-radiator",
+   "kind": "step",
+   "title": "Use the Program Board As Radiator",
+   "phase": "execution",
+   "solutions": [
+    "align"
+   ],
+   "body": "The program board is most useful as a live view during the increment, not only a planning artifact.\n\n- Break features, dependencies and objectives out by sprint across the PI.\n- Color-code progress so finished work, risks and problem areas stand out.\n- Watch plan changes as they happen instead of waiting for periodic reviews.\n- Drill down from a feature to its stories, risks and dependencies to clear blockers early.\n- Use the Program Room to compare progress against PI commitments and check team velocity for uneven loading.",
+   "why": "Atlassian positions the board and Program Room as the real-time information radiator for the current plan.",
+   "refs": [
+    {
+     "title": "4 tools for agile program management",
+     "publisher": "Atlassian",
+     "type": "Atlassian blog",
+     "url": "https://www.atlassian.com/blog/jira-align/tools-for-agile-program-management"
+    },
+    {
+     "title": "Jira Align for Program Management",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://www.atlassian.com/software/jira-align/program-manager"
+    }
+   ],
+   "related": [
+    "align-log-dependencies-as-agreements",
+    "align-check-predictability-before-committing",
+    "align-review-risks-with-roam"
+   ],
+   "topic": "visibility"
+  },
+  {
+   "id": "align-force-targeted-syncs",
+   "kind": "step",
+   "title": "Force Targeted Syncs With JQL",
+   "phase": "execution",
+   "solutions": [
+    "align"
+   ],
+   "body": "When data looks stale, run a scoped sync instead of waiting or resyncing everything.\n\n- Open Jira Settings, then Jira Integration, and select the project to sync.\n- Enter a JQL query in the Jira Search Query field, for example only Epics and Stories updated since a given date.\n- Select boards and set the sprint option to Yes if you need sprint data.\n- Click Run and refresh until the Run button returns.\n- Expect a broad query on a large project to take several hours.",
+   "why": "Atlassian documents this as the way to force a sync, and its runtime grows with query scope, so narrow queries are practical.",
+   "refs": [
+    {
+     "title": "How to force the sync of Jira data into Jira Align",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/jira-align/kb/how-to-force-the-sync-of-jira-data-into-jira-align/"
+    }
+   ],
+   "related": [
+    "align-configure-task-and-story-sync"
+   ],
+   "topic": "integration"
+  },
+  {
+   "id": "align-check-predictability-before-committing",
+   "kind": "step",
+   "title": "Check Predictability Before Committing",
+   "phase": "monitoring",
+   "solutions": [
+    "align"
+   ],
+   "body": "Use delivery history to size the next commitment instead of relying on optimism.\n\n- Review historical data in program reporting before committing to future PI scope.\n- Compare progress against PI commitments and check how current trends affect them.\n- Track release progress with burnup and burndown charts.\n- Link delivered work to objectives and measure progress toward them.\n- Use forecasting and simulation to test decisions and risk impact before agreeing scope.",
+   "why": "Atlassian describes these reports as the basis for forecasting predictability and informing PI commitments.",
+   "refs": [
+    {
+     "title": "4 tools for agile program management",
+     "publisher": "Atlassian",
+     "type": "Atlassian blog",
+     "url": "https://www.atlassian.com/blog/jira-align/tools-for-agile-program-management"
+    },
+    {
+     "title": "Jira Align for Program Management",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://www.atlassian.com/software/jira-align/program-manager"
+    }
+   ],
+   "related": [
+    "align-use-program-board-as-radiator",
+    "align-watch-stage-versus-task-gaps"
+   ],
+   "topic": "forecasting"
+  },
+  {
+   "id": "align-watch-stage-versus-task-gaps",
+   "kind": "step",
+   "title": "Watch Stage Versus Task Progress Gaps",
+   "phase": "monitoring",
+   "solutions": [
+    "align"
+   ],
+   "body": "Roll-up progress can hide too much work in flight, so compare levels of the hierarchy.\n\n- Break each strategy into themes, epics or projects, stages, features and stories.\n- Compare each stage's completion with its underlying task progress.\n- Treat a large gap as a prioritization warning that effort is spread across too many features.\n- Finish current features before starting new stories.\n- Measure quarterly completion as completed planned effort divided by total planned effort.\n- Review budgets against allocated funding each quarter in the portfolio room.",
+   "why": "Atlassian's guidance for mixed agile and traditional work uses this comparison to expose over-commitment early.",
+   "refs": [
+    {
+     "title": "Waterfall-ish playbook: One solution for blended orgs",
+     "publisher": "Atlassian",
+     "type": "Atlassian blog",
+     "url": "https://www.atlassian.com/blog/jira-align/one-solution-for-agile-and-traditional-projects"
+    }
+   ],
+   "related": [
+    "align-check-predictability-before-committing"
+   ],
+   "topic": "portfolio"
+  },
+  {
+   "id": "align-control-pi-start-and-close",
+   "kind": "step",
+   "title": "Control Who Starts and Closes PIs",
+   "phase": "closure",
+   "solutions": [
+    "align"
+   ],
+   "body": "Closing a Program Increment is a permissioned action, so decide who owns it.\n\n- Start a PI from Planning status and close it from In Progress using the button in the Program Room.\n- Grant the Save toggle under Program Increments in the Portfolio and Program sections of a role only to PI owners.\n- Check the Add, Delete and Save toggles if the two sections seem to disagree.\n- Archive a finished PI from its details page; archived PIs are hidden from the Program Room.\n- Enable the Program Increment Cleanup Report toggle for Team Leads if they need it; it is off by default.",
+   "why": "Atlassian's support articles show the button disappears without permission, which otherwise blocks close-out at the end of a PI.",
+   "refs": [
+    {
+     "title": "How to Start or Close a Program Increment in the Program Room",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/jira-align/kb/how-to-start-or-close-a-program-increment-in-the-program-room-jira-align/"
+    },
+    {
+     "title": "How to view the Program Increment Cleanup Report for a user in the Team Leads role",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/jira-align/kb/how-to-view-the-jira-align-program-increment-cleanup-report-for-a-user-in-the-team-leads-role/"
+    }
+   ],
+   "related": [
+    "align-capture-inspect-and-adapt-actions",
+    "align-plan-roles-and-authorization"
+   ],
+   "topic": "pi-closure"
+  },
+  {
+   "id": "align-capture-inspect-and-adapt-actions",
+   "kind": "step",
+   "title": "Capture Inspect and Adapt Actions",
+   "phase": "closure",
+   "solutions": [
+    "align"
+   ],
+   "body": "A retrospective only helps if its outcomes reach the next backlog.\n\n- Collect candid team input on confidence in achieving specific objectives, and ask for improvement ideas.\n- Rank sprint effectiveness in the retrospective summaries.\n- Assign each follow-up action to an owner and drive it to resolution.\n- Record outcomes and push resulting actions into the backlog.\n- Use a shared definition of done as the baseline for checking quality and feature objectives.",
+   "why": "Atlassian describes recording retrospectives and inspect and adapt sessions so that their results become actionable backlog items.",
+   "refs": [
+    {
+     "title": "4 tools for agile program management",
+     "publisher": "Atlassian",
+     "type": "Atlassian blog",
+     "url": "https://www.atlassian.com/blog/jira-align/tools-for-agile-program-management"
+    }
+   ],
+   "related": [
+    "align-control-pi-start-and-close"
+   ],
+   "topic": "retrospective"
+  },
+  {
+   "id": "align-move-decommissioned-program-stories",
+   "kind": "step",
+   "title": "Move Stories From Retired Programs",
+   "phase": "closure",
+   "solutions": [
+    "align"
+   ],
+   "body": "When a program is decommissioned, move its stories to Jira deliberately instead of leaving them behind.\n\n- Map the Jira Align program to the destination Jira project under Manage Projects.\n- Set Allow story sync from Jira Align to Jira to Yes.\n- Use Multi-Select on the Story Grid to make a harmless bulk edit that triggers the sync.\n- Alternatively export the Story Grid and use Jira's External System Import for a permanent move.\n- Use the Jira Align API only if you can afford the authentication, mapping and error handling work.",
+   "why": "Atlassian lists these as the three supported methods and recommends the connector for bulk sync.",
+   "refs": [
+    {
+     "title": "Jira Align: Bulk move unintegrated stories to Jira",
+     "publisher": "Atlassian",
+     "type": "Atlassian docs",
+     "url": "https://support.atlassian.com/jira-align/kb/jira-align-bulk-move-unintegrated-stories-to-jira/"
+    }
+   ],
+   "related": [
+    "align-configure-task-and-story-sync"
+   ],
+   "topic": "cleanup"
   },
   {
    "id": "s-operating-model",
