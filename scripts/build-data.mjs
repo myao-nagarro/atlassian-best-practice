@@ -173,7 +173,11 @@ for (const l of leaves) {
 // make related symmetric so every node lists the practices that point to it
 for (const l of leaves) for (const id of l.related) { const o = byId.get(id); if (o && !o.related.includes(l.id)) o.related.push(l.id); }
 
-const data = { updated: new Date().toISOString().slice(0, 10), phases, general: phaseRefs?.general || [], solutions, leaves };
+// Marketplace apps per solution (content/apps.json, refreshed with scripts/fetch-apps.mjs)
+const appsPath = join(root, 'content', 'apps.json');
+const appsFile = existsSync(appsPath) ? JSON.parse(readFileSync(appsPath, 'utf8')) : { apps: {} };
+for (const s of solutions) s.apps = appsFile.apps[s.id] || [];
+const data = { updated: new Date().toISOString().slice(0, 10), appsFetched: appsFile.fetched || null, phases, general: phaseRefs?.general || [], solutions, leaves };
 writeFileSync(join(root, 'js', 'data.js'), 'window.BP_DATA = ' + JSON.stringify(data, null, 1) + ';\n');
 for (const s of solutions) {
   const ls = leaves.filter((l) => l.solutions.includes(s.id));

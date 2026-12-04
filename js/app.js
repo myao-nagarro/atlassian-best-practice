@@ -13,7 +13,7 @@
   const CONTACT = '<a href="https://www.linkedin.com/in/monanyao/" target="_blank" rel="noopener noreferrer">LinkedIn</a>' +
     ' · <a href="mailto:monan.yao01@nagarro.com">monan.yao01@nagarro.com</a>';
   const contactHtml = 'Monan Yao · ' + CONTACT + (UPDATED ? ' · Updated ' + fmtDate(UPDATED) : '');
-  $('#credit').innerHTML = '<span>' + contactHtml + '</span><span class="credit-tm">Jira, Jira Service Management, Assets and Confluence logos are trademarks of Atlassian.</span>';
+  $('#credit').innerHTML = '<span>' + contactHtml + '</span><span class="credit-tm">Jira, Jira Service Management, Assets and Confluence logos are trademarks of Atlassian. App names and logos belong to their vendors.</span>';
 
   /* ---------- tiny markdown renderer (subset used by the guides) ---------- */
   const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -85,9 +85,11 @@
      Progressive disclosure: root -> solutions -> (select) phases -> (select) practices.
      A shared practice is ONE node; it is placed in the column of whichever solution is active. */
   const SOL_POS = { jira: [-866, -500], jsm: [866, -500], confluence: [0, 1000], assets: [1700, 300], rovo: [-1700, 300] };
-  const RING_X = 340, RING_Y = 250;   // phase ring around a solution
-  const COL_X = 650;                  // practice column distance from the solution centre
-  const COL2_X = 590;                 // first column when a phase needs two (compact) columns
+  const PH_X = 420, PH_GAP = 104;     // phases form one column to the right of the solution, listed top-down (Initiation first)
+  const LEAF_DX = 330;                // practice column distance from the phase column
+  const COL2_DX = 300;                // first column when a phase needs two (compact) columns
+  const ST_X = -380;                  // where the Apps space station docks (left of the solution, on the phase level) when it is selected
+  const APP_R = 250;                  // radius of the arc its apps dock on
   const ROW = 86;                     // vertical pitch of practice nodes (node height <= 76)
   const rad = (d) => (d * Math.PI) / 180;
   // planet diameter (CSS px) ~ sqrt(adoption weight), so area follows adoption
@@ -102,6 +104,8 @@
   const root = add({ id: 'root', kind: 'root', x: 0, y: 0 });
   const leafNodes = {};
   const phaseNodes = {};
+  const stationNodes = {};
+  const appNodes = {};
 
   SOLS.forEach((sol) => {
     [sol.x, sol.y] = SOL_POS[sol.id] || [0, 0];
@@ -110,15 +114,21 @@
     sol.node = add({ id: sol.id, kind: 'solution', sol, x: sol.x, y: sol.y });
     phaseNodes[sol.id] = {};
     sol.seq = [sol.node];
+    let prev = sol.node, row = 0;   // the solution links to the first phase only; every other phase links to the one before it
     PHASES.forEach((p, k) => {
       const leaves = [...mine.filter((l) => l.phase === p.key && l.solutions.length > 1), ...mine.filter((l) => l.phase === p.key && l.solutions.length === 1)];
       if (!leaves.length) return;
-      const a = rad(-90 + 72 * k);
-      const px = sol.x + Math.cos(a) * RING_X, py = sol.y + Math.sin(a) * RING_Y;
-      const pn = add({ id: `${sol.id}/p-${p.key}`, kind: 'phase', sol, phase: p, phaseIndex: k, leaves, x: px, y: py, side: Math.cos(a) >= -1e-9 ? 1 : -1 });
+      const pn = add({ id: `${sol.id}/p-${p.key}`, kind: 'phase', sol, phase: p, phaseIndex: k, leaves, prev, x: sol.x + PH_X, y: sol.y + row * PH_GAP });
+      prev = pn; row++;
       phaseNodes[sol.id][p.key] = pn;
       sol.seq.push(pn, ...leaves.map((l) => (leafNodes[l.id] = leafNodes[l.id] || add({ id: 'leaf/' + l.id, kind: 'leaf', leaf: l, x: sol.x, y: sol.y }))));
     });
+    if ((sol.apps || []).length) {   // space station "Apps": its children are the most installed Marketplace apps
+      const st = add({ id: `${sol.id}/apps`, kind: 'station', sol, apps: [], x: sol.x + ST_X, y: sol.y, e: 0, et: 0 });
+      stationNodes[sol.id] = st;
+      sol.apps.forEach((a) => { const an = add({ id: `${sol.id}/app-${a.id}`, kind: 'app', sol, app: a, station: st, x: st.x, y: st.y }); st.apps.push(an); appNodes[`${sol.id}/${a.id}`] = an; });
+      sol.seq.push(st, ...st.apps);
+    }
   });
   // every leaf has a node even if never reached through a phase above (defensive)
   LEAVES.forEach((l) => { if (!leafNodes[l.id]) leafNodes[l.id] = add({ id: 'leaf/' + l.id, kind: 'leaf', leaf: l, x: 0, y: 0 }); });
@@ -129,13 +139,29 @@
     const cols = n > 9 ? 2 : 1, rows = Math.ceil(n / cols);   // long phases use two columns
     const c = Math.floor(i / rows), r = i % rows;
     return cols === 1
-      ? { x: pn.sol.x + pn.side * COL_X, y: pn.y + (r - (rows - 1) / 2) * ROW }
-      : { x: pn.sol.x + pn.side * (COL2_X + c * 226), y: pn.y + (r - (rows - 1) / 2) * ROW };
+      ? { x: pn.x + LEAF_DX, y: pn.y + (r - (rows - 1) / 2) * ROW }
+      : { x: pn.x + COL2_DX + c * 226, y: pn.y + (r - (rows - 1) / 2) * ROW };
+  };
+  // apps dock on an arc around their station (facing away from the solution); every link is a straight radial line
+  const appPos = (st, i) => {
+    const n = st.apps.length, step = Math.min(0.42, 2.7 / Math.max(1, n - 1)), a = Math.PI - (i - (n - 1) / 2) * step;
+    return { x: st.x + Math.cos(a) * APP_R, y: st.y + Math.sin(a) * APP_R };
   };
 
   /* ---------- DOM ---------- */
   const mk = (tag, cls, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; };
   const ACCENT_SHARED = '#8c877d';
+
+  // CSS-styled space station: a habitat ring with spokes, a hub and solar arrays (colours come from the solution accent)
+  const STATION_ART = '<svg class="station-art" viewBox="0 0 132 72" aria-hidden="true">' +
+    '<path class="st-truss" d="M20 36H112"/>' +
+    '<g class="st-panel"><rect x="2" y="9" width="26" height="20" rx="2"/><rect x="2" y="43" width="26" height="20" rx="2"/><rect x="104" y="9" width="26" height="20" rx="2"/><rect x="104" y="43" width="26" height="20" rx="2"/></g>' +
+    '<g class="st-cells"><path d="M15 9v20M15 43v20M117 9v20M117 43v20M2 19h26M2 53h26M104 19h26M104 53h26"/></g>' +
+    '<g class="st-spin"><path class="st-spokes" d="M66 10V62M40 36H92M47.6 17.6L84.4 54.4M84.4 17.6L47.6 54.4"/></g>' +
+    '<circle class="st-ring" cx="66" cy="36" r="26"/><rect class="st-hub" x="52" y="24" width="28" height="24" rx="9"/><circle class="st-dome" cx="66" cy="36" r="6"/>' +
+    '<path class="st-ant" d="M66 24V14M61 14h10"/>' +
+    '<circle class="st-pulse" cx="66" cy="11" r="3"/><circle class="st-beacon" cx="66" cy="11" r="3"/>' +
+    '<circle class="st-led st-led-a" cx="20" cy="36" r="2.2"/><circle class="st-led st-led-b" cx="112" cy="36" r="2.2"/></svg>';
 
   nodes.forEach((n) => {
     let el;
@@ -148,6 +174,15 @@
       el.style.setProperty('--pk', diaOf(n.sol) / 200);
     } else if (n.kind === 'phase') {
       el = mk('button', 'node node-phase', `<span class="phase-idx">${n.phaseIndex + 1}</span><span class="phase-text"><span class="phase-name">${esc(n.phase.name)}</span><span class="phase-count">${n.leaves.length} ${n.leaves.length === 1 ? 'practice' : 'practices'}</span></span>`);
+    } else if (n.kind === 'station') {
+      el = mk('button', 'node node-station', STATION_ART);
+      el.title = 'Apps';
+      el.style.setProperty('--bd', `-${(SOLS.indexOf(n.sol) * 0.43).toFixed(2)}s`);   // blink out of step
+      el.setAttribute('aria-label', `${n.sol.name} apps — most installed Marketplace apps`);
+    } else if (n.kind === 'app') {
+      el = mk('button', 'node node-app', n.app.logo ? `<img src="${esc(n.app.logo)}" alt="" width="40" height="40" loading="lazy">` : `<span class="app-initial">${esc(n.app.name.charAt(0))}</span>`);
+      el.dataset.name = n.app.name;
+      el.setAttribute('aria-label', n.app.name);
     } else {
       const l = n.leaf;
       const badge = l.shared
@@ -171,6 +206,8 @@
     if (n.kind === 'root') return '/';
     if (n.kind === 'solution') return '/' + n.sol.id;
     if (n.kind === 'phase') return '/' + n.id;
+    if (n.kind === 'station') return '/' + n.sol.id + '/apps';
+    if (n.kind === 'app') return '/' + n.sol.id + '/app-' + n.app.id;
     return '/' + (sol || ctxSol(n)).id + '/' + n.leaf.id;
   }
 
@@ -183,12 +220,14 @@
     if (seg.includes('/')) seg = seg.split('/').pop();
     let node = sol.node;
     if (/^p-/.test(seg)) node = phaseNodes[sol.id][seg.slice(2)] || node;
+    else if (seg === 'apps' && stationNodes[sol.id]) node = stationNodes[sol.id];
+    else if (/^app-/.test(seg) && appNodes[`${sol.id}/${seg.slice(4)}`]) node = appNodes[`${sol.id}/${seg.slice(4)}`];
     else if (leafNodes[seg] && leafNodes[seg].leaf.solutions.includes(sol.id)) node = leafNodes[seg];
     return { sol, node };
   }
   const go = (path) => { if (location.hash === '#' + path) render(); else location.hash = path; };
   let state = { sol: null, node: root };
-  const parentOf = (n, sol) => (n.kind === 'leaf' ? phaseNodes[sol.id][n.leaf.phase] : n.kind === 'phase' ? sol.node : n.kind === 'solution' ? root : null);
+  const parentOf = (n, sol) => (n.kind === 'leaf' ? phaseNodes[sol.id][n.leaf.phase] : n.kind === 'phase' || n.kind === 'station' ? sol.node : n.kind === 'app' ? n.station : n.kind === 'solution' ? root : null);
 
 
   /* ---------- solar system: Atlassian is the sun, solutions are planets, Assets is a moon of Jira Service Management ----------
@@ -263,8 +302,20 @@
         r.ring.setAttribute('cx', r.node ? r.node.px : 0); r.ring.setAttribute('cy', r.node ? r.node.py : 0);
         const dep = r.sol.dependsOn, ry = dep ? ORB.moon[1] : rhoOf(r.sol);
         r.ring.setAttribute('rx', dep ? ORB.moon[0] : ORB.f * ry); r.ring.setAttribute('ry', ry);
+      } else if (r.t) {   // a caption sitting on the visible part of a link (between the planet's edge and the target's edge)
+        const dir = Math.sign(r.b.px - r.a.px) || 1;
+        const x1 = r.a.px + dir * (diaOf(r.a.sol) * (state.node === r.a ? 1.4 : 1)) / 2, x2 = r.b.px - dir * r.b.el.offsetWidth / 2;
+        r.t.setAttribute('x', (x1 + x2) / 2); r.t.setAttribute('y', (r.a.py + r.b.py) / 2);
+        if (r.b.kind === 'station') r.t.style.opacity = r.b.e >= 1 ? 1 : 0;   // only once the satellite has docked
       } else r.p.setAttribute('d', linkD(r.a, r.b));
     });
+  }
+  function linkLabel(a, b, text) {
+    const t = document.createElementNS(NS, 'text');
+    t.setAttribute('class', 'link-label'); t.textContent = text;
+    if (b.kind !== 'station' && b.stag != null) t.style.animation = 'link-in .5s var(--ease) ' + (b.stag + 450) + 'ms both';
+    links.appendChild(t); linkRecs.push({ t, a, b });
+    return t;
   }
   // called by render(): retarget the planets (start screen <-> inside a solution); returns the travel time still to wait
   function orbitTarget(sol) {
@@ -297,6 +348,53 @@
   ['pointermove', 'pointerdown', 'keydown', 'wheel', 'touchstart'].forEach((ev) => addEventListener(ev, () => { orb.act = performance.now(); }, { passive: true }));
   setInterval(() => { if (!state.sol && !orb.raf && performance.now() - orb.act > ORB.idleMs) wake(); }, 600);
 
+  /* ---------- the Apps station orbits its solution ----------
+     Seen slightly from above: on the near half of the ellipse the station is larger and floats in front of the planet, on the far half
+     it is smaller and passes behind it. Selecting the solution or the satellite docks it beside the solution, where its apps appear. */
+  const SO = { w: 0.5, tilt: -0.2, flat: 0.34, smin: 0.7, smax: 1.04, dock: 0.9 };
+  const SAT_BASE = { jira: 1.19, confluence: 5.24, jsm: 5.65 };   // starting angle of each satellite on its orbit
+  Object.values(stationNodes).forEach((st) => { st.base = SAT_BASE[st.sol.id] || 0; });
+  const orbitRadii = (sol) => { const R = diaOf(sol) * 0.7 + 84; return [R, R * SO.flat]; };
+  const stOrb = { raf: 0, last: 0, st: null, slow: 1, tau: 0, hold: 0 };
+  const mix = (a, b, t) => a + (b - a) * t;
+  function stationFrame(st) {
+    const cx = st.sol.x, cy = st.sol.y, R = orbitRadii(st.sol)[0], r = R * SO.flat;
+    const th = st.base + stOrb.tau, c = Math.cos(SO.tilt), sn = Math.sin(SO.tilt);
+    const ox = R * Math.cos(th), oy = r * Math.sin(th);
+    const z = Math.sin(th);                          // +1: nearest to the viewer (in front of the planet), -1: farthest (behind it)
+    const e = smooth(st.e);
+    place(st, mix(cx + ox * c - oy * sn, st.x, e), mix(cy + ox * sn + oy * c, st.y, e));
+    st.el.style.setProperty('--s', mix(mix(SO.smin, SO.smax, (z + 1) / 2), 1, e).toFixed(3));
+    st.el.style.zIndex = e > 0.5 || z > 0 ? 2 : 0;
+  }
+  function stationTick(now) {
+    stOrb.raf = 0;
+    const st = stOrb.st;
+    if (!st) return;
+    const dt = Math.min(0.05, (now - stOrb.last) / 1000 || 0.016); stOrb.last = now;
+    let busy = false;
+    if (stOrb.hold > 0) { stOrb.hold -= dt; busy = true; }
+    else if (st.e !== st.et) { const step = dt / SO.dock; st.e = st.et > st.e ? Math.min(st.et, st.e + step) : Math.max(st.et, st.e - step); busy = true; }
+    if (!reduceMotion && !document.hidden && st.e < 1) {
+      stOrb.slow += ((st.el.matches(':hover') ? 0 : 1) - stOrb.slow) * Math.min(1, dt * 5);   // hold still under the pointer
+      stOrb.tau += SO.w * stOrb.slow * dt; busy = true;
+    }
+    stationFrame(st); updateLinks();
+    if (busy) stOrb.raf = requestAnimationFrame(stationTick);
+  }
+  function stationSync(sol, activeStation, wait = 0) {
+    Object.values(stationNodes).forEach((n) => { if (n.sol !== sol) { n.e = 0; n.et = 0; } });
+    const st = sol ? stationNodes[sol.id] || null : null;
+    stOrb.st = st;
+    stOrb.hold = wait / 1000;   // docking starts once the planet has arrived
+    if (!st) return;
+    st.et = activeStation ? 1 : 0;
+    if (reduceMotion) st.e = st.et;
+    stationFrame(st);
+    if (!stOrb.raf) { stOrb.last = performance.now(); stOrb.raf = requestAnimationFrame(stationTick); }
+  }
+  document.addEventListener('visibilitychange', () => { if (!document.hidden && stOrb.st && !stOrb.raf) { stOrb.last = performance.now(); stOrb.raf = requestAnimationFrame(stationTick); } });
+
   /* ---------- render ---------- */
   function drawLink(a, b, cls, accent) {
     const path = drawLinkRaw(a, b, cls, accent);
@@ -311,8 +409,10 @@
   // Links into a practice node attach to its facing edge (and leave a phase/practice from its facing edge), so a curve
   // never runs underneath neighbouring nodes. Circular nodes (root, solutions) keep centre-to-centre links.
   const linkD = (a, b) => {
+    if (b.kind === 'app') return `M${a.px},${a.py} L${b.px},${b.py}`;                       // radial dock line
+    if (b.kind === 'phase' && a.kind === 'phase') return `M${a.px},${a.py + a.el.offsetHeight / 2} L${b.px},${b.py - b.el.offsetHeight / 2}`;   // phases chain top-down
     let sx = a.px, ex = b.px;
-    if (b.kind === 'leaf') {
+    if (b.kind === 'leaf' || b.kind === 'phase' || b.kind === 'station') {
       const dir = Math.sign(b.px - a.px) || 1;
       if (a.kind === 'phase' || a.kind === 'leaf') sx += dir * (a.el.offsetWidth / 2);
       ex -= dir * (b.el.offsetWidth / 2);
@@ -341,10 +441,12 @@
     document.body.dataset.level = node.kind;
     const trail = new Set();
     if (sol) for (let n = node; n; n = parentOf(n, sol)) trail.add(n);
+    const activeStation = !sol ? null : node.kind === 'station' ? node : node.kind === 'app' ? node.station : node.kind === 'solution' ? stationNodes[sol.id] || null : null;   // the planet shows its apps just like its satellite does
     const activePhase = !sol ? null : node.kind === 'phase' ? node : node.kind === 'leaf' ? phaseNodes[sol.id][node.leaf.phase] : null;
 
     const lead = orbitTarget(sol);   // children wait for a planet that is still travelling to its place
-    const stagN = { phase: 0, leaf: 0 };
+    const stagN = { phase: 0, leaf: 0, app: 0 };
+    const dockWait = activeStation && activeStation.e < 1 ? 750 : 0;   // apps appear once the station has docked
     nodes.forEach((n) => {
       const el = n.el;
       el.className = el.className.replace(/\bis-(active|dim|hidden|trail)\b/g, '').replace(/\s+/g, ' ').trim();
@@ -353,6 +455,14 @@
         visible = !!sol && n.sol === sol;
         if (!visible) cls = 'is-hidden'; else if (n === node) cls = 'is-active'; else if (trail.has(n)) cls = 'is-trail'; else if (node.kind !== 'solution') cls = 'is-dim';
         if (visible) place(n, n.x, n.y); else place(n, n.sol.x, n.sol.y);
+      } else if (n.kind === 'station') {
+        visible = !!sol && n.sol === sol;   // the satellite only exists inside its solution (hidden on the start screen)
+        if (!visible) cls = 'is-hidden'; else if (n === node) cls = 'is-active'; else if (n === activeStation) cls = 'is-trail'; else if (node.kind !== 'solution') cls = 'is-dim';
+        if (!visible) place(n, n.sol.x, n.sol.y);   // visible: positioned by the orbit animation
+      } else if (n.kind === 'app') {
+        visible = !!activeStation && n.station === activeStation;
+        if (!visible) { cls = 'is-hidden'; place(n, n.station.x, n.station.y); }
+        else { const c = appPos(n.station, n.station.apps.indexOf(n)); place(n, c.x, c.y); if (n === node) cls = 'is-active'; else if (node.kind === 'app') cls = 'is-dim'; }
       } else if (n.kind === 'leaf') {
         visible = !!activePhase && n.leaf.phase === activePhase.phase.key && n.leaf.solutions.includes(sol.id);
         if (!visible) {
@@ -372,8 +482,9 @@
       } else if (sol) cls = 'is-hidden'; // the Atlassian node only belongs on the start screen
       if (cls) el.classList.add(cls);
       const hidden = cls === 'is-hidden';
-      if (n.kind === 'phase' || n.kind === 'leaf') {   // children appear one by one
-        n.stag = !hidden && n.wasHidden !== false ? lead + 110 * (stagN[n.kind]++) : null;
+      if (n.kind === 'phase' || n.kind === 'leaf' || n.kind === 'station' || n.kind === 'app') {   // children appear one by one
+        const sk = n.kind === 'station' ? 'phase' : n.kind;
+        n.stag = !hidden && n.wasHidden !== false ? lead + (n.kind === 'app' ? dockWait : 0) + 110 * (stagN[sk]++) : null;
         n.wasHidden = hidden;
         el.style.transitionDelay = n.stag != null ? n.stag + 'ms' : '';
       }
@@ -388,22 +499,31 @@
     links.innerHTML = ''; linkRecs.length = 0;
     if (!sol) drawStartLinks();
     if (sol) {
-      Object.values(phaseNodes[sol.id]).forEach((pn) => {
-        drawLink(sol.node, pn, 'link-phase' + (trail.has(pn) ? ' is-active' : ''), sol.accent);
+      const pns = Object.values(phaseNodes[sol.id]), activeIdx = pns.indexOf(activePhase);
+      const st = stationNodes[sol.id];
+      if (st && activeStation) {
+        drawLink(sol.node, st, 'link-phase is-active', sol.accent);
+        linkLabel(sol.node, st, 'Apps');
+        st.apps.forEach((an) => drawLink(st, an, 'link-app' + (an === node ? ' is-active' : ''), sol.accent));
+      }
+      pns.forEach((pn, i) => {
+        drawLink(pn.prev, pn, 'link-phase' + (i <= activeIdx ? ' is-active' : ''), sol.accent);
+        if (pn.prev === sol.node) linkLabel(sol.node, pn, 'Implementation');
         if (pn === activePhase) pn.leaves.forEach((l, i) => drawLink(pn.leaves.length > 9 && i >= Math.ceil(pn.leaves.length / 2) ? leafNodes[pn.leaves[i - Math.ceil(pn.leaves.length / 2)].id] : pn, leafNodes[l.id], 'link-leaf' + (l.shared ? ' link-shared' : '') + (leafNodes[l.id] === node ? ' is-active' : ''), sol.accent));
       });
     }
 
+    stationSync(sol, activeStation, lead);
     renderCrumbs(sol, node);
     renderPanel(sol, node);
-    hint.textContent = node.kind === 'root' ? 'Select a solution to begin' : node.kind === 'solution' ? 'Select a phase' : node.kind === 'phase' ? 'Select a practice' : '';
-    hint.classList.toggle('show', node.kind === 'root' || node.kind === 'solution' || node.kind === 'phase');
+    hint.textContent = node.kind === 'root' ? 'Select a solution to begin' : node.kind === 'solution' ? (stationNodes[sol.id] ? 'Select a phase or an app' : 'Select a phase') : node.kind === 'phase' ? 'Select a practice' : node.kind === 'station' ? 'Select an app' : '';
+    hint.classList.toggle('show', node.kind === 'root' || node.kind === 'solution' || node.kind === 'phase' || node.kind === 'station');
     document.title = (node.kind === 'root' ? '' : title(node) + ' · ') + 'Atlassian Best Practices';
     camera();
     panelScroll.scrollTop = 0;
   }
 
-  const title = (n) => (n.kind === 'solution' ? n.sol.name : n.kind === 'phase' ? n.phase.name : n.leaf.title);
+  const title = (n) => (n.kind === 'solution' ? n.sol.name : n.kind === 'phase' ? n.phase.name : n.kind === 'station' ? 'Apps' : n.kind === 'app' ? n.app.name : n.leaf.title);
   const short = (s, n = 30) => (s.length > n ? s.slice(0, n - 1) + '…' : s);
 
   function renderCrumbs(sol, node) {
@@ -433,6 +553,14 @@
     }).join('') + '</ul></details>';
   }
 
+  const APP_NOTE = {
+    jira: 'The Jira cloud apps with the most installs on the Atlassian Marketplace: scripting and workflow tools, time tracking, test management, portfolio structure and reporting.',
+    jsm: 'The most installed Marketplace apps built for Jira Service Management: customer portal extensions, Microsoft 365 integration, status communication, reporting and chat.',
+    confluence: 'The Confluence cloud apps with the most installs on the Atlassian Marketplace: diagramming, tables and charts, PDF export, Markdown and document workflows.',
+  };
+  const APPS_FETCHED = window.BP_DATA.appsFetched || UPDATED;
+  const appItem = (a, sol) => `<li><a href="#/${sol.id}/app-${a.id}">${a.logo ? `<img src="${esc(a.logo)}" alt="" width="28" height="28">` : '<span class="app-dot"></span>'}<span class="app-li-text"><span class="app-li-name">${esc(a.name)}</span><span class="app-li-meta">${esc(a.vendor)}${a.installs != null ? ' · ' + a.installs.toLocaleString('en-US') + ' installs' : ''}</span></span></a></li>`;
+
   function renderPanel(sol, node) {
     if (!sol) { panel.hidden = true; document.body.classList.remove('has-panel'); return; }
     panel.hidden = false;
@@ -453,7 +581,28 @@
         `<div class="prose lead">${md(sol.intro)}</div>` +
         `<h3 class="section-label">Implementation phases</h3><ol class="phase-list">${groupsHtml}</ol>` +
         `<p class="legend"><span>⇄</span> shared with other solutions &nbsp; <span>i</span> reference</p>` +
+        (stationNodes[sol.id] ? `<details class="fold"><summary><span>Apps</span><b class="count">${stationNodes[sol.id].apps.length}</b></summary><p class="dep-note">The most installed Marketplace apps for ${esc(sol.name)}, connected to the <a href="#/${sol.id}/apps">Apps satellite</a>.</p><ul class="app-list">${stationNodes[sol.id].apps.map((an) => appItem(an.app, sol)).join('')}</ul></details>` : '') +
         refList(sol.refs, 'Product & framework sources') + refList(GENERAL, 'Foundations');
+    } else if (node.kind === 'station') {
+      const note = APP_NOTE[sol.id] || 'Ranked by total installs on the Atlassian Marketplace (cloud).';
+      html = `<p class="eyebrow">${esc(sol.name)} · Satellite</p><h2>Apps</h2>` +
+        `<div class="prose lead"><p>${esc(note)}</p></div>` +
+        `<h3 class="section-label">Apps connected to this satellite</h3><ul class="app-list">${node.apps.map((an) => appItem(an.app, sol)).join('')}</ul>` +
+        `<p class="app-source">Listing data from the <a href="https://marketplace.atlassian.com" target="_blank" rel="noopener noreferrer">Atlassian Marketplace</a>, fetched ${esc(fmtDate(APPS_FETCHED))}. App names and logos are trademarks of their vendors.</p>`;
+    } else if (node.kind === 'app') {
+      const a = node.app;
+      const host = (u) => { try { return new URL(u).hostname.replace(/^www\./, ''); } catch { return ''; } };
+      const link = (type, u, label) => (u ? `<li><a href="${esc(safeUrl(u))}" target="_blank" rel="noopener noreferrer"><span class="ref-type">${esc(type)}</span><span class="ref-title">${esc(label)}</span><span class="ref-pub">${esc(host(u))} ↗</span></a></li>` : '');
+      const stats = [a.installs != null ? ['Installs', a.installs.toLocaleString('en-US')] : null, a.cloudFortified ? ['Security', 'Cloud Fortified'] : null].filter(Boolean);
+      html = `<p class="eyebrow">${esc(sol.name)} · Apps</p><h2 class="with-logo app-head">${a.logo ? `<img src="${esc(a.logo)}" alt="" width="44" height="44">` : ''}${esc(a.name)}</h2>` +
+        `<p class="app-vendor">by ${a.vendorUrl ? `<a href="${esc(safeUrl(a.vendorUrl))}" target="_blank" rel="noopener noreferrer">${esc(a.vendor)}</a>` : esc(a.vendor)}</p>` +
+        `<div class="prose lead"><p>${esc(a.summary)}</p>${a.tagline && a.tagline !== a.summary ? `<p class="app-tag">${esc(a.tagline)}</p>` : ''}</div>` +
+        (stats.length ? `<dl class="facts">${stats.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl>` : '') +
+        (a.categories.length ? `<p class="app-cats">${a.categories.map((c) => `<span>${esc(c)}</span>`).join('')}</p>` : '') +
+        `<h3 class="section-label">Links</h3><ul class="refs app-links">` +
+        link('Marketplace', a.marketplaceUrl, 'Atlassian Marketplace listing') + link('Vendor', a.vendorUrl, 'Official vendor website') +
+        link('Docs', a.docsUrl, 'Technical documentation') + link('Support', a.supportUrl, 'Vendor support') + `</ul>` +
+        `<p class="app-source">Description and statistics are taken from the app's Atlassian Marketplace listing (fetched ${esc(fmtDate(APPS_FETCHED))}).</p>`;
     } else if (node.kind === 'phase') {
       const p = node.phase;
       html = `<p class="eyebrow">${esc(sol.name)} · Phase ${node.phaseIndex + 1} of 5</p><h2>${esc(p.name)}</h2>` +
@@ -518,11 +667,12 @@
     const pw = panelW;
     return { cx: (W - pw) / 2, cy: top + (H - top - foot) / 2, w: W - pw, h: H - top - foot };
   }
-  // scale so that every point in `pts` stays on screen while `node` is centred
-  const fitAround = (node, pts, v, max, min) => {
-    const dx = Math.max(...pts.map((o) => Math.abs(o.x - node.x)), 1) + 130;
-    const dy = Math.max(...pts.map((o) => Math.abs(o.y - node.y)), 1) + 50;
-    return Math.max(min, Math.min((v.w / 2) / dx, (v.h / 2) / dy, max));
+  // centre on the bounding box of `pts` and zoom so all of it stays on screen
+  const fitBox = (pts, v, max, min) => {
+    const xs = pts.map((o) => o.x), ys = pts.map((o) => o.y);
+    const x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys);
+    const hw = (x1 - x0) / 2 + 150, hh = (y1 - y0) / 2 + 70;
+    return { fx: (x0 + x1) / 2, fy: (y0 + y1) / 2, s: Math.max(min, Math.min(v.w / 2 / hw, v.h / 2 / hh, max)) };
   };
 
   function camera() {
@@ -534,13 +684,17 @@
       adaptOrbit(v);
       // fit the whole solar system to the page (zooms in on large screens too, with a small margin)
       s = Math.min(v.w / (2 * ORBIT_EXT.x), v.h / (2 * ORBIT_EXT.y), 2.2) * 0.97;
-    } else if (node.kind === 'solution') {
-      s = fitAround(node, Object.values(phaseNodes[sol.id]).map((p) => ({ x: p.x, y: p.y })), v, 1, 0.5);
-    } else if (node.kind === 'phase') {
-      s = fitAround(node, [...node.leaves.map((l) => colPos(node, l)), sol.node], v, 1, 0.5);
     } else {
-      s = isNarrow() ? 0.85 : 1;
+      const phases = Object.values(phaseNodes[sol.id]), st = stationNodes[sol.id];
+      const at = (n) => ({ x: n.x, y: n.y });
+      let box = null;
+      const orbitL = st ? [{ x: sol.x - orbitRadii(sol)[0] - 60, y: sol.y }] : [];
+      if (node.kind === 'solution') box = fitBox([at(sol.node), ...phases.map(at), ...(st ? [at(st), ...st.apps.map((_, i) => appPos(st, i))] : [])], v, 1, 0.5);
+      else if (node.kind === 'phase') box = fitBox([at(sol.node), ...phases.map(at), ...orbitL, ...node.leaves.map((l) => colPos(node, l))], v, 1, 0.5);
+      else if (node.kind === 'station' || node.kind === 'app') { const sn = node.kind === 'app' ? node.station : node; box = fitBox([at(sol.node), at(sn), ...sn.apps.map((_, i) => appPos(sn, i))], v, 1, 0.5); }
+      if (box) ({ fx, fy, s } = box); else s = isNarrow() ? 0.85 : 1;
     }
+    world.style.setProperty('--cam', s);
     world.style.transform = `translate(${v.cx - fx * s}px, ${v.cy - fy * s}px) scale(${s})`;
   }
 

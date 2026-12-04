@@ -1,0 +1,33 @@
+{
+  "_note": "Marketplace app keys per solution, ordered by Marketplace install count (cloud). Refresh with: node scripts/fetch-apps.mjs",
+  "jira": [
+    "com.onresolve.jira.groovy.groovyrunner",
+    "is.origo.jira.tempo-plugin",
+    "com.xpandit.plugins.xray",
+    "com.innovalog.jmwe.jira-misc-workflow-extensions",
+    "com.kanoah.test-manager",
+    "com.almworks.jira.structure",
+    "com.googlecode.jira-suite-utilities",
+    "com.eazybi.jira.plugins.eazybi-jira"
+  ],
+  "jsm": [
+    "com.yasoon.jira.cloud",
+    "com.intenso.jira.plugins.jsd-extender",
+    "jsd-status-page",
+    "com.deviniti.atlassian.apps.extension-myrequests",
+    "bg.nemetschek.jsd.advance-customer-reports",
+    "com.spartez.jira.plugins.support-chat",
+    "com.intenso.jira.plugins.actions.jsd-actions",
+    "com.deviniti.atlassian.apps.extension-theme"
+  ],
+  "confluence": [
+    "com.mxgraph.confluence.plugins.diagramly",
+    "com.gliffy.integration.confluence",
+    "com.stiltsoft.confluence.plugin.tablefilter.tablefilter",
+    "com.k15t.scroll.scroll-pdf",
+    "com.atlassian.plugins.confluence.markdown.confluence-markdown-macro",
+    "com.comalatech.workflow",
+    "nl.avisi.confluence.plugins.numberedheadings",
+    "com.onresolve.confluence.groovy.groovyrunner"
+  ]
+}

@@ -448,3 +448,77 @@ html[data-theme="night"] .node-solution .node-logo { box-shadow: 0 2px 8px -2px 
 html[data-theme="night"] .node-phase:not(.is-active) .phase-count, html[data-theme="night"] .node-step:not(.is-active) .step-num { color: var(--ink-2); }
 html[data-theme="night"] .node-phase:not(.is-active) .phase-name, html[data-theme="night"] .node-step:not(.is-active) .step-title { color: var(--ink); }
 html[data-theme="night"] .node.is-dim { opacity: .62; }
+
+/* ---------- space station "Apps" ---------- */
+.node-solution { z-index: 1; }
+.node-station { width: 72px; padding: 0; flex-direction: column; align-items: center; gap: .1rem; background: none; border: 0; border-radius: 0; box-shadow: none; color: var(--ink);
+  transition: opacity .6s var(--ease); }   /* position and depth scale are animated in JS */
+.node-station:hover { border: 0; }
+.node-station.is-active .station-art, .node-station:hover .station-art { filter: drop-shadow(0 0 9px color-mix(in srgb, var(--accent) 80%, transparent)) drop-shadow(0 6px 6px rgba(0, 0, 0, .25)); }
+.station-art { --st: color-mix(in srgb, var(--accent) 75%, #2a2a28); width: 72px; height: 39px; display: block; overflow: visible; filter: drop-shadow(0 6px 6px rgba(0, 0, 0, .22)); transition: filter .25s; }
+.station-art .st-truss { stroke: var(--st); stroke-width: 3; }
+.station-art .st-panel rect { fill: color-mix(in srgb, var(--accent) 55%, #fff); stroke: var(--st); stroke-width: 1.3; }
+.station-art .st-cells path { fill: none; stroke: var(--st); stroke-width: .8; opacity: .55; }
+.station-art .st-ring { fill: color-mix(in srgb, var(--accent) 12%, var(--surface)); stroke: var(--st); stroke-width: 3.5; }
+.station-art .st-spokes { fill: none; stroke: var(--st); stroke-width: 1.3; opacity: .7; }
+.station-art .st-spin { transform-origin: 66px 36px; animation: st-spin 48s linear infinite; }
+.station-art .st-hub { fill: color-mix(in srgb, var(--accent) 35%, #fff); stroke: var(--st); stroke-width: 2; }
+.station-art .st-dome { fill: var(--st); }
+.station-art .st-ant { fill: none; stroke: var(--st); stroke-width: 2; stroke-linecap: round; }
+@keyframes st-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .station-art .st-spin { animation: none; } }
+.node-station:hover 
+/* ---------- app nodes: logo only, name pops up on hover ---------- */
+.node-app { width: 68px; height: 68px; padding: 0; display: grid; place-items: center; border-radius: 18px; background: #fbfaf7; border: 1px solid color-mix(in srgb, var(--accent) 40%, var(--line));
+  box-shadow: 0 6px 16px -8px rgba(40, 36, 28, .4);
+  transition: opacity .6s var(--ease), border-color .3s, box-shadow .3s, transform .6s var(--ease), scale .2s var(--ease); }
+.node-app img { width: 42px; height: 42px; object-fit: contain; border-radius: 9px; display: block; }
+.app-initial { font-size: 1.5rem; font-weight: 500; color: #2a2a28; }
+.node-app:hover, .node-app:focus-visible { scale: 1.14; z-index: 9; border-color: var(--accent); }
+.node-app.is-active { border-color: var(--accent); box-shadow: 0 0 0 5px color-mix(in srgb, var(--accent) 28%, transparent), 0 12px 26px -8px color-mix(in srgb, var(--accent) 70%, transparent); }
+.node-app::after { content: attr(data-name); position: absolute; left: 50%; bottom: calc(100% + 10px); width: max-content; max-width: 250px; padding: .4rem .7rem; border-radius: 9px;
+  background: var(--ink); color: var(--bg); font-size: .84rem; font-weight: 400; line-height: 1.3; text-align: center; letter-spacing: 0; text-transform: none;
+  transform-origin: 50% 100%; transform: translateX(-50%) translateY(6px) scale(calc(1 / var(--cam, 1))); opacity: 0; pointer-events: none; z-index: 10;
+  transition: opacity .15s, transform .15s; box-shadow: 0 8px 24px -8px rgba(0, 0, 0, .45); }
+.node-app:hover::after, .node-app:focus-visible::after { opacity: 1; transform: translateX(-50%) translateY(0) scale(calc(1 / var(--cam, 1))); }
+.node-app.is-hidden::after { display: none; }
+@media (prefers-reduced-motion: reduce) { .node-app { transition-property: opacity, border-color, box-shadow; } }
+.link-app { stroke-width: 1.6; stroke: color-mix(in srgb, var(--accent) 45%, #e4e0d8); }
+html[data-theme="night"] .link-app { stroke: color-mix(in srgb, var(--accent) 60%, #3a4050); }
+html[data-theme="night"] .link-app.is-active { stroke: var(--accent); }
+html[data-theme="night"] .node-app { background: #f4f1ea; box-shadow: 0 0 0 1px rgba(255,255,255,.08), 0 6px 18px -6px rgba(0,0,0,.7); }
+html[data-theme="night"] .node-station { --st: color-mix(in srgb, var(--accent) 55%, #fff); }
+html[data-theme="night"] .station-art { --st: color-mix(in srgb, var(--accent) 45%, #f2f0ea); }
+html[data-theme="night"] .station-art .st-panel rect { fill: color-mix(in srgb, var(--accent) 60%, #4a5368); }
+html[data-theme="night"] .station-art .st-ring { fill: color-mix(in srgb, var(--accent) 15%, #0d0f16); }
+html[data-theme="night"] .station-art .st-hub { fill: color-mix(in srgb, var(--accent) 45%, #5a6378); }
+
+/* ---------- apps in the side panel ---------- */
+.app-list { list-style: none; margin: 0 0 1rem; padding: 0; }
+.app-list a { display: flex; align-items: center; gap: .85rem; padding: .6rem 0; text-decoration: none; border-bottom: 1px solid var(--line); }
+.app-list a:hover .app-li-name { text-decoration: underline; text-underline-offset: 3px; }
+.app-list img, .app-dot { flex: none; width: 30px; height: 30px; border-radius: 8px; background: #fbfaf7; object-fit: contain; }
+.app-li-text { display: flex; flex-direction: column; min-width: 0; line-height: 1.3; }
+.app-li-name { font-size: .92rem; }
+.app-li-meta { font-size: .74rem; color: var(--ink-3); }
+.app-head img { border-radius: 10px; background: #fbfaf7; padding: 3px; border: 1px solid var(--line); }
+.app-vendor { margin: -.3rem 0 1.1rem; font-size: .9rem; color: var(--ink-2); }
+.app-tag { color: var(--ink-2); font-style: italic; }
+.app-cats { display: flex; flex-wrap: wrap; gap: .4rem; margin: .2rem 0 1.2rem; }
+.app-cats span { font-size: .7rem; letter-spacing: .06em; padding: .15rem .65rem; border: 1px solid var(--line); border-radius: 999px; color: var(--ink-2); }
+.app-links { display: block; }
+.app-source { font-size: .74rem; color: var(--ink-3); margin-top: 1.2rem; line-height: 1.5; }
+.app-source a { color: var(--ink-2); }
+
+/* ---------- satellite signals: a blinking beacon with an expanding ping, and alternating status lights ---------- */
+.station-art .st-beacon { fill: #ff5a4e; animation: st-blink 1.5s ease-in-out infinite; animation-delay: var(--bd, 0s); }
+.station-art .st-pulse { fill: none; stroke: #ff5a4e; stroke-width: 1.4; transform-box: fill-box; transform-origin: center; animation: st-ping 1.5s ease-out infinite; animation-delay: var(--bd, 0s); }
+.station-art .st-led { fill: #5be58a; animation: st-blink 1.5s ease-in-out infinite; animation-delay: var(--bd, 0s); }
+.station-art .st-led-b { animation-delay: calc(var(--bd, 0s) - .75s); }
+@keyframes st-blink { 0%, 55%, 100% { opacity: .18; } 15%, 35% { opacity: 1; } }
+@keyframes st-ping { 0% { transform: scale(1); opacity: .9; } 70%, 100% { transform: scale(5); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .station-art .st-beacon, .station-art .st-pulse, .station-art .st-led { animation: none; } .station-art .st-pulse { display: none; } }
+
+/* ---------- captions on the planet's links ("Implementation", "Apps") ---------- */
+.link-label { font-size: calc(10px / var(--cam, 1)); letter-spacing: .1em; text-transform: uppercase; fill: var(--ink-3); text-anchor: middle; dominant-baseline: central;
+  paint-order: stroke; stroke: var(--bg); stroke-width: calc(8px / var(--cam, 1)); stroke-linejoin: round; pointer-events: none; transition: opacity .3s; }

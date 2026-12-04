@@ -1,5 +1,6 @@
 window.BP_DATA = {
- "updated": "2026-12-03",
+ "updated": "2026-12-04",
+ "appsFetched": "2026-12-04",
  "phases": [
   {
    "key": "initiation",
@@ -228,6 +229,199 @@ window.BP_DATA = {
      "type": "Atlassian docs",
      "url": "https://support.atlassian.com/jira/kb/"
     }
+   ],
+   "apps": [
+    {
+     "key": "com.onresolve.jira.groovy.groovyrunner",
+     "id": "scriptrunner-for-jira",
+     "name": "ScriptRunner for Jira",
+     "vendor": "The Adaptavist Group",
+     "vendorMarketplaceUrl": "https://marketplace.atlassian.com/vendors/81/the-adaptavist-group",
+     "vendorUrl": "https://www.theadaptavistgroup.com/",
+     "marketplaceUrl": "https://marketplace.atlassian.com/apps/6820/scriptrunner-for-jira",
+     "docsUrl": "https://docs.adaptavist.com/sr4jc/latest",
+     "supportUrl": "https://the-adaptavist-group-support.atlassian.net/servicedesk/customer/portals",
+     "summary": "ScriptRunner is the top scripting, automation and customisation app: Automate workflows, build custom fields and integrations with Groovy scripts and enhanced JQL. Execute admin and workflow functions without having to write a complete add-on.",
+     "tagline": "The must-have app for Jira admins of every technical background: the ultimate toolkit for unlimited automation and customisation",
+     "categories": [
+      "Admin tools",
+      "Custom fields",
+      "IT & helpdesk",
+      "Workflow",
+      "Jira Software",
+      "Jira Service Desk"
+     ],
+     "installs": 33918,
+     "cloudFortified": true,
+     "logo": "img/apps/scriptrunner-for-jira.png"
+    },
+    {
+     "key": "is.origo.jira.tempo-plugin",
+     "id": "timesheets-by-tempo-jira-time-tracking",
+     "name": "Timesheets by Tempo - Jira Time Tracking",
+     "vendor": "Tempo Software",
+     "vendorMarketplaceUrl": "https://marketplace.atlassian.com/vendors/6558/tempo-software",
+     "vendorUrl": "https://www.tempo.io/",
+     "marketplaceUrl": "https://marketplace.atlassian.com/apps/6572/timesheets-by-tempo-jira-time-tracking",
+     "docsUrl": "https://tempo.io/documentation",
+     "supportUrl": "https://tempo-io.atlassian.net/servicedesk/customer/portal/6",
+     "summary": "Tempo creates embedded solutions that enable organizations, including some of the world’s most prestigious brands, to track, plan, manage and understand time, their most constrained resource.",
+     "tagline": "Tempo Timesheets: #1 AI Jira Time Tracking App for Project Management & Billing with Google, Slack & Outlook Integration",
+     "categories": [
+      "Charts & diagramming",
+      "Dashboard gadgets",
+      "Project management",
+      "Time tracking",
+      "Jira Software",
+      "Jira Service Desk"
+     ],
+     "installs": 25698,
+     "cloudFortified": true,
+     "logo": "img/apps/timesheets-by-tempo-jira-time-tracking.png"
+    },
+    {
+     "key": "com.xpandit.plugins.xray",
+     "id": "xray-test-management-for-jira",
+     "name": "Xray - Test Management for Jira",
+     "vendor": "Xblend",
+     "vendorMarketplaceUrl": "https://marketplace.atlassian.com/vendors/31085/xblend",
+     "vendorUrl": "https://www.getxray.app/",
+     "marketplaceUrl": "https://marketplace.atlassian.com/apps/1211769/xray-test-management-for-jira",
+     "docsUrl": "https://docs.getxray.app/display/XRAYCLOUD/",
+     "supportUrl": "https://xraysupport.getxray.app",
+     "summary": "Complete your DevOps workflow with a Jira-native quality hub delivering visibility, traceability, and control across the SDLC, so teams can release the highest-quality software faster, with confidence.",
+     "tagline": "Jira-native Test Management. Plan, track, and release with confidence across DevOps workflows, powered by AI",
+     "categories": [
+      "Testing & QA",
+      "Custom fields",
+      "Dashboard gadgets",
+      "Jira Software",
+      "Jira Service Desk"
+     ],
+     "installs": 25043,
+     "cloudFortified": true,
+     "logo": "img/apps/xray-test-management-for-jira.png"
+    },
+    {
+     "key": "com.innovalog.jmwe.jira-misc-workflow-extensions",
+     "id": "jira-misc-workflow-extensions-jmwe",
+     "name": "Jira Misc Workflow Extensions (JMWE)",
+     "vendor": "Appfire",
+     "vendorMarketplaceUrl": "https://marketplace.atlassian.com/vendors/1221170/appfire",
+     "vendorUrl": "https://appfire.com/",
+     "marketplaceUrl": "https://marketplace.atlassian.com/apps/292/jira-misc-workflow-extensions-jmwe",
+     "docsUrl": "https://support.appfire.com/space/JMWEC/466288774/Get+Started",
+     "supportUrl": "http://appf.re/support",
+     "summary": "All-in-one app for Jira workflow automation. Top-selling & top-rated. Easily configure Jira workflows with an unmatched collection of point-and-click post functions, conditions and validators, or do almost anything with simple yet powerful scripting.",
+     "tagline": "Customize and automate workflows in Jira with JMWE. Built for advanced, unlimited automation and smarter workflow control",
+     "categories": [
+      "Admin tools",
+      "IT & helpdesk",
+      "Project management",
+      "Workflow",
+      "Jira Software",
+      "Jira Service Desk"
+     ],
+     "installs": 16244,
+     "cloudFortified": true,
+     "logo": "img/apps/jira-misc-workflow-extensions-jmwe.png"
+    },
+    {
+     "key": "com.kanoah.test-manager",
+     "id": "zephyr-test-management-and-automation-for-jira",
+     "name": "Zephyr - Test Management and Automation for Jira",
+     "vendor": "SmartBear",
+     "vendorMarketplaceUrl": "https://marketplace.atlassian.com/vendors/17834/smartbear",
+     "vendorUrl": "https://www.smartbear.com/",
+     "marketplaceUrl": "https://marketplace.atlassian.com/apps/1213259/zephyr-test-management-and-automation-for-jira",
+     "docsUrl": "https://support.smartbear.com/zephyr-scale-cloud/docs/",
+     "supportUrl": "https://support.smartbear.com",
+     "summary": "Manage, reuse, and automate tests across projects—all inside Jira. Align teams and catch defects quickly with AI-powered, no-code automation. Gain full visibility with seamless test execution, cross-project sharing, and built-in reporting.",
+     "tagline": "Scale test management and automation in Jira with Rovo. Deliver trusted software faster",
+     "categories": [
+      "Custom fields",
+      "Dashboard gadgets",
+      "Reports",
+      "Testing & QA",
+      "Jira Software",
+      "Jira Service Desk"
+     ],
+     "installs": 14320,
+     "cloudFortified": true,
+     "logo": "img/apps/zephyr-test-management-and-automation-for-jira.png"
+    },
+    {
+     "key": "com.almworks.jira.structure",
+     "id": "structure-by-tempo-jira-portfolio-management-ppm",
+     "name": "Structure by Tempo - Jira Portfolio Management PPM",
+     "vendor": "Tempo Software",
+     "vendorMarketplaceUrl": "https://marketplace.atlassian.com/vendors/6558/tempo-software",
+     "vendorUrl": "https://www.tempo.io/",
+     "marketplaceUrl": "https://marketplace.atlassian.com/apps/34717/structure-by-tempo-jira-portfolio-management-ppm",
+     "docsUrl": "https://help.tempo.io/structure/latest/",
+     "supportUrl": "https://tempo-io.atlassian.net/servicedesk/customer/portal/6/group/1051",
+     "summary": "Portfolio & project management solution to view your work across any Jira projects and teams, all in one place.",
+     "tagline": "Jira Project Portfolio Management (PPM): Manage projects & team capacity in excel spreadsheet-like tables with advanced hierarchy",
+     "categories": [
+      "Dashboard gadgets",
+      "Project management",
+      "Reports",
+      "Utilities",
+      "Jira Software",
+      "Jira Service Desk"
+     ],
+     "installs": 12524,
+     "cloudFortified": true,
+     "logo": "img/apps/structure-by-tempo-jira-portfolio-management-ppm.png"
+    },
+    {
+     "key": "com.googlecode.jira-suite-utilities",
+     "id": "jsu-automation-suite-for-jira-workflows",
+     "name": "JSU Automation Suite for Jira Workflows",
+     "vendor": "Appfire",
+     "vendorMarketplaceUrl": "https://marketplace.atlassian.com/vendors/1221170/appfire",
+     "vendorUrl": "https://appfire.com/",
+     "marketplaceUrl": "https://marketplace.atlassian.com/apps/5048/jsu-automation-suite-for-jira-workflows",
+     "docsUrl": "https://support.appfire.com/space/JSUCLOUD/12518219/Get+started",
+     "supportUrl": "https://appf.re/support",
+     "summary": "Automations, additional workflow conditions, validators and post functions. Bulk copy, a transition summary tab & map custom fields",
+     "tagline": "Easy, no-code workflow automation for Jira with a drag-and-drop rule builder and unlimited automation rule executions",
+     "categories": [
+      "Admin tools",
+      "Project management",
+      "Workflow",
+      "Utilities",
+      "Jira Software",
+      "Jira Service Desk"
+     ],
+     "installs": 11793,
+     "cloudFortified": true,
+     "logo": "img/apps/jsu-automation-suite-for-jira-workflows.png"
+    },
+    {
+     "key": "com.eazybi.jira.plugins.eazybi-jira",
+     "id": "eazybi-for-jira-reports-charts-and-dashboards",
+     "name": "eazyBI for Jira Reports, Charts, and Dashboards",
+     "vendor": "eazyBI",
+     "vendorMarketplaceUrl": "https://marketplace.atlassian.com/vendors/866502/eazybi",
+     "vendorUrl": "https://eazybi.com/",
+     "marketplaceUrl": "https://marketplace.atlassian.com/apps/1211051/eazybi-for-jira-reports-charts-and-dashboards",
+     "docsUrl": "https://docs.eazybi.com/eazybi?eazybi-for-jira",
+     "supportUrl": "https://eazybi.com/contact",
+     "summary": "A powerful and flexible Business Intelligence app integrated seamlessly into Jira. From simple reports to advanced data analysis. Enterprise-ready, scalable, and secure – adapts to growing reporting needs for organizations of all sizes.",
+     "tagline": "Build custom Jira reports for company-wide Jira dashboards. Scalable, powerful, enterprise-ready: complete Jira analytics solution",
+     "categories": [
+      "Charts & diagramming",
+      "Dashboard gadgets",
+      "Project management",
+      "Reports",
+      "Jira Software",
+      "Jira Service Desk"
+     ],
+     "installs": 10589,
+     "cloudFortified": true,
+     "logo": "img/apps/eazybi-for-jira-reports-charts-and-dashboards.png"
+    }
    ]
   },
   {
@@ -269,6 +463,186 @@ window.BP_DATA = {
      "type": "ISO",
      "url": "https://www.iso.org/standard/70636.html"
     }
+   ],
+   "apps": [
+    {
+     "key": "com.yasoon.jira.cloud",
+     "id": "microsoft-365-for-jira-jsm-teams-outlook-integration",
+     "name": "Microsoft 365 for Jira & JSM (Teams & Outlook Integration)",
+     "vendor": "yasoon - Microsoft 365 for Jira",
+     "vendorMarketplaceUrl": "https://marketplace.atlassian.com/vendors/1211722/yasoon-microsoft-365-for-jira",
+     "vendorUrl": "https://www.yasoon.com/",
+     "marketplaceUrl": "https://marketplace.atlassian.com/apps/1213138/microsoft-365-for-jira-jsm-teams-outlook-integration",
+     "docsUrl": "https://support.yasoon.com/M365FJ/",
+     "supportUrl": "https://yasoon.atlassian.net/servicedesk/customer/portal/3",
+     "summary": "Connect Microsoft Teams and Outlook with Jira and Jira Service Management — bringing chats, emails, and meetings directly into your work items and requests. A seamless integration that keeps communication connected to the work.",
+     "tagline": "Connect Jira & JSM with Microsoft 365 — keeping Teams chats, Outlook emails, meetings, and calendar context tied to the work",
+     "categories": [
+      "Email",
+      "Integrations",
+      "IT & helpdesk",
+      "Messaging",
+      "Jira Software",
+      "Jira Service Desk"
+     ],
+     "installs": 5270,
+     "cloudFortified": true,
+     "logo": "img/apps/microsoft-365-for-jira-jsm-teams-outlook-integration.png"
+    },
+    {
+     "key": "com.intenso.jira.plugins.jsd-extender",
+     "id": "extension-for-jira-service-management",
+     "name": "Extension for Jira Service Management",
+     "vendor": "Deviniti",
+     "vendorMarketplaceUrl": "https://marketplace.atlassian.com/vendors/39038/deviniti",
+     "vendorUrl": "https://deviniti.com/",
+     "marketplaceUrl": "https://marketplace.atlassian.com/apps/1212161/extension-for-jira-service-management",
+     "docsUrl": "https://deviniti.com/support/addon/cloud/extension/latest/about",
+     "supportUrl": "https://deviniti.com/support/",
+     "summary": "Extension for Jira Service Management improves the Customer Portal with dynamic forms, bundled fields, and extra request details. It reduces clutter, ensures accurate data collection, and helps agents resolve issues faster.",
+     "tagline": "Make sure your request forms include all the information agents need to assist customers better",
+     "categories": [
+      "IT & helpdesk",
+      "Custom fields",
+      "Jira Service Desk"
+     ],
+     "installs": 5231,
+     "cloudFortified": true,
+     "logo": "img/apps/extension-for-jira-service-management.png"
+    },
+    {
+     "key": "jsd-status-page",
+     "id": "statuspage-for-jira-service-management",
+     "name": "Statuspage for Jira Service Management",
+     "vendor": "Atlassian",
+     "vendorMarketplaceUrl": "https://marketplace.atlassian.com/vendors/85/atlassian",
+     "vendorUrl": "https://www.atlassian.com/",
+     "marketplaceUrl": "https://marketplace.atlassian.com/apps/1216079/statuspage-for-jira-service-management",
+     "docsUrl": "https://support.atlassian.com/statuspage/docs/set-up-a-jira-service-management-integration/",
+     "supportUrl": "https://support.atlassian.com/statuspage/",
+     "summary": "Downtime can result in your support team getting flooded by repetitive support tickets asking why your website or app is down. Prevent these unnecessary support tickets by surfacing relevant status information before your customers create a ticket.",
+     "tagline": "Avoid getting flooded with support tickets during downtime by embedding information from your status page in your Jira help center",
+     "categories": [
+      "IT & helpdesk",
+      "Jira Service Desk"
+     ],
+     "installs": 3917,
+     "cloudFortified": false,
+     "logo": "img/apps/statuspage-for-jira-service-management.png"
+    },
+    {
+     "key": "com.deviniti.atlassian.apps.extension-myrequests",
+     "id": "my-requests-extension-for-jira-service-management",
+     "name": "My Requests Extension for Jira Service Management",
+     "vendor": "Deviniti",
+     "vendorMarketplaceUrl": "https://marketplace.atlassian.com/vendors/39038/deviniti",
+     "vendorUrl": "https://deviniti.com/",
+     "marketplaceUrl": "https://marketplace.atlassian.com/apps/1219647/my-requests-extension-for-jira-service-management",
+     "docsUrl": "https://deviniti.com/support/addon/cloud/my-requests/latest/about",
+     "supportUrl": "https://deviniti.com/support/",
+     "summary": "My Requests Extension for Jira Service Management gives you control over the Requests page with configurable fields, saved filters, user scopes, export options, and \"View as\" functionality. It enhances visibility, usability, and access for end users.",
+     "tagline": "Let customers organize My Requests page to find, filter and manage requests with ease",
+     "categories": [
+      "IT & helpdesk",
+      "Themes & styles",
+      "Reports",
+      "Jira Service Desk"
+     ],
+     "installs": 1502,
+     "cloudFortified": true,
+     "logo": "img/apps/my-requests-extension-for-jira-service-management.png"
+    },
+    {
+     "key": "bg.nemetschek.jsd.advance-customer-reports",
+     "id": "advanced-portal-reports-for-jira-service-management",
+     "name": "Advanced Portal Reports for Jira Service Management",
+     "vendor": "Nemetschek Bulgaria",
+     "vendorMarketplaceUrl": "https://marketplace.atlassian.com/vendors/1212521/nemetschek-bulgaria",
+     "vendorUrl": "https://tools4teams.nemetschek.bg/marketplace-apps/advanced-portal-report",
+     "marketplaceUrl": "https://marketplace.atlassian.com/apps/1219230/advanced-portal-reports-for-jira-service-management",
+     "docsUrl": "https://tools4teams.atlassian.net/wiki/spaces/APRFJSM/overview?homepageId=1507721357",
+     "supportUrl": "https://tools4teams.atlassian.net/servicedesk/customer/portal/1",
+     "summary": "Advanced Portal Reports brings request visibility, reporting, and prioritization directly into the Jira Service Management portal, without extra Jira licenses or agent overhead.",
+     "tagline": "Bring self-service reporting and request lists prioritization to your JSM portal customers",
+     "categories": [
+      "IT & helpdesk",
+      "Monitoring",
+      "Reports",
+      "Jira Software",
+      "Jira Service Desk"
+     ],
+     "installs": 1394,
+     "cloudFortified": true,
+     "logo": "img/apps/advanced-portal-reports-for-jira-service-management.png"
+    },
+    {
+     "key": "com.spartez.jira.plugins.support-chat",
+     "id": "chat-for-jira-service-management",
+     "name": "Chat for Jira Service Management",
+     "vendor": "Appfire",
+     "vendorMarketplaceUrl": "https://marketplace.atlassian.com/vendors/1221170/appfire",
+     "vendorUrl": "https://appfire.com/",
+     "marketplaceUrl": "https://marketplace.atlassian.com/apps/1218891/chat-for-jira-service-management",
+     "docsUrl": "https://support.appfire.com/space/CHAT/57212929/Get+started",
+     "supportUrl": "https://appf.re/support",
+     "summary": "Faster request resolution and higher customer satisfaction through live chat widgets on your Jira Service Management customer portal or on any website. Full integration with request queues and issue views. No external 3rd party software required.",
+     "tagline": "Live chat for Jira Service Management: real-time conversations, fast support request resolution, higher CSAT, WhatsApp integration",
+     "categories": [
+      "IT & helpdesk",
+      "Workflow",
+      "Tasks",
+      "Messaging",
+      "Jira Service Desk"
+     ],
+     "installs": 1130,
+     "cloudFortified": true,
+     "logo": "img/apps/chat-for-jira-service-management.png"
+    },
+    {
+     "key": "com.intenso.jira.plugins.actions.jsd-actions",
+     "id": "actions-for-jira-service-management",
+     "name": "Actions for Jira Service Management",
+     "vendor": "Deviniti",
+     "vendorMarketplaceUrl": "https://marketplace.atlassian.com/vendors/39038/deviniti",
+     "vendorUrl": "https://deviniti.com/",
+     "marketplaceUrl": "https://marketplace.atlassian.com/apps/1213697/actions-for-jira-service-management",
+     "docsUrl": "https://deviniti.com/support/addon/cloud/actions/latest/about/",
+     "supportUrl": "https://deviniti.atlassian.net/servicedesk/customer/portal/1/group/-1",
+     "summary": "Add self-service actions to the Customer Portal. Enforce required fields at transitions, capture decisions on tickets, allow drafts and safe post-submit edits, show Request Progress, and keep sensitive fields scoped—no scripts or automation needed.",
+     "tagline": "Add self-service actions to your Customer Portal: editable requests, drafts, required fields, and progress tracking. Zero coding",
+     "categories": [
+      "Admin tools",
+      "IT & helpdesk",
+      "Workflow",
+      "Utilities",
+      "Jira Service Desk"
+     ],
+     "installs": 1039,
+     "cloudFortified": true,
+     "logo": "img/apps/actions-for-jira-service-management.png"
+    },
+    {
+     "key": "com.deviniti.atlassian.apps.extension-theme",
+     "id": "theme-extension-for-jira-service-management",
+     "name": "Theme Extension for Jira Service Management",
+     "vendor": "Deviniti",
+     "vendorMarketplaceUrl": "https://marketplace.atlassian.com/vendors/39038/deviniti",
+     "vendorUrl": "https://deviniti.com/",
+     "marketplaceUrl": "https://marketplace.atlassian.com/apps/1220300/theme-extension-for-jira-service-management",
+     "docsUrl": "https://deviniti.com/support/addon/cloud/theme-extension/latest/about/",
+     "supportUrl": "https://deviniti.com/support/",
+     "summary": "Theme Extension offers extra color themes and design options for Jira Service Management. It enables matching the Customer Portal's look to the company's brand image. Adjustable templates help build an accessible Help Center without technical skills.",
+     "tagline": "Create a Customer Portal in Jira Service Management that reflects your brand",
+     "categories": [
+      "IT & helpdesk",
+      "Themes & styles",
+      "Design tools",
+      "Jira Service Desk"
+     ],
+     "installs": 803,
+     "cloudFortified": true,
+     "logo": "img/apps/theme-extension-for-jira-service-management.png"
+    }
    ]
   },
   {
@@ -303,6 +677,182 @@ window.BP_DATA = {
      "publisher": "ISO",
      "type": "ISO",
      "url": "https://www.iso.org/obp/ui/#!iso:std:68683:en"
+    }
+   ],
+   "apps": [
+    {
+     "key": "com.mxgraph.confluence.plugins.diagramly",
+     "id": "draw-io-diagrams-uml-bpmn-aws-erd-flowcharts",
+     "name": "draw.io Diagrams | UML, BPMN, AWS, ERD, & Flowcharts",
+     "vendor": "Seibert - draw.io",
+     "vendorMarketplaceUrl": "https://marketplace.atlassian.com/vendors/1210578/seibert-draw-io",
+     "vendorUrl": "https://drawio-app.com/",
+     "marketplaceUrl": "https://marketplace.atlassian.com/apps/1210933/draw-io-diagrams-uml-bpmn-aws-erd-flowcharts",
+     "docsUrl": "https://drawio-app.com/tutorials/",
+     "supportUrl": "https://drawio.atlassian.net/servicedesk/customer/portal/14",
+     "summary": "Create secure, user-friendly diagrams with the top-rated diagramming solution since 2013 and one of the first major apps on Forge.",
+     "tagline": "Create secure, user-friendly diagrams with the top-rated diagramming solution since 2013 and one of the first major apps on Forge",
+     "categories": [
+      "Charts & diagramming",
+      "Blueprints",
+      "Macros",
+      "Design tools"
+     ],
+     "installs": 59385,
+     "cloudFortified": true,
+     "logo": "img/apps/draw-io-diagrams-uml-bpmn-aws-erd-flowcharts.png"
+    },
+    {
+     "key": "com.gliffy.integration.confluence",
+     "id": "gliffy-diagrams-for-confluence",
+     "name": "Gliffy Diagrams for Confluence",
+     "vendor": "Gliffy",
+     "vendorMarketplaceUrl": "https://marketplace.atlassian.com/vendors/99/gliffy",
+     "vendorUrl": "https://www.gliffy.com/",
+     "marketplaceUrl": "https://marketplace.atlassian.com/apps/254/gliffy-diagrams-for-confluence",
+     "docsUrl": "https://www.gliffy.com/user-manual/?productId=1",
+     "supportUrl": "http://support.gliffy.com/anonymous_requests/new",
+     "summary": "Gliffy is the secure, intuitive technical diagramming tool fully integrated in Confluence. We're an Atlassian Platinum Top Vendor with over 18 million users—more than any other diagramming app in the Marketplace. Find out why with a free trial.",
+     "tagline": "Secure Diagramming for Confluence. UML, AWS, ERD, & Flowcharts with AI & Mermaid Code",
+     "categories": [
+      "Charts & diagramming",
+      "Workflow",
+      "Documentation",
+      "Design tools"
+     ],
+     "installs": 15389,
+     "cloudFortified": true,
+     "logo": "img/apps/gliffy-diagrams-for-confluence.png"
+    },
+    {
+     "key": "com.stiltsoft.confluence.plugin.tablefilter.tablefilter",
+     "id": "table-filter-charts-spreadsheets-for-confluence",
+     "name": "Table Filter, Charts & Spreadsheets for Confluence",
+     "vendor": "Stiltsoft Europe OÜ",
+     "vendorMarketplaceUrl": "https://marketplace.atlassian.com/vendors/1216111/stiltsoft-europe-o",
+     "vendorUrl": "https://stiltsoft.com/",
+     "marketplaceUrl": "https://marketplace.atlassian.com/apps/27447/table-filter-charts-spreadsheets-for-confluence",
+     "docsUrl": "https://docs.stiltsoft.com/tfac/cloud/welcome-to-table-filter-charts-spreadsheets-for-confluence-42239760.html",
+     "supportUrl": "https://stiltsoft.atlassian.net/servicedesk/customer/portal/14",
+     "summary": "#1 Marketplace app for data management and reporting. Transform static Confluence pages into always-on interactive reports with advanced table filters, pivot calculations, Excel-like spreadsheets, custom charts, and more",
+     "tagline": "Stop exporting data to Excel! Make your reports LIVE in Confluence with the most complete table and spreadsheet solution",
+     "categories": [
+      "Charts & diagramming",
+      "Macros",
+      "Project management",
+      "Reports"
+     ],
+     "installs": 14889,
+     "cloudFortified": true,
+     "logo": "img/apps/table-filter-charts-spreadsheets-for-confluence.png"
+    },
+    {
+     "key": "com.k15t.scroll.scroll-pdf",
+     "id": "scroll-pdf-exporter-for-confluence",
+     "name": "Scroll PDF Exporter for Confluence",
+     "vendor": "K15t",
+     "vendorMarketplaceUrl": "https://marketplace.atlassian.com/vendors/7016/k15t",
+     "vendorUrl": "https://www.k15t.com/",
+     "marketplaceUrl": "https://marketplace.atlassian.com/apps/7019/scroll-pdf-exporter-for-confluence",
+     "docsUrl": "https://help.k15t.com/scroll-pdf-exporter/?contextKey=getstarted&version=latest&variant=cloud",
+     "supportUrl": "https://support.k15t.com/servicedesk/customer/portal/3",
+     "summary": "Generate professional PDFs from your Confluence content with full control over styling. Export single pages or entire page trees seamlessly. Export versions, variants, translations, & other third-party app content.",
+     "tagline": "Effortlessly transform Confluence pages into polished PDF documents with Scroll PDF Exporter",
+     "categories": [
+      "Document management",
+      "Documentation",
+      "Utilities"
+     ],
+     "installs": 8579,
+     "cloudFortified": true,
+     "logo": "img/apps/scroll-pdf-exporter-for-confluence.png"
+    },
+    {
+     "key": "com.atlassian.plugins.confluence.markdown.confluence-markdown-macro",
+     "id": "just-add-embed-markdown-diagrams-code-in-confluence-git",
+     "name": "Just Add+ Embed Markdown, Diagrams, & Code in Confluence Git",
+     "vendor": "Modus  Create",
+     "vendorMarketplaceUrl": "https://marketplace.atlassian.com/vendors/1212980/modus-create",
+     "vendorUrl": "https://moduscreate.com/",
+     "marketplaceUrl": "https://marketplace.atlassian.com/apps/1211438/just-add-embed-markdown-diagrams-code-in-confluence-git",
+     "docsUrl": "https://atlasauthority.atlassian.net/wiki/spaces/MARKDOWNCLOUD/",
+     "supportUrl": "https://atlasauthority.atlassian.net/servicedesk/customer/portal/1",
+     "summary": "Render Markdown to HTML in Confluence. Insert inline markdown text or a URL in the macro to display the content on your page.",
+     "tagline": "Embed Markdown, Diagram, HTML, PlantUML, LaTeX, AsciiDoc, Graphviz, Mermaid, Swagger, and Open API from Git, Attachments or text",
+     "categories": [
+      "Charts & diagramming",
+      "Integrations",
+      "Documentation",
+      "Macros"
+     ],
+     "installs": 7841,
+     "cloudFortified": true,
+     "logo": "img/apps/just-add-embed-markdown-diagrams-code-in-confluence-git.png"
+    },
+    {
+     "key": "com.comalatech.workflow",
+     "id": "comala-document-management",
+     "name": "Comala Document Management",
+     "vendor": "Appfire",
+     "vendorMarketplaceUrl": "https://marketplace.atlassian.com/vendors/1221170/appfire",
+     "vendorUrl": "https://appfire.com/",
+     "marketplaceUrl": "https://marketplace.atlassian.com/apps/142/comala-document-management",
+     "docsUrl": "https://support.appfire.com/space/CDMC/2192838067/Get+started",
+     "supportUrl": "https://appf.re/support",
+     "summary": "Transform Confluence into a comprehensive document management solution. Comala Document Management lets you personalize and automate workflows to manage Confluence content throughout its lifecycle.",
+     "tagline": "Automated document control for Confluence with full lifecycle visibility & governance-driven workflows that ensure audit readiness",
+     "categories": [
+      "Workflow",
+      "Document management",
+      "Documentation",
+      "Macros"
+     ],
+     "installs": 5873,
+     "cloudFortified": true,
+     "logo": "img/apps/comala-document-management.png"
+    },
+    {
+     "key": "nl.avisi.confluence.plugins.numberedheadings",
+     "id": "numbered-headings",
+     "name": "Numbered Headings",
+     "vendor": "Appfire",
+     "vendorMarketplaceUrl": "https://marketplace.atlassian.com/vendors/1221170/appfire",
+     "vendorUrl": "https://appfire.com/",
+     "marketplaceUrl": "https://marketplace.atlassian.com/apps/16063/numbered-headings",
+     "docsUrl": "https://apps.appf.re/nh/doc/cloud",
+     "supportUrl": "http://appf.re/support",
+     "summary": "Number your headings automatically, so you can focus on your work. Choose between several formatting options or make your own.",
+     "tagline": "Automatically number headings in Confluence, saving time and effort",
+     "categories": [
+      "Themes & styles",
+      "Documentation",
+      "Macros"
+     ],
+     "installs": 5064,
+     "cloudFortified": true,
+     "logo": "img/apps/numbered-headings.png"
+    },
+    {
+     "key": "com.onresolve.confluence.groovy.groovyrunner",
+     "id": "scriptrunner-for-confluence",
+     "name": "ScriptRunner for Confluence",
+     "vendor": "The Adaptavist Group",
+     "vendorMarketplaceUrl": "https://marketplace.atlassian.com/vendors/81/the-adaptavist-group",
+     "vendorUrl": "https://www.theadaptavistgroup.com/",
+     "marketplaceUrl": "https://marketplace.atlassian.com/apps/1215215/scriptrunner-for-confluence",
+     "docsUrl": "https://docs.adaptavist.com/sr4cc/latest",
+     "supportUrl": "https://the-adaptavist-group-support.atlassian.net/servicedesk/customer/portals",
+     "summary": "Automate, customise and bulk-manage Confluence. Create triggered actions, clean-up content and help users self-serve.",
+     "tagline": "Automate, customise and bulk-manage Confluence. Create triggered actions, clean-up content and help users self-serve",
+     "categories": [
+      "Admin tools",
+      "Documentation",
+      "Macros",
+      "Utilities"
+     ],
+     "installs": 4766,
+     "cloudFortified": true,
+     "logo": "img/apps/scriptrunner-for-confluence.png"
     }
    ]
   },
@@ -351,7 +901,8 @@ window.BP_DATA = {
      "type": "Atlassian docs",
      "url": "https://support.atlassian.com/organization-administration/docs/best-practices-for-atlassian-intelligence/"
     }
-   ]
+   ],
+   "apps": []
   },
   {
    "id": "assets",
@@ -392,7 +943,8 @@ window.BP_DATA = {
      "type": "ITIL",
      "url": "https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil-4-practitioner-service-configuration-management-3800"
     }
-   ]
+   ],
+   "apps": []
   }
  ],
  "leaves": [
