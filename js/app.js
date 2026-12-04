@@ -85,8 +85,8 @@
      Progressive disclosure: root -> solutions -> (select) phases -> (select) practices.
      A shared practice is ONE node; it is placed in the column of whichever solution is active. */
   const SOL_POS = {
-    jira: [-2550, -1250], jsm: [-850, -1250], confluence: [850, -1250], rovo: [2550, -1250], assets: [-850, -2500],
-    trello: [-2550, 0], jpd: [-850, 0], loom: [850, 0], statuspage: [2550, 0],
+    jira: [-2550, -1250], jsm: [-850, -1250], statuspage: [850, -1250], confluence: [2550, -1250], assets: [-850, -2500],
+    rovo: [-2550, 0], trello: [-850, 0], jpd: [850, 0], loom: [2550, 0],
     guard: [-2550, 1250], align: [-850, 1250],
   };
   const PH_X = 420, PH_GAP = 104;     // phases form one column to the right of the solution, listed top-down (Initiation first)
@@ -171,9 +171,11 @@
     let el;
     if (n.kind === 'root') {
       el = mk('button', 'node node-root', '<img class="root-logo" src="img/atlassian.svg" alt="" width="56" height="56"><span class="node-title">Atlassian</span>');
+      el.title = 'How the solutions integrate';
     } else if (n.kind === 'solution') {
       el = mk('button', 'node node-solution' + (n.sol.dependsOn ? ' is-moon' : ''),
-        `<img class="node-logo" src="${esc(n.sol.logo)}" alt="" width="44" height="44"><span class="node-title">${esc(n.sol.name)}</span><span class="node-label">${esc(n.sol.name)}</span>`);
+        `<img class="node-logo" src="${esc(n.sol.logo)}" alt="" width="44" height="44"><span class="node-text"><span class="node-title">${esc(n.sol.name)}</span><span class="node-sub">${esc(n.sol.subtitle)}</span></span><span class="node-label">${esc(n.sol.name)}</span>`);
+      el.dataset.sol = n.sol.id;
       el.title = `${n.sol.name} — ${n.sol.subtitle}`;
       el.style.setProperty('--pk', diaOf(n.sol) / 200);
     } else if (n.kind === 'phase') {
@@ -196,7 +198,7 @@
       el.title = l.title + (l.shared ? ' — shared by ' + l.solutions.map((s) => solById[s].name).join(', ') : '');
       el.style.setProperty('--accent', l.shared ? ACCENT_SHARED : solById[l.solutions[0]].accent);
     }
-    el.addEventListener('click', () => go(pathFor(n)));
+    el.addEventListener('click', () => go(n.kind === 'root' ? (state.map ? '/' : '/map') : state.map && n.kind === 'solution' ? '/map/' + n.sol.id : pathFor(n)));
     if (n.sol) el.style.setProperty('--accent', n.sol.accent);
     n.el = el;
     place(n, n.x, n.y);
@@ -217,6 +219,8 @@
 
   /* ---------- routing ---------- */
   function parseHash() {
+    const mm = /^#\/map(?:\/([a-z0-9-]+))?/.exec(location.hash);
+    if (mm) return { sol: null, node: root, map: true, edge: mm[1] || null };
     const m = /^#\/([a-z0-9]+)?(?:\/([a-z0-9-]+(?:\/[a-z0-9-]+)?))?/.exec(location.hash) || [];
     const sol = solById[m[1]];
     if (!sol) return { sol: null, node: root };
@@ -243,10 +247,10 @@
   // The orbit shape adapts to the page: wide pages get flatter, wider ellipses, tall pages near-circular ones, so the system fills the space.
   // Each preset (viewport aspect w/h) was found by numeric search: no two bodies ever overlap (gap >= 45 px) at any rotation angle.
   const PRESETS = [
-    { aspect: 3.25, f: 1.55, angle: { jira: 20.2, confluence: 171.2, jsm: 103.8, rovo: 40, guard: 149.4, statuspage: 265.3, jpd: 329.2, loom: 229.6, trello: 25.5, align: 242.4 }, moon: [450, 234] },
-    { aspect: 2.0, f: 1.55, angle: { jira: 20.2, confluence: 171.2, jsm: 103.8, rovo: 40, guard: 149.4, statuspage: 265.3, jpd: 329.2, loom: 229.6, trello: 25.5, align: 242.4 }, moon: [450, 234] },
-    { aspect: 1.44, f: 1.12, angle: { jira: 20.2, confluence: 171.2, jsm: 105.2, rovo: 40, guard: 149.4, statuspage: 265.3, jpd: 329.2, loom: 229.6, trello: 25.5, align: 242.4 }, moon: [350, 241] },
-    { aspect: 0.7, f: 0.91, angle: { jira: 210.1, confluence: 164.9, jsm: 318, rovo: 78, guard: 352, statuspage: 42.4, jpd: 20.4, loom: 221.7, trello: 21.7, align: 241 }, moon: [228, 269] },
+    { aspect: 3.25, f: 3.4, angle: { jira: 258.4, confluence: 148.9, jsm: 224.5, rovo: 120, guard: 142.8, statuspage: 254.5, jpd: 274.9, loom: 113.1, trello: 178.5, align: 158.4 }, moon: [383, 218] },
+    { aspect: 2.0, f: 2.09, angle: { jira: 289, confluence: 247.4, jsm: 172.5, rovo: 112, guard: 218, statuspage: 202.5, jpd: 93, loom: 234.2, trello: 101, align: 338.7 }, moon: [310, 216] },
+    { aspect: 1.44, f: 1.44, angle: { jira: 123.2, confluence: 343.4, jsm: 220.4, rovo: 28, guard: 325.5, statuspage: 250.4, jpd: 277.2, loom: 186.8, trello: 289.2, align: 247.9 }, moon: [351, 215] },
+    { aspect: 0.7, f: 1.13, angle: { jira: 188.3, confluence: 25.5, jsm: 220.5, rovo: 322, guard: 269.3, statuspage: 250.5, jpd: 44.7, loom: 23.3, trello: 336.3, align: 55.9 }, moon: [264, 215] },
   ];
   // distance follows launch order (sqrt of years since 2002), but neighbouring orbits are kept at least LANE px apart so the rings stay readable
   const LANE = 46, RHO = {};
@@ -278,7 +282,7 @@
     const keep = orb.phi;
     for (let a = 0; a < 360; a += 6) for (let b = 0; b < 360; b += 10) {
       orb.phi = rad(b);
-      SOLS.forEach((sol) => { const [px, py] = orbitXY(sol, rad(a)); x = Math.max(x, Math.abs(px) + diaOf(sol) * ROOT_S / 2); y = Math.max(y, Math.abs(py) + diaOf(sol) * ROOT_S / 2); });
+      SOLS.forEach((sol) => { const [px, py] = orbitXY(sol, rad(a)); x = Math.max(x, Math.abs(px) + diaOf(sol) * ROOT_S / 2); y = Math.max(y, Math.abs(py) + diaOf(sol) * ROOT_S / 2 + 34); });   // +34: the name under the planet
     }
     orb.phi = keep;
     ORBIT_EXT = { x: x + 10, y: y + 10 };
@@ -309,10 +313,11 @@
   }
   function updateLinks() {
     linkRecs.forEach((r) => {
-      if (r.ring) {
-        r.ring.setAttribute('cx', r.node ? r.node.px : 0); r.ring.setAttribute('cy', r.node ? r.node.py : 0);
+      if (r.ring) {   // the orbit lines only change when the layout does: skip identical writes so a frame does not repaint them
         const dep = r.sol.dependsOn, ry = dep ? ORB.moon[1] : rhoOf(r.sol);
-        r.ring.setAttribute('rx', dep ? ORB.moon[0] : ORB.f * ry); r.ring.setAttribute('ry', ry);
+        const v = [r.node ? r.node.px : 0, r.node ? r.node.py : 0, dep ? ORB.moon[0] : ORB.f * ry, ry].map((x) => Math.round(x * 10) / 10);
+        if (!r.v) r.v = [];
+        ['cx', 'cy', 'rx', 'ry'].forEach((k, i) => { if (r.v[i] !== v[i]) { r.ring.setAttribute(k, v[i]); r.v[i] = v[i]; } });
       } else if (r.t) {   // a caption sitting on the visible part of a link (between the planet's edge and the target's edge)
         const dir = Math.sign(r.b.px - r.a.px) || 1;
         const x1 = r.a.px + dir * (diaOf(r.a.sol) * (state.node === r.a ? 1.4 : 1)) / 2, x2 = r.b.px - dir * r.b.el.offsetWidth / 2;
@@ -329,10 +334,10 @@
     return t;
   }
   // called by render(): retarget the planets (start screen <-> inside a solution); returns the travel time still to wait
-  function orbitTarget(sol) {
-    if (sol) orb.focus = sol.node;
+  function orbitTarget(sol, map) {
+    if (sol) orb.focus = sol.node; else if (map) orb.focus = null;
     SOLS.forEach((s) => s.node.el.classList.toggle('orb-focus', s.node === orb.focus));
-    const kt = sol ? 1 : 0;
+    const kt = sol || map ? 1 : 0;
     if (kt !== orb.kt) { orb.kt = kt; orb.theta = wrapPi(orb.theta); orb.omega = 0; }
     document.body.classList.toggle('orb-moving', orb.k !== orb.kt);
     wake();
@@ -448,16 +453,163 @@
     return p;
   }
 
+
+  /* ---------- integration map: an application landscape (C4 system-context style) ----------
+     Solutions are boxes, the Jira family is one boundary, and every documented integration is a labelled connector.
+     Guard and Rovo work across the products, so they sit in a platform band and appear as small badges on what they cover. */
+  const INTEG = window.BP_DATA.integrations || { edges: [], platform: [] };
+  const EDGES = INTEG.edges.filter((e) => solById[e.a] && solById[e.b]);
+  const edgeKey = (e) => e.a + '-' + e.b;
+  const edgeByKey = Object.fromEntries(EDGES.map((e) => [edgeKey(e), e]));
+  const PLATFORM = ['guard', 'rovo'];
+  const isPlat = (e) => PLATFORM.includes(e.a) || PLATFORM.includes(e.b);
+  const MAP_H = 76;
+  const MAP_DIM = { guard: [440, MAP_H], rovo: [440, MAP_H], assets: [230, 64] };
+  const mapDim = (id) => MAP_DIM[id] || [290, MAP_H];
+  const MAP_POS = {
+    jpd: [-560, -250], jira: [-560, -90], jsm: [-560, 95], assets: [-560, 215],
+    confluence: [200, -270], loom: [200, -135], align: [200, 0], trello: [200, 135], statuspage: [200, 270],
+    guard: [-435, 470], rovo: [65, 470],
+  };
+  const MAP_BOXES = [
+    { id: 'jira-family', label: 'Jira product family', x0: -780, y0: -345, x1: -360, y1: 300 },
+    { id: 'others', label: 'Other solutions', x0: 10, y0: -362, x1: 390, y1: 352 },
+    { id: 'platform', label: 'Platform services · across the products', x0: -780, y0: 385, x1: 390, y1: 535, platform: true },
+  ];
+  const MAP_BOX = { x0: -780, y0: -362, x1: 390, y1: 535 };
+  const mapEdges = [], placedLabels = [];
+  const rightOf = (id) => [MAP_POS[id][0] + mapDim(id)[0] / 2, MAP_POS[id][1]];
+  const leftOf = (id) => [MAP_POS[id][0] - mapDim(id)[0] / 2, MAP_POS[id][1]];
+  const topOf = (id) => [MAP_POS[id][0], MAP_POS[id][1] - mapDim(id)[1] / 2];
+  const botOf = (id) => [MAP_POS[id][0], MAP_POS[id][1] + mapDim(id)[1] / 2];
+  const cubic = (p0, c0, c1, p1, t) => [0, 1].map((k) => (1 - t) ** 3 * p0[k] + 3 * (1 - t) ** 2 * t * c0[k] + 3 * (1 - t) * t * t * c1[k] + t ** 3 * p1[k]);
+  // route of one connector; returns the SVG path and a function giving a point on it
+  function routeFor(e) {
+    let a = e.a, b = e.b;
+    if (MAP_POS[a][1] > MAP_POS[b][1] || (MAP_POS[a][1] === MAP_POS[b][1] && MAP_POS[a][0] > MAP_POS[b][0])) [a, b] = [b, a];
+    const pair = [a, b].sort().join();
+    if (pair === 'assets,jira') {   // around the left side, inside the Jira boundary
+      const p0 = leftOf('jira'), p1 = leftOf('assets'), c = -23;
+      return { d: `M${p0[0]},${p0[1]} C${p0[0] + c * 2.6},${p0[1]} ${p1[0] + c * 2.6},${p1[1]} ${p1[0]},${p1[1]}`, at: (t) => cubic(p0, [p0[0] + c * 2.6, p0[1]], [p1[0] + c * 2.6, p1[1]], p1, t) };
+    }
+    if (Math.abs(MAP_POS[a][0] - MAP_POS[b][0]) < 5) {   // stacked: a straight vertical connector
+      const p0 = botOf(a), p1 = topOf(b);
+      return { d: `M${p0[0]},${p0[1]} L${p1[0]},${p1[1]}`, at: (t) => [p0[0], p0[1] + (p1[1] - p0[1]) * t] };
+    }
+    const [l, r] = MAP_POS[a][0] < MAP_POS[b][0] ? [a, b] : [b, a];
+    const p0 = rightOf(l), p1 = leftOf(r), mx = (p0[0] + p1[0]) / 2, c0 = [mx, p0[1]], c1 = [mx, p1[1]];
+    return { d: `M${p0[0]},${p0[1]} C${c0[0]},${c0[1]} ${c1[0]},${c1[1]} ${p1[0]},${p1[1]}`, at: (t) => cubic(p0, c0, c1, p1, t) };
+  }
+  function drawMapLinks(lead) {
+    mapEdges.length = 0; placedLabels.length = 0;
+    const g = document.createElementNS(NS, 'g'); g.setAttribute('class', 'map-links'); g.style.animation = 'link-in .6s var(--ease) ' + lead + 'ms both'; links.appendChild(g);
+    MAP_BOXES.forEach((bx) => {
+      const r = document.createElementNS(NS, 'rect');
+      [['x', bx.x0], ['y', bx.y0], ['width', bx.x1 - bx.x0], ['height', bx.y1 - bx.y0], ['rx', 26]].forEach(([k, v]) => r.setAttribute(k, v));
+      r.setAttribute('class', 'map-box' + (bx.platform ? ' is-platform' : ''));
+      const t = document.createElementNS(NS, 'text'); t.setAttribute('class', 'map-box-label'); t.setAttribute('x', bx.x0 + 20); t.setAttribute('y', bx.y0 + 26); t.textContent = bx.label;
+      g.append(r, t);
+    });
+    const drawn = EDGES.filter((e) => !isPlat(e));
+    drawn.forEach((e) => {
+      const rt = routeFor(e);
+      const grp = document.createElementNS(NS, 'g');
+      grp.setAttribute('class', 'int-edge' + ([e.a, e.b].sort().join() === 'assets,jira' ? ' int-quiet' : '') + (state.edge === edgeKey(e) ? ' is-active' : ''));
+      grp.setAttribute('tabindex', '0'); grp.setAttribute('role', 'link'); grp.setAttribute('aria-label', `${solById[e.a].name} and ${solById[e.b].name}: ${e.label}`);
+      const vis = document.createElementNS(NS, 'path'); vis.setAttribute('d', rt.d); vis.setAttribute('class', 'int-line');
+      const hit = document.createElementNS(NS, 'path'); hit.setAttribute('d', rt.d); hit.setAttribute('class', 'int-hit');
+      // the label sits where no other label is
+      const w = e.label.length * 7.4 + 14;
+      let pos = rt.at(0.5);
+      for (const t of [0.5, 0.42, 0.58, 0.36, 0.64, 0.3, 0.7, 0.24, 0.76]) {
+        const q = rt.at(t);
+        if (!placedLabels.some((o) => Math.abs(o.x - q[0]) < (o.w + w) / 2 + 4 && Math.abs(o.y - q[1]) < 22)) { pos = q; break; }
+      }
+      placedLabels.push({ x: pos[0], y: pos[1], w });
+      const tx = document.createElementNS(NS, 'text'); tx.setAttribute('class', 'int-label'); tx.setAttribute('x', pos[0]); tx.setAttribute('y', pos[1]); tx.textContent = e.label;
+      const tip = document.createElementNS(NS, 'title'); tip.textContent = e.label;
+      grp.append(tip, vis, hit, tx);
+      grp.addEventListener('click', () => go('/map/' + edgeKey(e)));
+      grp.addEventListener('keydown', (ev) => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); go('/map/' + edgeKey(e)); } });
+      grp.addEventListener('pointerenter', () => mapFocus(null, e));
+      grp.addEventListener('pointerleave', () => mapFocus(null, null));
+      g.appendChild(grp); mapEdges.push({ el: grp, e });
+    });
+    // badges: what Guard and Rovo cover
+    SOLS.forEach((x) => {
+      x.node.el.querySelectorAll('.chip').forEach((c) => c.remove());
+      PLATFORM.forEach((pid, k) => {
+        const e = EDGES.find((q) => (q.a === pid && q.b === x.id) || (q.b === pid && q.a === x.id));
+        if (!e || x.id === pid) return;
+        const c = document.createElement('span'); c.className = 'chip chip-' + pid; c.style.right = 14 + k * 30 + 'px';
+        c.title = `${solById[pid].name}: ${e.label}`; c.innerHTML = `<img src="${esc(solById[pid].logo)}" alt="" width="18" height="18">`;
+        x.node.el.appendChild(c);
+      });
+    });
+    mapFocus(null, null);
+  }
+  // hovering or selecting a solution lights up what it works with and quiets the rest
+  function mapFocus(hid, hedge) {
+    if (!state.map) return;
+    const sel = state.edge && solById[state.edge] ? state.edge : null, selEdge = state.edge && edgeByKey[state.edge] ? edgeByKey[state.edge] : null;
+    const id = hid || (hedge ? null : sel), edge = hedge || (hid ? null : selEdge);
+    mapEdges.forEach(({ el, e }) => {
+      const hot = edge ? e === edge : id ? e.a === id || e.b === id : false;
+      el.classList.toggle('is-hot', hot); el.classList.toggle('is-faint', !!(id || edge) && !hot);
+    });
+    const partner = (x) => (edge ? x === edge.a || x === edge.b : x === id || EDGES.some((e) => (e.a === id && e.b === x) || (e.b === id && e.a === x)));
+    SOLS.forEach((x) => {
+      x.node.el.classList.toggle('map-faint', !!(id || edge) && !partner(x.id));
+      x.node.el.classList.toggle('map-sel', !!id && x.id === id);
+    });
+  }
+  SOLS.forEach((x) => { x.node.el.addEventListener('pointerenter', () => mapFocus(x.id, null)); x.node.el.addEventListener('pointerleave', () => mapFocus(null, null)); });
+
+  function renderMapPanel() {
+    panel.hidden = false; document.body.classList.add('has-panel'); panel.style.setProperty('--accent', '#6f8fa8');
+    const pair = (e, px = 22) => `<span class="pair"><img src="${esc(solById[e.a].logo)}" alt="" width="${px}" height="${px}"><img src="${esc(solById[e.b].logo)}" alt="" width="${px}" height="${px}"></span>`;
+    const e = state.edge && edgeByKey[state.edge], ms = !e && state.edge && solById[state.edge];
+    const row = (x, self) => { const o = x.a === self ? x.b : x.a; return `<li><a href="#/map/${edgeKey(x)}"><span class="pair"><img src="${esc(solById[o].logo)}" alt="" width="26" height="26"></span><span class="int-li"><span class="int-li-name">${esc(solById[o].name)}</span><span class="int-li-meta">${esc(x.label)}</span></span></a></li>`; };
+    let html;
+    if (e) {
+      html = `<p class="eyebrow">Integration</p><h2 class="with-logo int-head">${pair(e, 34)}<span>${esc(solById[e.a].name)} ↔ ${esc(solById[e.b].name)}</span></h2>` +
+        `<p class="tagline">${esc(e.label)}</p><div class="prose lead"><p>${esc(e.summary)}</p></div>` +
+        `<ul class="int-open"><li><a href="#/map/${e.a}">${esc(solById[e.a].name)}: everything it works with →</a></li><li><a href="#/map/${e.b}">${esc(solById[e.b].name)}: everything it works with →</a></li></ul>` +
+        refList(e.refs, 'Sources');
+    } else if (ms) {
+      const mine = EDGES.filter((x) => x.a === ms.id || x.b === ms.id);
+      const direct = mine.filter((x) => !isPlat(x)), plat = mine.filter(isPlat);
+      html = `<p class="eyebrow">Works together with</p><h2 class="with-logo"><img src="${esc(ms.logo)}" alt="" width="36" height="36">${esc(ms.name)}</h2>` +
+        (ms.tagline ? `<p class="tagline">${esc(ms.tagline)}</p>` : '') +
+        (PLATFORM.includes(ms.id)
+          ? `<div class="prose lead"><p>${esc(ms.name)} works across the Atlassian products rather than through one connection. The solutions it covers:</p></div>`
+          : '') +
+        (direct.length ? `<h3 class="section-label">Native integrations <b class="count">${direct.length}</b></h3><ul class="int-list">${direct.map((x) => row(x, ms.id)).join('')}</ul>` : '') +
+        (plat.length ? `<h3 class="section-label">${PLATFORM.includes(ms.id) ? 'Covers' : 'Platform services'} <b class="count">${plat.length}</b></h3><ul class="int-list">${plat.map((x) => row(x, ms.id)).join('')}</ul>` : '') +
+        (!mine.length ? '<p class="dep-note">No documented integration with the other solutions in this map.</p>' : '') +
+        `<ul class="int-open"><li><a href="#/${ms.id}">Open ${esc(ms.name)} best practices →</a></li></ul>`;
+    } else {
+      const plat = (INTEG.platform || []).map((q) => `<li class="plat"><span class="plat-label">${esc(q.label)}</span><span class="plat-logos">${q.applies.filter((i) => solById[i]).map((i) => `<img src="${esc(solById[i].logo)}" alt="${esc(solById[i].name)}" title="${esc(solById[i].name)}" width="20" height="20">`).join('')}</span><span class="plat-text">${esc(q.summary)}</span>${refList(q.refs, 'Sources')}</li>`).join('');
+      html = `<p class="eyebrow">Atlassian</p><h2>What works together</h2>` +
+        `<div class="prose lead"><p>An application landscape of the native Atlassian solutions. A labelled line is a documented integration between two solutions. The platform band shows Guard and Rovo, which work across the products; the small badges on a box show what covers it.</p><p>Select a solution to see everything it works with, or select a line for what the integration does and where Atlassian documents it.</p></div>` +
+        (plat ? `<h3 class="section-label">Across the platform</h3><ul class="plat-list">${plat}</ul>` : '');
+    }
+    panelScroll.innerHTML = html + `<p class="panel-contact">${contactHtml}</p>`;
+    measurePanel(); sizePanel();
+    panelNav.innerHTML = `<a class="btn ghost" href="#/"><span>← Start</span></a>` + (e || ms ? `<a class="btn primary" href="#/map"><span>Whole map →</span></a>` : '');
+  }
+
   function render() {
     state = parseHash();
     const { sol, node } = state;
-    document.body.dataset.level = node.kind;
+    document.body.dataset.level = state.map ? 'map' : node.kind;
     const trail = new Set();
     if (sol) for (let n = node; n; n = parentOf(n, sol)) trail.add(n);
     const activeStation = !sol ? null : node.kind === 'station' ? node : node.kind === 'app' ? node.station : node.kind === 'solution' ? stationNodes[sol.id] || null : null;   // the planet shows its apps just like its satellite does
     const activePhase = !sol ? null : node.kind === 'phase' ? node : node.kind === 'leaf' ? phaseNodes[sol.id][node.leaf.phase] : null;
 
-    const lead = orbitTarget(sol);   // children wait for a planet that is still travelling to its place
+    SOLS.forEach((x) => { [x.x, x.y] = (state.map ? MAP_POS : SOL_POS)[x.id] || [0, 0]; x.node.x = x.x; x.node.y = x.y; });   // the same planets, laid out as a mind map
+    const lead = orbitTarget(sol, state.map);   // children wait for a planet that is still travelling to its place
     const stagN = { phase: 0, leaf: 0, app: 0 };
     const dockWait = activeStation && activeStation.e < 1 ? 750 : 0;   // apps appear once the station has docked
     nodes.forEach((n) => {
@@ -492,7 +644,7 @@
       } else if (n.kind === 'solution') {
         if (sol && n.sol === sol) cls = node.kind === 'solution' ? 'is-active' : 'is-trail';
         else if (sol) cls = 'is-dim';
-      } else if (sol) cls = 'is-hidden'; // the Atlassian node only belongs on the start screen
+      } else if (sol || state.map) cls = 'is-hidden'; // the Atlassian node only belongs on the start screen
       if (cls) el.classList.add(cls);
       const hidden = cls === 'is-hidden';
       if (n.kind === 'phase' || n.kind === 'leaf' || n.kind === 'station' || n.kind === 'app') {   // children appear one by one
@@ -510,7 +662,7 @@
     placeSolutions();
     // links are redrawn for what is currently visible
     links.innerHTML = ''; linkRecs.length = 0;
-    if (!sol) drawStartLinks();
+    if (state.map) drawMapLinks(lead); else if (!sol) drawStartLinks();
     if (sol) {
       const pns = Object.values(phaseNodes[sol.id]), activeIdx = pns.indexOf(activePhase);
       const st = stationNodes[sol.id];
@@ -529,9 +681,9 @@
     stationSync(sol, activeStation, lead);
     renderCrumbs(sol, node);
     renderPanel(sol, node);
-    hint.textContent = node.kind === 'root' ? 'Select a solution to begin' : node.kind === 'solution' ? (stationNodes[sol.id] ? 'Select a phase or an app' : 'Select a phase') : node.kind === 'phase' ? 'Select a practice' : node.kind === 'station' ? 'Select an app' : '';
-    hint.classList.toggle('show', node.kind === 'root' || node.kind === 'solution' || node.kind === 'phase' || node.kind === 'station');
-    document.title = (node.kind === 'root' ? '' : title(node) + ' · ') + 'Atlassian Best Practices';
+    hint.textContent = state.map ? 'Select a solution or a connection' : node.kind === 'root' ? 'Select a solution to begin' : node.kind === 'solution' ? (stationNodes[sol.id] ? 'Select a phase or an app' : 'Select a phase') : node.kind === 'phase' ? 'Select a practice' : node.kind === 'station' ? 'Select an app' : '';
+    hint.classList.toggle('show', state.map || node.kind === 'root' || node.kind === 'solution' || node.kind === 'phase' || node.kind === 'station');
+    document.title = (state.map ? 'Integrations · ' : node.kind === 'root' ? '' : title(node) + ' · ') + 'Atlassian Best Practices';
     camera();
     panelScroll.scrollTop = 0;
   }
@@ -541,7 +693,12 @@
 
   function renderCrumbs(sol, node) {
     const parts = ['<a href="#/">Start</a>'];
-    if (sol) {
+    if (state.map) {
+      const e = state.edge && edgeByKey[state.edge], ms = state.edge && solById[state.edge];
+      parts.push(e || ms ? '<a href="#/map">Integration map</a>' : '<span aria-current="page">Integration map</span>');
+      if (e) parts.push(`<span aria-current="page">${esc(solById[e.a].name)} ↔ ${esc(solById[e.b].name)}</span>`);
+      else if (ms) parts.push(`<span aria-current="page">${esc(ms.name)}</span>`);
+    } else if (sol) {
       const chain = [];
       for (let n = node; n; n = parentOf(n, sol)) if (n.kind !== 'root') chain.unshift(n);
       chain.forEach((n, i) => {
@@ -575,6 +732,7 @@
   const appItem = (a, sol) => `<li><a href="#/${sol.id}/app-${a.id}">${a.logo ? `<img src="${esc(a.logo)}" alt="" width="28" height="28">` : '<span class="app-dot"></span>'}<span class="app-li-text"><span class="app-li-name">${esc(a.name)}</span><span class="app-li-meta">${esc(a.vendor)}${a.installs != null ? ' · ' + a.installs.toLocaleString('en-US') + ' installs' : ''}</span></span></a></li>`;
 
   function renderPanel(sol, node) {
+    if (state.map) { renderMapPanel(); return; }
     if (!sol) { panel.hidden = true; document.body.classList.remove('has-panel'); return; }
     panel.hidden = false;
     document.body.classList.add('has-panel');
@@ -692,7 +850,10 @@
     const { sol, node } = state;
     const v = viewport();
     let fx = node.kind === 'solution' ? node.x : node.px, fy = node.kind === 'solution' ? node.y : node.py, s = 1;
-    if (node.kind === 'root') {
+    if (state.map) {
+      fx = (MAP_BOX.x0 + MAP_BOX.x1) / 2; fy = (MAP_BOX.y0 + MAP_BOX.y1) / 2;
+      s = Math.min(v.w / (MAP_BOX.x1 - MAP_BOX.x0 + 60), v.h / (MAP_BOX.y1 - MAP_BOX.y0 + 40), 1.3);
+    } else if (node.kind === 'root') {
       fx = 0; fy = 0;
       adaptOrbit(v);
       // fit the whole solar system to the page (zooms in on large screens too, with a small margin)
@@ -716,6 +877,7 @@
     if (e.altKey || e.ctrlKey || e.metaKey) return;
     if (/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName)) return;
     const { sol, node } = state;
+    if (state.map) { if (e.key === 'Escape') { go(state.edge ? '/map' : '/'); e.preventDefault(); } return; }
     if (!sol) return;
     const i = sol.seq.indexOf(node);
     if (e.key === 'ArrowRight' || e.key === 'j') { if (sol.seq[i + 1]) go(pathFor(sol.seq[i + 1], sol)); }

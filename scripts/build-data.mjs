@@ -184,7 +184,11 @@ for (const l of leaves) for (const id of l.related) { const o = byId.get(id); if
 const appsPath = join(root, 'content', 'apps.json');
 const appsFile = existsSync(appsPath) ? JSON.parse(readFileSync(appsPath, 'utf8')) : { apps: {} };
 for (const s of solutions) s.apps = appsFile.apps[s.id] || [];
-const data = { updated: new Date().toISOString().slice(0, 10), appsFetched: appsFile.fetched || null, phases, general: phaseRefs?.general || [], solutions, leaves };
+const integrations = readJson(join(root, 'content', 'integrations.json')) || { edges: [], platform: [] };
+const known = new Set(SOLUTIONS.map((x) => x.id));
+integrations.edges = integrations.edges.filter((e) => (known.has(e.a) && known.has(e.b)) || (warn(`integration ${e.a}-${e.b}: unknown solution`), false));
+integrations.platform = (integrations.platform || []).map((q) => ({ ...q, applies: q.applies.filter((i) => known.has(i)) }));
+const data = { updated: new Date().toISOString().slice(0, 10), appsFetched: appsFile.fetched || null, phases, general: phaseRefs?.general || [], integrations, solutions, leaves };
 writeFileSync(join(root, 'js', 'data.js'), 'window.BP_DATA = ' + JSON.stringify(data, null, 1) + ';\n');
 for (const s of solutions) {
   const ls = leaves.filter((l) => l.solutions.includes(s.id));

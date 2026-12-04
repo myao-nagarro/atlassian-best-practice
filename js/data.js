@@ -195,6 +195,485 @@ window.BP_DATA = {
    "url": "https://community.atlassian.com/learning/course/streamline-jira-administration-with-effective-governance"
   }
  ],
+ "integrations": {
+  "edges": [
+   {
+    "a": "jira",
+    "b": "confluence",
+    "label": "Link work and docs",
+    "summary": "Jira work items can link to Confluence pages, and Confluence pages can reference and list Jira work items, so requirements and delivery stay connected.",
+    "refs": [
+     {
+      "title": "Use Jira and Confluence together",
+      "publisher": "Atlassian",
+      "type": "Atlassian docs",
+      "url": "https://support.atlassian.com/confluence-cloud/docs/use-jira-and-confluence-together/"
+     },
+     {
+      "title": "Link work items to each other, or link to other information from work items",
+      "publisher": "Atlassian",
+      "type": "Atlassian docs",
+      "url": "https://support.atlassian.com/jira-service-management-cloud/docs/link-issues-pages-and-app-content-from-the-issue-view/"
+     }
+    ]
+   },
+   {
+    "a": "jira",
+    "b": "jsm",
+    "label": "Escalate to developers",
+    "summary": "Service agents can create a linked work item or escalate a request to a development team's Jira space; the agent keeps the customer conversation and is updated when the developer resolves it.",
+    "refs": [
+     {
+      "title": "Create linked work items to collaborate with other Jira products",
+      "publisher": "Atlassian",
+      "type": "Atlassian docs",
+      "url": "https://support.atlassian.com/jira-service-management-cloud/docs/create-linked-issues-to-collaborate-with-other-jira-products/"
+     },
+     {
+      "title": "Escalate a work item to developers",
+      "publisher": "Atlassian",
+      "type": "Atlassian docs",
+      "url": "https://support.atlassian.com/jira-service-management-cloud/docs/escalate-an-issue-to-developers/"
+     }
+    ]
+   },
+   {
+    "a": "jsm",
+    "b": "assets",
+    "label": "Asset records on requests",
+    "summary": "Assets is the asset and configuration database in Jira Service Management; objects can be linked to work items such as incidents and requests.",
+    "refs": [
+     {
+      "title": "What is Assets?",
+      "publisher": "Atlassian",
+      "type": "Atlassian docs",
+      "url": "https://support.atlassian.com/jira-service-management-cloud/docs/get-started-with-assets-in-jira-service-management/"
+     },
+     {
+      "title": "Connect Assets schemas with incidents",
+      "publisher": "Atlassian",
+      "type": "Atlassian docs",
+      "url": "https://support.atlassian.com/jira-service-management-cloud/docs/connect-assets-schemas-with-incidents/"
+     }
+    ]
+   },
+   {
+    "a": "assets",
+    "b": "jira",
+    "label": "Assets in Jira work items",
+    "summary": "The Assets object field and the linked assets section let a Jira work item reference Assets objects, with the link visible from the object as well.",
+    "refs": [
+     {
+      "title": "Assets in Jira vs Assets in Jira Service Management",
+      "publisher": "Atlassian",
+      "type": "Atlassian docs",
+      "url": "https://support.atlassian.com/assets/docs/assets-in-jira-vs-assets-in-jira-service-management/"
+     },
+     {
+      "title": "Link an asset to a work item",
+      "publisher": "Atlassian",
+      "type": "Atlassian docs",
+      "url": "https://support.atlassian.com/jira-service-management-cloud/docs/link-an-asset-to-a-work-item/"
+     }
+    ]
+   },
+   {
+    "a": "jsm",
+    "b": "statuspage",
+    "label": "Incident status updates",
+    "summary": "Statuspage incidents and Jira Service Management alerts can be connected, and stakeholder updates can be posted to a status page directly from a JSM incident.",
+    "refs": [
+     {
+      "title": "Integrate with Statuspage",
+      "publisher": "Atlassian",
+      "type": "Atlassian docs",
+      "url": "https://support.atlassian.com/jira-service-management-cloud/docs/integrate-with-statuspage/"
+     },
+     {
+      "title": "Post stakeholder updates directly from incidents",
+      "publisher": "Atlassian",
+      "type": "Atlassian docs",
+      "url": "https://support.atlassian.com/jira-service-management-cloud/docs/post-stakeholder-updates-directly-from-incidents/"
+     }
+    ]
+   },
+   {
+    "a": "jira",
+    "b": "statuspage",
+    "label": "Link incidents to Jira",
+    "summary": "Statuspage has a Jira integration that connects Statuspage incidents with Jira work.",
+    "refs": [
+     {
+      "title": "Set up the Jira integration",
+      "publisher": "Atlassian",
+      "type": "Atlassian docs",
+      "url": "https://support.atlassian.com/statuspage/docs/set-up-the-jira-software-integration/"
+     }
+    ]
+   },
+   {
+    "a": "jira",
+    "b": "jpd",
+    "label": "Ideas to delivery work",
+    "summary": "From an idea's delivery panel you can create or link Jira epics and work items; a delivery progress bar shows their status back on the idea.",
+    "refs": [
+     {
+      "title": "Link an idea to a Jira work item",
+      "publisher": "Atlassian",
+      "type": "Atlassian docs",
+      "url": "https://support.atlassian.com/jira-product-discovery/docs/link-an-idea-to-a-jira-issue/"
+     },
+     {
+      "title": "Integrate with other products and apps",
+      "publisher": "Atlassian",
+      "type": "Atlassian docs",
+      "url": "https://support.atlassian.com/jira-product-discovery/docs/integrate-with-other-products-and-apps/"
+     }
+    ]
+   },
+   {
+    "a": "jpd",
+    "b": "confluence",
+    "label": "Specs and research links",
+    "summary": "Confluence pages can be linked from ideas, and Confluence content can be used as insights and ideas in Jira Product Discovery.",
+    "refs": [
+     {
+      "title": "Use Confluence with Jira Product Discovery",
+      "publisher": "Atlassian",
+      "type": "Atlassian docs",
+      "url": "https://support.atlassian.com/jira-product-discovery/docs/use-confluence-with-jira-product-discovery/"
+     }
+    ]
+   },
+   {
+    "a": "jira",
+    "b": "align",
+    "label": "Jira connector sync",
+    "summary": "Jira Align connects to Jira through a connector that maps Jira work types, such as epics to features, and syncs work between the two.",
+    "refs": [
+     {
+      "title": "Jira Connector for Jira Align - Supported Jira Structures",
+      "publisher": "Atlassian",
+      "type": "Atlassian docs",
+      "url": "https://support.atlassian.com/jira-align/kb/jira-connector-for-jira-align-supported-jira-structures/"
+     },
+     {
+      "title": "How to force the sync of Jira data into Jira Align",
+      "publisher": "Atlassian",
+      "type": "Atlassian docs",
+      "url": "https://support.atlassian.com/jira-align/kb/how-to-force-the-sync-of-jira-data-into-jira-align/"
+     }
+    ]
+   },
+   {
+    "a": "jira",
+    "b": "loom",
+    "label": "Record video in work items",
+    "summary": "Loom videos can be recorded or pasted into Jira Cloud work items, descriptions and comments, and appear in the work item's attachments.",
+    "refs": [
+     {
+      "title": "Use Loom in Jira Cloud",
+      "publisher": "Atlassian",
+      "type": "Atlassian docs",
+      "url": "https://support.atlassian.com/jira-software-cloud/docs/use-loom-in-jira-cloud/"
+     },
+     {
+      "title": "Use Loom with Jira and Confluence",
+      "publisher": "Atlassian",
+      "type": "Atlassian docs",
+      "url": "https://support.atlassian.com/loom/docs/use-loom-with-jira-and-confluence/"
+     }
+    ]
+   },
+   {
+    "a": "confluence",
+    "b": "loom",
+    "label": "Record and embed video",
+    "summary": "Loom can record from the Confluence toolbar, and pasted Loom links embed in pages as Smart Links.",
+    "refs": [
+     {
+      "title": "Use Loom with Jira and Confluence",
+      "publisher": "Atlassian",
+      "type": "Atlassian docs",
+      "url": "https://support.atlassian.com/loom/docs/use-loom-with-jira-and-confluence/"
+     }
+    ]
+   },
+   {
+    "a": "jira",
+    "b": "trello",
+    "label": "Attach work items to cards",
+    "summary": "Jira work items can be attached to Trello cards, showing details and allowing status changes from the card. Note that the older Jira Power-Up is being retired in favour of this built-in integration.",
+    "refs": [
+     {
+      "title": "Use Jira in Trello",
+      "publisher": "Atlassian",
+      "type": "Atlassian docs",
+      "url": "https://support.atlassian.com/trello/docs/using-the-jira-power-up"
+     }
+    ]
+   },
+   {
+    "a": "jsm",
+    "b": "confluence",
+    "label": "Knowledge base articles",
+    "summary": "A Confluence space, folder or pages can be linked as the knowledge base of a service project, so articles appear in the help center and search.",
+    "refs": [
+     {
+      "title": "Link a Confluence source to your knowledge base",
+      "publisher": "Atlassian",
+      "type": "Atlassian docs",
+      "url": "https://support.atlassian.com/jira-service-management-cloud/docs/link-confluence-spaces-to-your-service-project/"
+     }
+    ]
+   },
+   {
+    "a": "rovo",
+    "b": "jira",
+    "label": "Rovo Chat and Search",
+    "summary": "Rovo Chat is available in Jira, and Rovo Search combines Jira results with other connected apps while respecting permissions.",
+    "refs": [
+     {
+      "title": "What is Rovo?",
+      "publisher": "Atlassian",
+      "type": "Atlassian docs",
+      "url": "https://support.atlassian.com/rovo/docs/what-is-rovo/"
+     }
+    ]
+   },
+   {
+    "a": "rovo",
+    "b": "confluence",
+    "label": "Rovo Chat and Search",
+    "summary": "Rovo Chat is available in Confluence, and Rovo Search includes Confluence content in its results.",
+    "refs": [
+     {
+      "title": "What is Rovo?",
+      "publisher": "Atlassian",
+      "type": "Atlassian docs",
+      "url": "https://support.atlassian.com/rovo/docs/what-is-rovo/"
+     }
+    ]
+   },
+   {
+    "a": "rovo",
+    "b": "jsm",
+    "label": "Rovo in service work",
+    "summary": "Rovo Chat is available in Jira Service Management, and JSM is listed among Rovo connectors.",
+    "refs": [
+     {
+      "title": "What is Rovo?",
+      "publisher": "Atlassian",
+      "type": "Atlassian docs",
+      "url": "https://support.atlassian.com/rovo/docs/what-is-rovo/"
+     },
+     {
+      "title": "Available Rovo Connectors",
+      "publisher": "Atlassian",
+      "type": "Atlassian docs",
+      "url": "https://www.atlassian.com/software/rovo/connectors"
+     }
+    ]
+   },
+   {
+    "a": "rovo",
+    "b": "jpd",
+    "label": "Rovo Chat in discovery",
+    "summary": "Rovo Chat is available in Jira Product Discovery.",
+    "refs": [
+     {
+      "title": "What is Rovo?",
+      "publisher": "Atlassian",
+      "type": "Atlassian docs",
+      "url": "https://support.atlassian.com/rovo/docs/what-is-rovo/"
+     }
+    ]
+   },
+   {
+    "a": "rovo",
+    "b": "trello",
+    "label": "Search Trello cards",
+    "summary": "Trello is listed as a Rovo connector so cards and tasks can be found through Rovo Search.",
+    "refs": [
+     {
+      "title": "Available Rovo Connectors",
+      "publisher": "Atlassian",
+      "type": "Atlassian docs",
+      "url": "https://www.atlassian.com/software/rovo/connectors"
+     }
+    ]
+   },
+   {
+    "a": "guard",
+    "b": "jira",
+    "label": "SSO and data policies",
+    "summary": "Atlassian Guard Standard covers SAML SSO, data security policies and audit logs for Jira; Premium adds data classification.",
+    "refs": [
+     {
+      "title": "Atlassian Guard app and plan availability",
+      "publisher": "Atlassian",
+      "type": "Atlassian docs",
+      "url": "https://support.atlassian.com/security-and-access-policies/docs/atlassian-guard-product-and-plan-availability/"
+     }
+    ]
+   },
+   {
+    "a": "guard",
+    "b": "confluence",
+    "label": "SSO and data policies",
+    "summary": "Atlassian Guard covers SAML SSO, data security policies, audit logs and, on Premium, data classification and content scanning for Confluence.",
+    "refs": [
+     {
+      "title": "Atlassian Guard app and plan availability",
+      "publisher": "Atlassian",
+      "type": "Atlassian docs",
+      "url": "https://support.atlassian.com/security-and-access-policies/docs/atlassian-guard-product-and-plan-availability/"
+     }
+    ]
+   },
+   {
+    "a": "guard",
+    "b": "jsm",
+    "label": "SSO and data policies",
+    "summary": "Atlassian Guard Standard covers SAML SSO, data security policies and audit logs for Jira Service Management.",
+    "refs": [
+     {
+      "title": "Atlassian Guard app and plan availability",
+      "publisher": "Atlassian",
+      "type": "Atlassian docs",
+      "url": "https://support.atlassian.com/security-and-access-policies/docs/atlassian-guard-product-and-plan-availability/"
+     }
+    ]
+   },
+   {
+    "a": "guard",
+    "b": "trello",
+    "label": "Managed accounts and SSO",
+    "summary": "Atlassian Guard Standard lists Trello among the products where SAML SSO and security policies apply.",
+    "refs": [
+     {
+      "title": "Atlassian Guard Pricing",
+      "publisher": "Atlassian",
+      "type": "Atlassian docs",
+      "url": "https://www.atlassian.com/software/guard/pricing"
+     },
+     {
+      "title": "Atlassian Guard app and plan availability",
+      "publisher": "Atlassian",
+      "type": "Atlassian docs",
+      "url": "https://support.atlassian.com/security-and-access-policies/docs/atlassian-guard-product-and-plan-availability/"
+     }
+    ]
+   },
+   {
+    "a": "guard",
+    "b": "statuspage",
+    "label": "SSO for Statuspage",
+    "summary": "Atlassian Guard Standard lists Statuspage among the products covered by SAML SSO and managed-user policies.",
+    "refs": [
+     {
+      "title": "Atlassian Guard Pricing",
+      "publisher": "Atlassian",
+      "type": "Atlassian docs",
+      "url": "https://www.atlassian.com/software/guard/pricing"
+     }
+    ]
+   },
+   {
+    "a": "guard",
+    "b": "jpd",
+    "label": "SSO for discovery",
+    "summary": "SAML SSO under Atlassian Guard Standard covers Jira Product Discovery.",
+    "refs": [
+     {
+      "title": "Atlassian Guard app and plan availability",
+      "publisher": "Atlassian",
+      "type": "Atlassian docs",
+      "url": "https://support.atlassian.com/security-and-access-policies/docs/atlassian-guard-product-and-plan-availability/"
+     }
+    ]
+   },
+   {
+    "a": "guard",
+    "b": "align",
+    "label": "SSO for Jira Align",
+    "summary": "SAML SSO under Atlassian Guard Standard covers Jira Align.",
+    "refs": [
+     {
+      "title": "Atlassian Guard app and plan availability",
+      "publisher": "Atlassian",
+      "type": "Atlassian docs",
+      "url": "https://support.atlassian.com/security-and-access-policies/docs/atlassian-guard-product-and-plan-availability/"
+     }
+    ]
+   },
+   {
+    "a": "guard",
+    "b": "rovo",
+    "label": "Mobile app policies",
+    "summary": "Guard Standard mobile app policies apply to the Rovo mobile app, alongside Jira Cloud and Confluence Cloud.",
+    "refs": [
+     {
+      "title": "Atlassian Guard app and plan availability",
+      "publisher": "Atlassian",
+      "type": "Atlassian docs",
+      "url": "https://support.atlassian.com/security-and-access-policies/docs/atlassian-guard-product-and-plan-availability/"
+     }
+    ]
+   }
+  ],
+  "platform": [
+   {
+    "id": "rovo",
+    "label": "AI across products",
+    "applies": [
+     "jira",
+     "confluence",
+     "jsm",
+     "jpd",
+     "trello",
+     "loom"
+    ],
+    "summary": "Rovo Chat is available in Jira, Jira Service Management, Jira Product Discovery and Confluence. Rovo Search combines results from Atlassian apps and connected third-party apps and respects existing permissions. Connectors list JSM and Trello, and Loom transcripts are searchable.",
+    "refs": [
+     {
+      "title": "What is Rovo?",
+      "publisher": "Atlassian",
+      "type": "Atlassian docs",
+      "url": "https://support.atlassian.com/rovo/docs/what-is-rovo/"
+     },
+     {
+      "title": "Available Rovo Connectors",
+      "publisher": "Atlassian",
+      "type": "Atlassian docs",
+      "url": "https://www.atlassian.com/software/rovo/connectors"
+     }
+    ]
+   },
+   {
+    "id": "guard-sso",
+    "label": "Central identity and SSO",
+    "applies": [
+     "jira",
+     "jsm",
+     "jpd",
+     "align",
+     "confluence",
+     "trello",
+     "statuspage"
+    ],
+    "summary": "Atlassian Guard Standard SAML single sign-on applies to Jira, Jira Service Management, Jira Product Discovery, Jira Align, Confluence, Bitbucket, Trello and Statuspage. Data security policies and audit logs apply to Jira, Jira Service Management and Confluence only.",
+    "refs": [
+     {
+      "title": "Atlassian Guard app and plan availability",
+      "publisher": "Atlassian",
+      "type": "Atlassian docs",
+      "url": "https://support.atlassian.com/security-and-access-policies/docs/atlassian-guard-product-and-plan-availability/"
+     }
+    ]
+   }
+  ]
+ },
  "solutions": [
   {
    "id": "jira",
