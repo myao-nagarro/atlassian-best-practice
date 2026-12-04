@@ -375,6 +375,8 @@ These six decisions will have more impact on long-term success than any workflow
 
 ---
 
+---
+
 <!-- research:begin -->
 
 ## Research addendum
@@ -817,5 +819,73 @@ Aggressive automation needs oversight. Atlassian advises keeping rule load manag
 - [Jira Service Management Cloud documentation](https://support.atlassian.com/jira-service-management-cloud/resources/) — Atlassian (Atlassian docs)
 - [ITIL 4 Management Practices 2023](https://www.peoplecert.org/news-and-announcements/2023/itil-4-management-practices-2023) — PeopleCert (ITIL)
 - [ISO/IEC 20000-1:2018 - Information technology — Service management — Part 1: Service management system requirements](https://www.iso.org/standard/70636.html) — ISO (ISO)
+
+### Marketplace apps
+
+The most installed Atlassian Marketplace apps for Jira Service Management (listing data from the [Atlassian Marketplace](https://marketplace.atlassian.com), fetched 2026-12-04). App names and logos belong to their vendors.
+
+#### Microsoft 365 for Jira & JSM (Teams & Outlook Integration)
+
+yasoon - Microsoft 365 for Jira · 5,270 installs
+
+Connect Microsoft Teams and Outlook with Jira and Jira Service Management — bringing chats, emails, and meetings directly into your work items and requests. A seamless integration that keeps communication connected to the work.
+
+[Marketplace](https://marketplace.atlassian.com/apps/1213138/microsoft-365-for-jira-jsm-teams-outlook-integration) · [Vendor website](https://www.yasoon.com/) · [Documentation](https://support.yasoon.com/M365FJ/) · [Support](https://yasoon.atlassian.net/servicedesk/customer/portal/3)
+
+#### Extension for Jira Service Management
+
+Deviniti · 5,231 installs
+
+Extension for Jira Service Management improves the Customer Portal with dynamic forms, bundled fields, and extra request details. It reduces clutter, ensures accurate data collection, and helps agents resolve issues faster.
+
+[Marketplace](https://marketplace.atlassian.com/apps/1212161/extension-for-jira-service-management) · [Vendor website](https://deviniti.com/) · [Documentation](https://deviniti.com/support/addon/cloud/extension/latest/about) · [Support](https://deviniti.com/support/)
+
+#### Statuspage for Jira Service Management
+
+Atlassian · 3,917 installs
+
+Downtime can result in your support team getting flooded by repetitive support tickets asking why your website or app is down. Prevent these unnecessary support tickets by surfacing relevant status information before your customers create a ticket.
+
+[Marketplace](https://marketplace.atlassian.com/apps/1216079/statuspage-for-jira-service-management) · [Vendor website](https://www.atlassian.com/) · [Documentation](https://support.atlassian.com/statuspage/docs/set-up-a-jira-service-management-integration/) · [Support](https://support.atlassian.com/statuspage/)
+
+#### My Requests Extension for Jira Service Management
+
+Deviniti · 1,502 installs
+
+My Requests Extension for Jira Service Management gives you control over the Requests page with configurable fields, saved filters, user scopes, export options, and "View as" functionality. It enhances visibility, usability, and access for end users.
+
+[Marketplace](https://marketplace.atlassian.com/apps/1219647/my-requests-extension-for-jira-service-management) · [Vendor website](https://deviniti.com/) · [Documentation](https://deviniti.com/support/addon/cloud/my-requests/latest/about) · [Support](https://deviniti.com/support/)
+
+#### Advanced Portal Reports for Jira Service Management
+
+Nemetschek Bulgaria · 1,394 installs
+
+Advanced Portal Reports brings request visibility, reporting, and prioritization directly into the Jira Service Management portal, without extra Jira licenses or agent overhead.
+
+[Marketplace](https://marketplace.atlassian.com/apps/1219230/advanced-portal-reports-for-jira-service-management) · [Vendor website](https://tools4teams.nemetschek.bg/marketplace-apps/advanced-portal-report) · [Documentation](https://tools4teams.atlassian.net/wiki/spaces/APRFJSM/overview?homepageId=1507721357) · [Support](https://tools4teams.atlassian.net/servicedesk/customer/portal/1)
+
+#### Chat for Jira Service Management
+
+Appfire · 1,130 installs
+
+Faster request resolution and higher customer satisfaction through live chat widgets on your Jira Service Management customer portal or on any website. Full integration with request queues and issue views. No external 3rd party software required.
+
+[Marketplace](https://marketplace.atlassian.com/apps/1218891/chat-for-jira-service-management) · [Vendor website](https://appfire.com/) · [Documentation](https://support.appfire.com/space/CHAT/57212929/Get+started) · [Support](https://appf.re/support)
+
+#### Actions for Jira Service Management
+
+Deviniti · 1,039 installs
+
+Add self-service actions to the Customer Portal. Enforce required fields at transitions, capture decisions on tickets, allow drafts and safe post-submit edits, show Request Progress, and keep sensitive fields scoped—no scripts or automation needed.
+
+[Marketplace](https://marketplace.atlassian.com/apps/1213697/actions-for-jira-service-management) · [Vendor website](https://deviniti.com/) · [Documentation](https://deviniti.com/support/addon/cloud/actions/latest/about/) · [Support](https://deviniti.atlassian.net/servicedesk/customer/portal/1/group/-1)
+
+#### Theme Extension for Jira Service Management
+
+Deviniti · 803 installs
+
+Theme Extension offers extra color themes and design options for Jira Service Management. It enables matching the Customer Portal's look to the company's brand image. Adjustable templates help build an accessible Help Center without technical skills.
+
+[Marketplace](https://marketplace.atlassian.com/apps/1220300/theme-extension-for-jira-service-management) · [Vendor website](https://deviniti.com/) · [Documentation](https://deviniti.com/support/addon/cloud/theme-extension/latest/about/) · [Support](https://deviniti.com/support/)
 
 <!-- research:end -->

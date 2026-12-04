@@ -396,6 +396,8 @@ Organizations that keep Jira simple generally achieve better user adoption, more
 
 ---
 
+---
+
 <!-- research:begin -->
 
 ## Research addendum
@@ -899,5 +901,73 @@ Confirm retention and compliance needs before archiving.
 - [Human side of scaling Jira Software: governance and custom fields for admins](https://www.atlassian.com/blog/jira/human-side-scaling-jira-software-governance-custom-fields-admins) — Atlassian (Atlassian docs)
 - [Jira Admin Tips (ebook)](https://atlassian.com/dam/jcr:63b3766c-cfc2-48e6-8960-7836eb399083/Ebook-JiraAdminTips.pdf) — Atlassian (Atlassian docs)
 - [Jira Cloud Knowledge Base](https://support.atlassian.com/jira/kb/) — Atlassian (Atlassian docs)
+
+### Marketplace apps
+
+The most installed Atlassian Marketplace apps for Jira (listing data from the [Atlassian Marketplace](https://marketplace.atlassian.com), fetched 2026-12-04). App names and logos belong to their vendors.
+
+#### ScriptRunner for Jira
+
+The Adaptavist Group · 33,918 installs
+
+ScriptRunner is the top scripting, automation and customisation app: Automate workflows, build custom fields and integrations with Groovy scripts and enhanced JQL. Execute admin and workflow functions without having to write a complete add-on.
+
+[Marketplace](https://marketplace.atlassian.com/apps/6820/scriptrunner-for-jira) · [Vendor website](https://www.theadaptavistgroup.com/) · [Documentation](https://docs.adaptavist.com/sr4jc/latest) · [Support](https://the-adaptavist-group-support.atlassian.net/servicedesk/customer/portals)
+
+#### Timesheets by Tempo - Jira Time Tracking
+
+Tempo Software · 25,698 installs
+
+Tempo creates embedded solutions that enable organizations, including some of the world’s most prestigious brands, to track, plan, manage and understand time, their most constrained resource.
+
+[Marketplace](https://marketplace.atlassian.com/apps/6572/timesheets-by-tempo-jira-time-tracking) · [Vendor website](https://www.tempo.io/) · [Documentation](https://tempo.io/documentation) · [Support](https://tempo-io.atlassian.net/servicedesk/customer/portal/6)
+
+#### Xray - Test Management for Jira
+
+Xblend · 25,043 installs
+
+Complete your DevOps workflow with a Jira-native quality hub delivering visibility, traceability, and control across the SDLC, so teams can release the highest-quality software faster, with confidence.
+
+[Marketplace](https://marketplace.atlassian.com/apps/1211769/xray-test-management-for-jira) · [Vendor website](https://www.getxray.app/) · [Documentation](https://docs.getxray.app/display/XRAYCLOUD/) · [Support](https://xraysupport.getxray.app)
+
+#### Jira Misc Workflow Extensions (JMWE)
+
+Appfire · 16,244 installs
+
+All-in-one app for Jira workflow automation. Top-selling & top-rated. Easily configure Jira workflows with an unmatched collection of point-and-click post functions, conditions and validators, or do almost anything with simple yet powerful scripting.
+
+[Marketplace](https://marketplace.atlassian.com/apps/292/jira-misc-workflow-extensions-jmwe) · [Vendor website](https://appfire.com/) · [Documentation](https://support.appfire.com/space/JMWEC/466288774/Get+Started) · [Support](http://appf.re/support)
+
+#### Zephyr - Test Management and Automation for Jira
+
+SmartBear · 14,320 installs
+
+Manage, reuse, and automate tests across projects—all inside Jira. Align teams and catch defects quickly with AI-powered, no-code automation. Gain full visibility with seamless test execution, cross-project sharing, and built-in reporting.
+
+[Marketplace](https://marketplace.atlassian.com/apps/1213259/zephyr-test-management-and-automation-for-jira) · [Vendor website](https://www.smartbear.com/) · [Documentation](https://support.smartbear.com/zephyr-scale-cloud/docs/) · [Support](https://support.smartbear.com)
+
+#### Structure by Tempo - Jira Portfolio Management PPM
+
+Tempo Software · 12,524 installs
+
+Portfolio & project management solution to view your work across any Jira projects and teams, all in one place.
+
+[Marketplace](https://marketplace.atlassian.com/apps/34717/structure-by-tempo-jira-portfolio-management-ppm) · [Vendor website](https://www.tempo.io/) · [Documentation](https://help.tempo.io/structure/latest/) · [Support](https://tempo-io.atlassian.net/servicedesk/customer/portal/6/group/1051)
+
+#### JSU Automation Suite for Jira Workflows
+
+Appfire · 11,793 installs
+
+Automations, additional workflow conditions, validators and post functions. Bulk copy, a transition summary tab & map custom fields
+
+[Marketplace](https://marketplace.atlassian.com/apps/5048/jsu-automation-suite-for-jira-workflows) · [Vendor website](https://appfire.com/) · [Documentation](https://support.appfire.com/space/JSUCLOUD/12518219/Get+started) · [Support](https://appf.re/support)
+
+#### eazyBI for Jira Reports, Charts, and Dashboards
+
+eazyBI · 10,589 installs
+
+A powerful and flexible Business Intelligence app integrated seamlessly into Jira. From simple reports to advanced data analysis. Enterprise-ready, scalable, and secure – adapts to growing reporting needs for organizations of all sizes.
+
+[Marketplace](https://marketplace.atlassian.com/apps/1211051/eazybi-for-jira-reports-charts-and-dashboards) · [Vendor website](https://eazybi.com/) · [Documentation](https://docs.eazybi.com/eazybi?eazybi-for-jira) · [Support](https://eazybi.com/contact)
 
 <!-- research:end -->

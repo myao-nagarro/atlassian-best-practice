@@ -81,6 +81,15 @@ function addendum(f, d) {
     for (const n of d.news) out.push(practice(n, '####'));
   }
   if (d.base.solution?.refs?.length) out.push('### Solution-level sources', '', ...d.base.solution.refs.map(srcLine), '');
+  const apps = readJson(join(root, 'content', 'apps.json'));
+  const list = apps?.apps?.[f.id] || [];
+  if (list.length) {
+    out.push('### Marketplace apps', '', `The most installed Atlassian Marketplace apps for ${f.name} (listing data from the [Atlassian Marketplace](https://marketplace.atlassian.com), fetched ${apps.fetched}). App names and logos belong to their vendors.`, '');
+    for (const a of list) {
+      const links = [['Marketplace', a.marketplaceUrl], ['Vendor website', a.vendorUrl], ['Documentation', a.docsUrl], ['Support', a.supportUrl]].filter(([, u]) => u).map(([t, u]) => `[${t}](${u})`).join(' · ');
+      out.push(`#### ${a.name}`, '', `${a.vendor}${a.installs != null ? ` · ${a.installs.toLocaleString('en-US')} installs` : ''}`, '', a.summary || a.tagline || '', '', links, '');
+    }
+  }
   out.push(END, '');
   return out.join('\n');
 }

@@ -381,6 +381,8 @@ Organizations that treat Confluence as a managed knowledge platform rather than 
 
 ---
 
+---
+
 <!-- research:begin -->
 
 ## Research addendum
@@ -1229,5 +1231,73 @@ Pair this with the archive-first routine.
 - [Confluence Best Practices](https://www.atlassian.com/software/confluence/resources/guides/get-started/best-practices) — Atlassian (Atlassian docs)
 - [Clutter-Free Confluence](https://www.atlassian.com/team-playbook/plays/clutter-free-confluence) — Atlassian (Atlassian docs)
 - [ISO 30401:2018, Knowledge management systems - Requirements](https://www.iso.org/obp/ui/#!iso:std:68683:en) — ISO (ISO)
+
+### Marketplace apps
+
+The most installed Atlassian Marketplace apps for Confluence (listing data from the [Atlassian Marketplace](https://marketplace.atlassian.com), fetched 2026-12-04). App names and logos belong to their vendors.
+
+#### draw.io Diagrams | UML, BPMN, AWS, ERD, & Flowcharts
+
+Seibert - draw.io · 59,385 installs
+
+Create secure, user-friendly diagrams with the top-rated diagramming solution since 2013 and one of the first major apps on Forge.
+
+[Marketplace](https://marketplace.atlassian.com/apps/1210933/draw-io-diagrams-uml-bpmn-aws-erd-flowcharts) · [Vendor website](https://drawio-app.com/) · [Documentation](https://drawio-app.com/tutorials/) · [Support](https://drawio.atlassian.net/servicedesk/customer/portal/14)
+
+#### Gliffy Diagrams for Confluence
+
+Gliffy · 15,389 installs
+
+Gliffy is the secure, intuitive technical diagramming tool fully integrated in Confluence. We're an Atlassian Platinum Top Vendor with over 18 million users—more than any other diagramming app in the Marketplace. Find out why with a free trial.
+
+[Marketplace](https://marketplace.atlassian.com/apps/254/gliffy-diagrams-for-confluence) · [Vendor website](https://www.gliffy.com/) · [Documentation](https://www.gliffy.com/user-manual/?productId=1) · [Support](http://support.gliffy.com/anonymous_requests/new)
+
+#### Table Filter, Charts & Spreadsheets for Confluence
+
+Stiltsoft Europe OÜ · 14,889 installs
+
+#1 Marketplace app for data management and reporting. Transform static Confluence pages into always-on interactive reports with advanced table filters, pivot calculations, Excel-like spreadsheets, custom charts, and more
+
+[Marketplace](https://marketplace.atlassian.com/apps/27447/table-filter-charts-spreadsheets-for-confluence) · [Vendor website](https://stiltsoft.com/) · [Documentation](https://docs.stiltsoft.com/tfac/cloud/welcome-to-table-filter-charts-spreadsheets-for-confluence-42239760.html) · [Support](https://stiltsoft.atlassian.net/servicedesk/customer/portal/14)
+
+#### Scroll PDF Exporter for Confluence
+
+K15t · 8,579 installs
+
+Generate professional PDFs from your Confluence content with full control over styling. Export single pages or entire page trees seamlessly. Export versions, variants, translations, & other third-party app content.
+
+[Marketplace](https://marketplace.atlassian.com/apps/7019/scroll-pdf-exporter-for-confluence) · [Vendor website](https://www.k15t.com/) · [Documentation](https://help.k15t.com/scroll-pdf-exporter/?contextKey=getstarted&version=latest&variant=cloud) · [Support](https://support.k15t.com/servicedesk/customer/portal/3)
+
+#### Just Add+ Embed Markdown, Diagrams, & Code in Confluence Git
+
+Modus  Create · 7,841 installs
+
+Render Markdown to HTML in Confluence. Insert inline markdown text or a URL in the macro to display the content on your page.
+
+[Marketplace](https://marketplace.atlassian.com/apps/1211438/just-add-embed-markdown-diagrams-code-in-confluence-git) · [Vendor website](https://moduscreate.com/) · [Documentation](https://atlasauthority.atlassian.net/wiki/spaces/MARKDOWNCLOUD/) · [Support](https://atlasauthority.atlassian.net/servicedesk/customer/portal/1)
+
+#### Comala Document Management
+
+Appfire · 5,873 installs
+
+Transform Confluence into a comprehensive document management solution. Comala Document Management lets you personalize and automate workflows to manage Confluence content throughout its lifecycle.
+
+[Marketplace](https://marketplace.atlassian.com/apps/142/comala-document-management) · [Vendor website](https://appfire.com/) · [Documentation](https://support.appfire.com/space/CDMC/2192838067/Get+started) · [Support](https://appf.re/support)
+
+#### Numbered Headings
+
+Appfire · 5,064 installs
+
+Number your headings automatically, so you can focus on your work. Choose between several formatting options or make your own.
+
+[Marketplace](https://marketplace.atlassian.com/apps/16063/numbered-headings) · [Vendor website](https://appfire.com/) · [Documentation](https://apps.appf.re/nh/doc/cloud) · [Support](http://appf.re/support)
+
+#### ScriptRunner for Confluence
+
+The Adaptavist Group · 4,766 installs
+
+Automate, customise and bulk-manage Confluence. Create triggered actions, clean-up content and help users self-serve.
+
+[Marketplace](https://marketplace.atlassian.com/apps/1215215/scriptrunner-for-confluence) · [Vendor website](https://www.theadaptavistgroup.com/) · [Documentation](https://docs.adaptavist.com/sr4cc/latest) · [Support](https://the-adaptavist-group-support.atlassian.net/servicedesk/customer/portals)
 
 <!-- research:end -->
