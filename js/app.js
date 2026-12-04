@@ -235,7 +235,7 @@
      circles its planet. The layout was checked numerically so no two nodes overlap at any angle. */
   // planet size ~ sqrt(adoption weight); distance from the sun grows with the square root of years since the oldest launch (2002)
   const ROOT_S = 1.5;
-  const ORB = { f: 1.58, angle: { jira: 110.84, confluence: 261.61, jsm: 30.82, rovo: 167.22 }, moon: [384, 230], base: 390, k: 95, spin: 0.042, idleMs: 2500, travel: 1100 };
+  const ORB = { f: 1.58, angle: { jira: 110.84, confluence: 261.61, jsm: 30.82, rovo: 167.22 }, moon: [384, 230], base: 390, k: 95, spin: 0.042, slow: 0.35, idleMs: 1200, travel: 1100 };
   // The orbit shape adapts to the page: wide pages get flatter, wider ellipses, tall pages near-circular ones, so the system fills the space.
   // Each preset (viewport aspect w/h) was found by numeric search: no two bodies ever overlap (gap >= 45 px) at any rotation angle.
   const PRESETS = [
@@ -337,8 +337,10 @@
       if (orb.k === orb.kt) { document.body.classList.remove('orb-moving'); if (orb.k === 1) orb.theta = 0; }
       busy = true;
     }
-    const idle = !state.sol && orb.k === 0 && orb.kt === 0 && now - orb.act > ORB.idleMs && !reduceMotion && !document.hidden;
-    orb.omega += ((idle ? ORB.spin : 0) - orb.omega) * Math.min(1, dt * 1.2);
+    // the planets always orbit on the start screen; while the pointer is moving they slow down a little
+    const idle = !state.sol && orb.k === 0 && orb.kt === 0 && !reduceMotion && !document.hidden;
+    const calm = now - orb.act > ORB.idleMs;
+    orb.omega += ((idle ? ORB.spin * (calm ? 1 : ORB.slow) : 0) - orb.omega) * Math.min(1, dt * 1.5);
     if (!idle && Math.abs(orb.omega) < 2e-4) orb.omega = 0;
     if (orb.omega) { orb.theta += orb.omega * dt; orb.phi += 3 * orb.omega * dt; busy = true; }
     placeSolutions(); updateLinks();
@@ -346,7 +348,7 @@
   }
   function wake() { if (!orb.raf) orb.raf = requestAnimationFrame(tick); }
   ['pointermove', 'pointerdown', 'keydown', 'wheel', 'touchstart'].forEach((ev) => addEventListener(ev, () => { orb.act = performance.now(); }, { passive: true }));
-  setInterval(() => { if (!state.sol && !orb.raf && performance.now() - orb.act > ORB.idleMs) wake(); }, 600);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden && !state.sol) { orb.last = performance.now(); wake(); } });
 
   /* ---------- the Apps station orbits its solution ----------
      Seen slightly from above: on the near half of the ellipse the station is larger and floats in front of the planet, on the far half
