@@ -533,6 +533,7 @@
       g.append(r, t);
     });
     const drawn = EDGES.filter((e) => !isPlat(e));
+    const labelLayer = document.createElementNS(NS, 'g');   // all captions sit above all lines, so a line never runs over a label
     drawn.forEach((e) => {
       const rt = routeFor(e);
       const grp = document.createElementNS(NS, 'g');
@@ -550,13 +551,17 @@
       placedLabels.push({ x: pos[0], y: pos[1], w });
       const tx = document.createElementNS(NS, 'text'); tx.setAttribute('class', 'int-label'); tx.setAttribute('x', pos[0]); tx.setAttribute('y', pos[1]); tx.textContent = e.label;
       const tip = document.createElementNS(NS, 'title'); tip.textContent = e.label;
-      grp.append(tip, vis, hit, tx);
-      grp.addEventListener('click', () => go('/map/' + edgeKey(e)));
+      const lab = document.createElementNS(NS, 'g'); lab.setAttribute('class', grp.getAttribute('class') + ' int-cap'); lab.append(tx);
+      grp.append(tip, vis, hit);
+      [grp, lab].forEach((el) => {
+        el.addEventListener('click', () => go('/map/' + edgeKey(e)));
+        el.addEventListener('pointerenter', () => mapFocus(null, e));
+        el.addEventListener('pointerleave', () => mapFocus(null, null));
+      });
       grp.addEventListener('keydown', (ev) => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); go('/map/' + edgeKey(e)); } });
-      grp.addEventListener('pointerenter', () => mapFocus(null, e));
-      grp.addEventListener('pointerleave', () => mapFocus(null, null));
-      g.appendChild(grp); mapEdges.push({ el: grp, e });
+      g.appendChild(grp); labelLayer.appendChild(lab); mapEdges.push({ el: grp, lab, e });
     });
+    g.appendChild(labelLayer);
     // badges: what Guard and Rovo cover
     SOLS.forEach((x) => {
       x.node.el.querySelectorAll('.chip').forEach((c) => c.remove());
@@ -575,9 +580,9 @@
     if (!state.map) return;
     const sel = state.edge && solById[state.edge] ? state.edge : null, selEdge = state.edge && edgeByKey[state.edge] ? edgeByKey[state.edge] : null;
     const id = hid || (hedge ? null : sel), edge = hedge || (hid ? null : selEdge);
-    mapEdges.forEach(({ el, e }) => {
+    mapEdges.forEach(({ el, lab, e }) => {
       const hot = edge ? e === edge : id ? e.a === id || e.b === id : false;
-      el.classList.toggle('is-hot', hot); el.classList.toggle('is-faint', !!(id || edge) && !hot);
+      [el, lab].forEach((x) => { x.classList.toggle('is-hot', hot); x.classList.toggle('is-faint', !!(id || edge) && !hot); });
     });
     const partner = (x) => (edge ? x === edge.a || x === edge.b : x === id || EDGES.some((e) => (e.a === id && e.b === x) || (e.b === id && e.a === x)));
     SOLS.forEach((x) => {

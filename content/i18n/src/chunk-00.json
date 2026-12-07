@@ -205,6 +205,10 @@
    "guard-rovo": {
     "label": "Mobile app policies",
     "summary": "Guard Standard mobile app policies apply to the Rovo mobile app, alongside Jira Cloud and Confluence Cloud."
+   },
+   "assets-confluence": {
+    "label": "Assets table on pages",
+    "summary": "The Assets macro in Confluence Cloud shows a table of Assets objects on a page: choose the object schema, filter the objects with AQL and pick the attribute columns to display. Inserting or editing it requires Jira Service Management Premium or Enterprise."
    }
   },
   "platform": {

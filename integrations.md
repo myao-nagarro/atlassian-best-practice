@@ -48,6 +48,17 @@ The Assets object field and the linked assets section let a Jira work item refer
 - [Assets in Jira vs Assets in Jira Service Management](https://support.atlassian.com/assets/docs/assets-in-jira-vs-assets-in-jira-service-management/) — Atlassian (Atlassian docs)
 - [Link an asset to a work item](https://support.atlassian.com/jira-service-management-cloud/docs/link-an-asset-to-a-work-item/) — Atlassian (Atlassian docs)
 
+### Assets ↔ Confluence
+
+*Assets table on pages*
+
+The Assets macro in Confluence Cloud shows a table of Assets objects on a page: choose the object schema, filter the objects with AQL and pick the attribute columns to display. Inserting or editing it requires Jira Service Management Premium or Enterprise.
+
+**Sources**
+
+- [Display your Assets data on a Confluence page](https://support.atlassian.com/confluence-cloud/docs/display-your-assets-data-on-a-confluence-page/) — Atlassian (Atlassian docs)
+- [Showcase your Assets objects in Confluence Cloud](https://community.atlassian.com/forums/Jira-Service-Management-articles/Now-available-Showcase-your-Assets-objects-in-Confluence-Cloud/ba-p/2693143) — Atlassian Community (Atlassian blog)
+
 ### Jira Service Management ↔ Statuspage
 
 *Incident status updates*

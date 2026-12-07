@@ -383,6 +383,8 @@ Organizations that treat Confluence as a managed knowledge platform rather than 
 
 ---
 
+---
+
 <!-- research:begin -->
 
 ## Research addendum

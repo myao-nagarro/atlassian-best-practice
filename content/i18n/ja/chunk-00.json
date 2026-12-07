@@ -205,6 +205,10 @@
    "guard-rovo": {
     "label": "モバイルアプリのポリシー",
     "summary": "Guard Standard のモバイルアプリポリシーは、Jira Cloud と Confluence Cloud に加えて、Rovo のモバイルアプリにも適用されます。"
+   },
+   "assets-confluence": {
+    "label": "ページ上の Assets テーブル",
+    "summary": "Confluence Cloud の Assets マクロは、ページ上に Assets オブジェクトのテーブルを表示します。オブジェクトスキーマを選び、AQL でオブジェクトを絞り込み、表示する属性の列を選びます。挿入や編集には Jira Service Management Premium または Enterprise が必要です。"
    }
   },
   "platform": {

@@ -205,6 +205,10 @@
    "guard-rovo": {
     "label": "行動應用程式政策",
     "summary": "Guard Standard 的行動應用程式政策適用於 Rovo 行動應用程式，以及 Jira Cloud 和 Confluence Cloud。"
+   },
+   "assets-confluence": {
+    "label": "頁面中的 Assets 表格",
+    "summary": "Confluence Cloud 的 Assets 巨集會在頁面上顯示 Assets 物件表格：選擇物件結構描述，以 AQL 篩選物件，並挑選要顯示的屬性欄。插入或編輯此巨集需要 Jira Service Management Premium 或 Enterprise。"
    }
   },
   "platform": {

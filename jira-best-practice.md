@@ -398,6 +398,8 @@ Organizations that keep Jira simple generally achieve better user adoption, more
 
 ---
 
+---
+
 <!-- research:begin -->
 
 ## Research addendum

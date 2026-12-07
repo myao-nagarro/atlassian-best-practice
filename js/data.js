@@ -278,6 +278,26 @@ window.BP_DATA = {
     ]
    },
    {
+    "a": "assets",
+    "b": "confluence",
+    "label": "Assets table on pages",
+    "summary": "The Assets macro in Confluence Cloud shows a table of Assets objects on a page: choose the object schema, filter the objects with AQL and pick the attribute columns to display. Inserting or editing it requires Jira Service Management Premium or Enterprise.",
+    "refs": [
+     {
+      "title": "Display your Assets data on a Confluence page",
+      "publisher": "Atlassian",
+      "type": "Atlassian docs",
+      "url": "https://support.atlassian.com/confluence-cloud/docs/display-your-assets-data-on-a-confluence-page/"
+     },
+     {
+      "title": "Showcase your Assets objects in Confluence Cloud",
+      "publisher": "Atlassian Community",
+      "type": "Atlassian blog",
+      "url": "https://community.atlassian.com/forums/Jira-Service-Management-articles/Now-available-Showcase-your-Assets-objects-in-Confluence-Cloud/ba-p/2693143"
+     }
+    ]
+   },
+   {
     "a": "jsm",
     "b": "statuspage",
     "label": "Incident status updates",
