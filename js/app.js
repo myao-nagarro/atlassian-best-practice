@@ -11,7 +11,7 @@
   /* ---------- contact + updated date ---------- */
   const t = window.BP_T || ((s) => s), LANG = window.BP_LANG || 'en';
   const CJK = LANG !== 'en';
-  const fmtDate = (iso) => new Date(iso + 'T00:00:00Z').toLocaleDateString({ en: 'en-GB', zh: 'zh-CN', ja: 'ja-JP' }[LANG] || 'en-GB', { day: 'numeric', month: LANG === 'en' ? 'short' : 'long', year: 'numeric', timeZone: 'UTC' });
+  const fmtDate = (iso) => new Date(iso + 'T00:00:00Z').toLocaleDateString({ en: 'en-GB', zh: 'zh-TW', ja: 'ja-JP' }[LANG] || 'en-GB', { day: 'numeric', month: LANG === 'en' ? 'short' : 'long', year: 'numeric', timeZone: 'UTC' });
   const CONTACT = '<a href="https://www.linkedin.com/in/monanyao/" target="_blank" rel="noopener noreferrer">LinkedIn</a>' +
     ' · <a href="mailto:monan.yao01@nagarro.com">monan.yao01@nagarro.com</a>';
   const contactHtml = 'Monan Yao · ' + CONTACT + (UPDATED ? ' · ' + t('Updated {d}', { d: fmtDate(UPDATED) }) : '');

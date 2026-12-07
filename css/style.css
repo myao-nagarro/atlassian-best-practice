@@ -37,7 +37,7 @@ button { font: inherit; color: inherit; }
 .topbar > * { pointer-events: auto; }
 .brand { display: flex; align-items: center; gap: .7rem; text-decoration: none; font-size: .82rem; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-2); }
 .brand { flex: none; white-space: nowrap; }
-html:lang(ja) .brand, html:lang(zh-Hans) .brand { letter-spacing: .03em; }
+html:lang(ja) .brand, html:lang(zh-TW) .brand { letter-spacing: .03em; }
 .brand-mark { width: 14px; height: 14px; border-radius: 50%; border: 1.5px solid var(--ink-3); position: relative; }
 .brand-mark::after { content: ""; position: absolute; inset: 3px; border-radius: 50%; background: var(--ink); }
 .crumbs { font-size: .82rem; color: var(--ink-3); display: flex; align-items: center; gap: .5rem; min-width: 0; white-space: nowrap; overflow: hidden; }
