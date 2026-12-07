@@ -1,0 +1,157 @@
+{
+ "jsm-x2": {
+  "title": "Common Mistakes to Avoid",
+  "body": "1. Creating a workflow for every team.\n2. Creating hundreds of custom fields.\n3. Using projects as departments.\n4. Building CMDB relationships before service ownership exists.\n5. Creating too many SLAs.\n6. Automating broken processes.\n7. Implementing without service catalog design.\n8. Allowing unrestricted admin access.\n9. No governance board.\n10. No reporting strategy.",
+  "why": "Atlassian cautions that recommendations are starting points and that queues, escalations and automation grow unmanageable without design and review."
+ },
+ "jsm-x3": {
+  "title": "Key Priorities for a Multi-Department Service Provider",
+  "body": "1. Service catalog design.\n2. Assets data model.\n3. Customer segregation model.\n4. SLA model.\n5. Automation framework.\n6. Governance and reporting.\n\nThese six decisions will have more impact on long-term success than any workflow or portal configuration.",
+  "why": "Atlassian guidance for external customers and ITIL-based practices supports prioritizing catalog, access segregation and governance early."
+ },
+ "confluence-1": {
+  "title": "Design an Information Architecture First",
+  "body": "Before creating spaces, define:\n\n- Business domains\n- Team structure\n- Ownership model\n- Knowledge lifecycle\n- Search requirements\n\nRecommended hierarchy:\n\n```text\nOrganization\n├── Corporate\n├── IT\n├── HR\n├── Finance\n├── Sales\n├── Engineering\n└── Operations\n```\n\nAvoid creating spaces without a clear purpose.\n\n- Folders are plain containers (no content of their own) created from the content tree; use a parent page when context is needed.\n- Space admins can turn folders on or off per space, not site-wide.",
+  "why": "Atlassian advises planning the site and space structure before content grows, so people can find and trust what they need."
+ },
+ "confluence-3": {
+  "title": "Standardize Space Types",
+  "body": "### Team Space\n\nPurpose:\n\n- Team documentation\n- Meeting notes\n- Procedures\n\n### Project Space\n\nPurpose:\n\n- Project documentation\n- Decisions\n- Status reporting\n\n### Knowledge Base Space\n\nPurpose:\n\n- Support articles\n- User guides\n- FAQs\n\n### Corporate Space\n\nPurpose:\n\n- Policies\n- Processes\n- Governance\n\n- Space overviews are auto-created per space; admins can set a custom overview template for new spaces, with separate templates for general and personal spaces.",
+  "why": "Matching space type to purpose keeps spaces focused and easier to navigate, as the Atlassian space guidance describes."
+ },
+ "confluence-6": {
+  "title": "Build a Knowledge Management Process",
+  "body": "Define ownership for:\n\n- Creation\n- Approval\n- Review\n- Archiving\n\nSuggested lifecycle:\n\n```text\nDraft\n ↓\nReview\n ↓\nApproved\n ↓\nPublished\n ↓\nArchived\n```\n\nKnowledge without ownership quickly becomes outdated.\n\n- Watching sends daily digests for edits by default; mentions and new pages are immediate. Use watch settings so owners track critical pages.",
+  "why": "Knowledge management is treated as a lifecycle with owners, not a one-off effort, in both Atlassian guidance and ISO 30401."
+ },
+ "confluence-7": {
+  "title": "Use Labels Strategically",
+  "body": "Labels should support discovery.\n\nExamples:\n\n- onboarding\n- security\n- jira\n- confluence\n- infrastructure\n\nAvoid:\n\n- Duplicates\n- Similar spellings\n- Personal labels\n\nCreate a controlled taxonomy.\n\n- Labels are lowercase and cannot contain spaces; use hyphens.\n- Multiple labels in advanced search combine with OR only.\n\n- Labels are non-exclusive, so one page can appear under several categories; the Content by Label macro generates a label-based contents list.",
+  "why": "Labels power search filters, content reports and automation, but only when applied consistently."
+ },
+ "confluence-8": {
+  "title": "Organize Content for Searchability",
+  "body": "Structure pages by topic rather than team preference.\n\nGood:\n\n```text\nIdentity Management\n├── User Provisioning\n├── SSO Configuration\n└── Troubleshooting\n```\n\nPoor:\n\n```text\nJohn's Notes\nMiscellaneous\nRandom Documentation\n```\n\nUsers should be able to find content through navigation and search.\n\n- Site analytics' Searches tab shows searches, unique searchers and click-through rate; trending searches and most-clicked results point to gaps.",
+  "why": "Atlassian search covers titles, labels and filters, and Rovo search honors permissions, so structure directly drives findability."
+ },
+ "confluence-9": {
+  "title": "Maintain Documentation Quality",
+  "body": "Good documentation should:\n\n- Have a clear owner\n- Be up to date\n- Include screenshots where appropriate\n- Include business context\n- Include technical details when needed\n\nReview critical content regularly.\n\n- Choose pages for versioned content and live docs for fast collaborative notes; live docs have no drafts and changes show instantly.",
+  "why": "Atlassian plays recommend habits that keep pages current, and ISO 30401 expects knowledge to be maintained as an asset."
+ },
+ "confluence-12": {
+  "title": "Create Decision Records",
+  "body": "Record important decisions.\n\nTemplate:\n\n```text\nDecision\nContext\nOptions Considered\nSelected Option\nConsequences\nOwner\nDate\n```\n\nThis reduces knowledge loss.",
+  "why": "Recording options and outcomes preserves context; Atlassian offers decision templates and formal approvals for important calls."
+ },
+ "confluence-14": {
+  "title": "Build an Enterprise Knowledge Base",
+  "body": "Recommended categories:\n\n```text\nHow-To Guides\nPolicies\nStandards\nArchitecture\nOperations\nTroubleshooting\nTraining\nFAQs\n```\n\nMake knowledge reusable across teams.",
+  "why": "A shared knowledge base turns scattered team pages into reusable answers, per Atlassian guidance and ISO 30401."
+ },
+ "confluence-status-and-approval-workflow": {
+  "title": "Use Statuses and Approvals for Trust",
+  "body": "Make a page's reliability visible at a glance instead of relying on memory.\n\n- Enable content statuses per space and agree a short, shared set (for example Draft, In review, Ready).\n- Use formal approvals for policies, procedures and legal or finance pages.\n- Name required approvers and a due date so reviews do not stall.\n- Space admins can require approval before publishing.\n\n### Good to know\n\n| Feature | Plan |\n|--------|--------|\n| Statuses | Space-enabled |\n| Approvals | Premium / Enterprise, pages only |\n\nDecisions and activity stay on the page for later audit.",
+  "why": "Readers can tell approved guidance from drafts, and approval history gives a record for business-critical content."
+ },
+ "confluence-migration-rehearsal": {
+  "title": "Rehearse Content Migration",
+  "body": "Treat moving content into Confluence Cloud as a staged project.\n\n- Work through the pre-migration checklist: user plan, user limits, duplicate emails, trusted domains.\n- Run a trial migration on a test or staging site first.\n- Pre-migrate users, groups and attachments to shorten cut-over.\n- Rename groups that clash with Cloud-reserved names.\n- Migrate only users referenced in moved spaces and audit Marketplace apps.\n- Back up the destination site, since imports can overwrite it.",
+  "why": "Trial runs and checklists surface issues early and cut downtime on the real migration day."
+ },
+ "confluence-rovo-search-readiness": {
+  "title": "Make Knowledge Findable in AI Search",
+  "body": "Prepare content so search and chat assistants return good answers.\n\n- Use clear titles, labels and topic-based hierarchy so results are meaningful.\n- Remember Rovo search respects permissions, so overly restricted pages remain invisible.\n- Connect chat tools so people can ask questions and turn threads into pages after confirmation.\n- Retire outdated pages; archived items drop from quick search.\n\nTest with real questions from your support or onboarding teams.",
+  "why": "AI and chat search rely on well-organized, permissioned content, so good structure pays off beyond Confluence itself."
+ },
+ "confluence-define-classification-levels": {
+  "title": "Define Data Classification Levels",
+  "body": "Agree how sensitive information is labelled before content piles up.\n\n- Org admins create the levels once in Atlassian Administration; they apply across Confluence, Jira and Jira Service Management.\n- Base the scheme on sensitivity, data type or regulation, and start from the template of common levels.\n- Set an organization default, normally the least sensitive level.\n- Write one-line handling guidance for each level; authors see it in the badge under the title.\n- Cloud use requires Atlassian Guard Premium, so confirm licensing early.\n\nPublish the scheme on a governance page so authors know which level to choose.",
+  "why": "Classification is a labelling layer that feeds data security policies, so the levels and defaults must be agreed before authors start labelling."
+ },
+ "confluence-space-default-classification": {
+  "title": "Set Space-Level Classification Defaults",
+  "body": "Decide per space how sensitive its content is expected to be.\n\n- Space admins set the default in Space settings under Data protection, then Data classification.\n- The default covers new and existing content in the space.\n- Individual pages can be classified higher; they cannot go below the space or organization default.\n- A page-level label does not pass down to child pages.\n- Admins can choose whether a space may sit below the organization default.\n\nRecord the chosen level in each space's planning notes and review it when the space purpose changes.",
+  "why": "Space defaults make sure content is labelled consistently from creation, and the hierarchy prevents accidental downgrades."
+ },
+ "confluence-rollout-and-training-plan": {
+  "title": "Plan Rollout and Training Together",
+  "body": "Treat adoption as a project with people and process tracks.\n\n- Share the rollout plan and the reasoning behind decisions with the people being invited.\n- Pilot with one or two motivated teams, then widen in waves.\n- Offer layered learning: Atlassian University courses, demo sessions, short videos and the community adoption guide.\n- Name champions per team who answer questions and model good habits.\n- Provide an FAQ and a support route, and answer misinformation quickly.\n\nRe-run short refreshers whenever new features such as whiteboards or databases are enabled.",
+  "why": "Atlassian's rollout material pairs communication and training with the technical setup, since adoption rarely follows tool availability alone."
+ },
+ "confluence-adoption-targets": {
+  "title": "Set Adoption Targets Before Launch",
+  "body": "Decide what success looks like while it is still cheap to measure.\n\n- Pick a few indicators available in site analytics: views, people viewing, content created and updated, searches and click-through rate.\n- Capture a baseline, then set targets per wave or team.\n- Agree who reviews the numbers and how often.\n- Note that analytics only show spaces and content the viewer can access, and that access to analytics is itself permission-controlled.\n- Add a qualitative check, such as a short survey after the pilot.\n\nRevisit targets after the first quarter.",
+  "why": "Site analytics expose usage and search effectiveness, so setting baselines at launch lets you show whether adoption is actually improving."
+ },
+ "confluence-design-space-overview": {
+  "title": "Design a Useful Space Overview",
+  "body": "Make the space landing page answer who, what and where within seconds.\n\n- Open with the space purpose, a header image and contacts or channels.\n- Link goals, roadmaps or OKRs; use excerpt include to show highlights.\n- List key pages with smart links or a content report filtered by label.\n- Add a space-scoped search box and a recently updated feed.\n- Surface current Jira work with the Jira issues macro.\n- Start from a team homepage template, or have an admin set a custom overview template for new spaces.\n\nRemember that changing the overview changes which children appear in the sidebar; nest pages again via Reorder.",
+  "why": "A planned overview acts as the space's front door and reduces searching, especially for newcomers."
+ },
+ "confluence-space-navigation-shortcuts": {
+  "title": "Tailor Sidebar Features and Shortcuts",
+  "body": "Shape navigation to match how the team works.\n\n- Space admins choose which items show in the sidebar under Space settings, General, Features.\n- Add shortcuts to pages people need daily, to related spaces or to external sites, and reorder them.\n- Hide features the team will not use, such as blogs or apps.\n- Agree guidelines for folders and labels and write them on the overview.\n- Labels are non-exclusive, so one page can sit under several categories; the Content by Label macro builds a topic index.\n\nReview the sidebar after reorganizations.",
+  "why": "Atlassian guidance ties findability to a deliberate sidebar and agreed labelling rules, not just page hierarchy."
+ },
+ "confluence-choose-content-types": {
+  "title": "Choose the Right Content Type",
+  "body": "Match the container to how the content will be used.\n\n- Pages: versioned, drafted, published content such as policies and documentation.\n- Live docs: real-time co-editing with no drafts, suited to meeting notes and working sessions; avoid for sensitive material.\n- Blog posts: dated news shown newest first.\n- Whiteboards: visual workshops. Databases: structured records.\n- Folders: plain containers with no content of their own; use a parent page when context is needed.\n- Space admins can switch some types on or off per space.\n\nPublish a one-page guide so authors do not guess.",
+  "why": "Different content types have different features, such as drafts, history and instant editing, so choosing deliberately avoids rework and sprawl."
+ },
+ "confluence-jira-macros-smart-links": {
+  "title": "Use Jira Macros and Smart Links",
+  "body": "Keep documents and delivery data in step without copying.\n\n- Paste a Jira URL and let it convert to a smart link; hover shows details and lets you change status.\n- Use the Jira issues macro in basic or JQL mode, or count view for a single total.\n- Pasting a Jira filter or search URL converts it to a JQL query.\n- Choose columns deliberately and keep lists short to stay readable.\n- Link from Jira back to the documentation page so both sides are traversable.\n\nPrefer one JQL query per hub page over many separate lists.",
+  "why": "Live Jira data in pages avoids stale status tables and keeps Confluence for context while Jira tracks the work."
+ },
+ "confluence-whiteboard-to-work": {
+  "title": "Turn Whiteboard Sessions into Work",
+  "body": "Use whiteboards for divergent thinking, then capture outcomes elsewhere.\n\n- Start from a template for retros, brainstorms or planning.\n- Place each board in a sensible spot in the space so it is not lost.\n- Convert sticky notes and shapes into Jira work items, or import existing issues by search or JQL.\n- Embed a board link in Confluence or Jira, or copy text into a page.\n- Share with the group and let people see who is editing live.\n- Check known limits first, such as collaborator and element caps, and lack of screen reader support.\n\nClose each session with an owner for follow-up actions.",
+  "why": "Whiteboards help teams ideate quickly, and Atlassian stresses organizing them and linking them to real work."
+ },
+ "confluence-structured-data-databases": {
+  "title": "Model Structured Data in Databases",
+  "body": "Use databases for records that need fields, filters and several views.\n\n- Create from the Create button, the sidebar plus, or the database command; Rovo can draft a starting structure.\n- Choose field types deliberately and name fields clearly.\n- Define views (table, card, board) with filters and sorts; embeds inherit the view in use when the link was copied.\n- Embed or link the database wherever smart links work.\n- Deleting a field removes its data from every entry, so confirm first.\n- Large databases can load slowly; split by topic or time.\n\nAccess follows normal space permissions.",
+  "why": "Databases give structure to lists such as inventories or trackers, but design choices affect performance and data safety."
+ },
+ "confluence-tune-watch-notifications": {
+  "title": "Tune Watching and Notifications",
+  "body": "Keep people informed without overloading inboxes.\n\n- Anyone with view access can watch a page, live doc, blog, slides or whole space.\n- Autowatch follows content you create or edit; switch it off if mail grows noisy.\n- Mentions and new pages arrive immediately; edits default to a daily digest, with per-update emails optional.\n- Watching a whiteboard only notifies on mentions and replies.\n- Use the Watches page in your profile to prune old subscriptions.\n- Macro-only changes do not trigger alerts, so mention people for key updates.\n\nAdd watch guidance to your onboarding checklist.",
+  "why": "Predictable notification settings help owners see changes to critical pages while limiting noise that causes people to ignore mail."
+ },
+ "confluence-keep-pages-fast": {
+  "title": "Keep Pages Light and Fast",
+  "body": "Prevent slow-loading pages before readers complain.\n\n- Atlassian's slow-page guidance names macros that pull data, include other pages, or appear in large numbers as common causes.\n- Split very long pages into a parent with child pages.\n- Limit large tables and heavy link lists.\n- Cap list-style macros (for example Jira issues) with filters and a sensible row count.\n- Size databases sensibly, since big ones load slowly.\n- Test heavy hub pages on a normal connection.\n\nThis KB article targets Data Center, so treat its thresholds as guidance for Cloud.",
+  "why": "Page rendering time depends on content design, and the same drivers (data macros, size) apply to Cloud even where limits differ."
+ },
+ "confluence-search-insights-review": {
+  "title": "Review Search Insights Monthly",
+  "body": "Use search data to find what people cannot find.\n\n- Open site analytics, Searches tab, and check searches, unique searchers and click-through rate.\n- Review trending searches on the Overview tab.\n- For a low-click term, inspect the most-clicked content and spaces for it.\n- Fix gaps: create the missing page, retitle, add labels, or add a shortcut.\n- Treat counts as approximations when row details differ slightly from tables.\n- Export Spaces and Users tabs to CSV for trend tracking.\n\nLog each fix so improvements are measurable next month.",
+  "why": "Search analytics show what people look for and whether they click results, which directs content and labelling fixes."
+ },
+ "confluence-audit-log-review": {
+  "title": "Review the Audit Log Routinely",
+  "body": "Catch risky administrative changes early.\n\n- Confluence admins can view the log (not on the Free plan).\n- It records space creation, archiving and deletion, imports and exports, user and group changes, permission and restriction changes, public link settings, template changes and trash emptying.\n- It does not log content edits; use version history for those.\n- Default retention is one year (one to twelve months); export to CSV to keep longer.\n- Filter by keyword and dates to investigate.\n\nSchedule a monthly look at permission and space-deletion events.",
+  "why": "The log gives evidence for who changed access or removed spaces, complementing permission inspection tools."
+ },
+ "confluence-space-retirement": {
+  "title": "Retire Spaces: Archive Before Trash",
+  "body": "Choose the reversible option first when decommissioning a space.\n\n- Archiving hides the space from normal navigation; a space admin can restore it anytime.\n- Trashing means only a Confluence admin can restore or permanently delete it.\n- Review Trashed spaces under Data management; trashed spaces are permanently deleted after 60 days.\n- Permanent deletion cannot be undone and can take hours.\n- The space key stays reserved until deletion completes.\n\nConfirm owner approval and a dependency check (links, Jira references) before trashing.",
+  "why": "Atlassian recommends archiving if you may need the space again, because trashed spaces are admin-only and eventually purged."
+ },
+ "confluence-export-before-decommission": {
+  "title": "Export Before You Decommission",
+  "body": "Keep a portable copy of anything that must outlive the space.\n\n- Export from Space settings, General, Export space.\n- Pick the format by purpose: CSV for another Cloud site, XML for Data Center, HTML for a static site, PDF for reading.\n- Note limits, for example HTML omits blog posts and page comments.\n- Store exports where records policy requires and record the location on the retirement checklist.\n- Test one export opens before deleting anything.\n\nPair this with the archive-first routine.",
+  "why": "Cloud has no routine backup restore for deleted spaces, so a verified export is the safety copy for compliance and recovery."
+ },
+ "confluence-x1": {
+  "title": "Recommended Enterprise Architecture",
+  "body": "```text\nUsers\n  │\n  ▼\nConfluence\n  │\n ┌──────────────┬──────────────┬──────────────┐\n ▼              ▼              ▼\nKnowledge    Projects      Governance\nBase         Content       Content\n  │\n  ▼\nJira Integration\n  │\n  ▼\nReporting / Analytics\n```",
+  "why": "Atlassian shows Confluence connected to Jira, chat and search so knowledge sits where work happens."
+ },
+ "confluence-x2": {
+  "title": "Common Mistakes to Avoid",
+  "body": "1. Creating spaces without ownership.\n2. No information architecture.\n3. Excessive page restrictions.\n4. No content review process.\n5. Duplicate documentation.\n6. Too many labels.\n7. Unstructured project spaces.\n8. Poor naming conventions.\n9. No archive strategy.\n10. Treating Confluence as a file dump.",
+  "why": "Clutter, unowned spaces and over-restriction are the recurring problems Atlassian plays and permission guidance warn about."
+ }
+}

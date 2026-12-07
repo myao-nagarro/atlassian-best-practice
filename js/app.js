@@ -9,11 +9,33 @@
   const crumbs = $('#crumbs'), hint = $('#hint');
 
   /* ---------- contact + updated date ---------- */
-  const fmtDate = (iso) => new Date(iso + 'T00:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
+  const t = window.BP_T || ((s) => s), LANG = window.BP_LANG || 'en';
+  const CJK = LANG !== 'en';
+  const fmtDate = (iso) => new Date(iso + 'T00:00:00Z').toLocaleDateString({ en: 'en-GB', zh: 'zh-CN', ja: 'ja-JP' }[LANG] || 'en-GB', { day: 'numeric', month: LANG === 'en' ? 'short' : 'long', year: 'numeric', timeZone: 'UTC' });
   const CONTACT = '<a href="https://www.linkedin.com/in/monanyao/" target="_blank" rel="noopener noreferrer">LinkedIn</a>' +
     ' · <a href="mailto:monan.yao01@nagarro.com">monan.yao01@nagarro.com</a>';
-  const contactHtml = 'Monan Yao · ' + CONTACT + (UPDATED ? ' · Updated ' + fmtDate(UPDATED) : '');
-  $('#credit').innerHTML = '<span>' + contactHtml + '</span><span class="credit-tm">Atlassian product names and logos are trademarks of Atlassian. App names and logos belong to their vendors.</span>';
+  const contactHtml = 'Monan Yao · ' + CONTACT + (UPDATED ? ' · ' + t('Updated {d}', { d: fmtDate(UPDATED) }) : '');
+  $('#credit').innerHTML = '<span>' + contactHtml + '</span><span class="credit-tm">' + t('Atlassian product names and logos are trademarks of Atlassian. App names and logos belong to their vendors.') + '</span>';
+
+  /* ---------- language: static texts of index.html + switcher (a switch reloads the page; the texts come from js/lang-<code>.js) ---------- */
+  if (LANG !== 'en') {
+    const meta = document.querySelector('meta[name="description"]');
+    if (meta) meta.setAttribute('content', t(meta.getAttribute('content')));
+    const set = (sel, attr, key) => { const e = document.querySelector(sel); if (e) e.setAttribute(attr, t(key)); };
+    $('.brand-text').textContent = t('Atlassian best practices');
+    set('.brand', 'aria-label', 'Back to start'); set('#crumbs', 'aria-label', 'Breadcrumb'); set('#themeToggle', 'aria-label', 'Toggle night mode');
+    set('#stage', 'aria-label', 'Mind map'); set('#panel', 'aria-label', 'Details'); set('#lang', 'aria-label', 'Language'); set('#mapCta', 'title', 'How the Atlassian solutions work together');
+    $('.cta-long').textContent = t('Integration map'); $('.cta-short').textContent = t('Map');
+    $('#themeToggle').title = t('Night mode');
+  }
+  document.querySelectorAll('#lang button').forEach((b) => {
+    b.setAttribute('aria-pressed', b.dataset.lang === LANG);
+    b.addEventListener('click', () => {
+      if (b.dataset.lang === LANG) return;
+      try { localStorage.setItem('bp-lang', b.dataset.lang); } catch { /* storage unavailable */ }
+      const u = new URL(location.href); u.searchParams.delete('lang'); if (u.toString() !== location.href) location.replace(u.toString()); else location.reload();
+    });
+  });
 
   /* ---------- tiny markdown renderer (subset used by the guides) ---------- */
   const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -74,9 +96,9 @@
   const safeUrl = (u) => (/^https?:\/\//i.test(u) ? u : '#');
   function refList(refs, label = 'Sources') {
     if (!refs || !refs.length) return '';
-    return `<details class="fold"><summary><span>${esc(label)}</span><b class="count">${refs.length}</b></summary><ul class="refs">` + refs.map((r) =>
+    return `<details class="fold"><summary><span>${esc(t(label))}</span><b class="count">${refs.length}</b></summary><ul class="refs">` + refs.map((r) =>
       `<li><a href="${esc(safeUrl(r.url))}" target="_blank" rel="noopener noreferrer">` +
-      `<span class="ref-type">${esc(r.type || 'Source')}</span><span class="ref-title">${esc(r.title)}</span>` +
+      `<span class="ref-type">${esc(t(r.type || 'Source'))}</span><span class="ref-title">${esc(r.title)}</span>` +
       `<span class="ref-pub">${esc(r.publisher || '')} ↗</span></a></li>`).join('') + '</ul></details>';
   }
 
@@ -171,7 +193,7 @@
     let el;
     if (n.kind === 'root') {
       el = mk('button', 'node node-root', '<img class="root-logo" src="img/atlassian.svg" alt="" width="56" height="56"><span class="node-title">Atlassian</span>');
-      el.title = 'How the solutions integrate';
+      el.title = t('How the solutions integrate');
     } else if (n.kind === 'solution') {
       el = mk('button', 'node node-solution' + (n.sol.dependsOn ? ' is-moon' : ''),
         `<img class="node-logo" src="${esc(n.sol.logo)}" alt="" width="44" height="44"><span class="node-text"><span class="node-title">${esc(n.sol.name)}</span><span class="node-sub">${esc(n.sol.subtitle)}</span></span><span class="node-label">${esc(n.sol.name)}</span>`);
@@ -179,12 +201,12 @@
       el.title = `${n.sol.name} — ${n.sol.subtitle}`;
       el.style.setProperty('--pk', diaOf(n.sol) / 200);
     } else if (n.kind === 'phase') {
-      el = mk('button', 'node node-phase', `<span class="phase-idx">${n.phaseIndex + 1}</span><span class="phase-text"><span class="phase-name">${esc(n.phase.name)}</span><span class="phase-count">${n.leaves.length} ${n.leaves.length === 1 ? 'practice' : 'practices'}</span></span>`);
+      el = mk('button', 'node node-phase', `<span class="phase-idx">${n.phaseIndex + 1}</span><span class="phase-text"><span class="phase-name">${esc(n.phase.name)}</span><span class="phase-count">${t(n.leaves.length === 1 ? '{n} practice' : '{n} practices', { n: n.leaves.length })}</span></span>`);
     } else if (n.kind === 'station') {
       el = mk('button', 'node node-station', STATION_ART);
-      el.title = 'Apps';
+      el.title = t('Apps');
       el.style.setProperty('--bd', `-${(SOLS.indexOf(n.sol) * 0.43).toFixed(2)}s`);   // blink out of step
-      el.setAttribute('aria-label', `${n.sol.name} apps — most installed Marketplace apps`);
+      el.setAttribute('aria-label', t('{name} apps — most installed Marketplace apps', { name: n.sol.name }));
     } else if (n.kind === 'app') {
       el = mk('button', 'node node-app', n.app.logo ? `<img src="${esc(n.app.logo)}" alt="" width="40" height="40" loading="lazy">` : `<span class="app-initial">${esc(n.app.name.charAt(0))}</span>`);
       el.dataset.name = n.app.name;
@@ -195,7 +217,7 @@
         ? `<span class="badge-logos">${l.solutions.map((s) => `<img src="${esc(solById[s].logo)}" alt="" width="20" height="20">`).join('')}</span>`
         : `<span class="step-num">${l.kind === 'reference' ? 'i' : ''}</span>`;
       el = mk('button', 'node node-step' + (l.shared ? ' is-shared' : '') + (l.kind === 'reference' ? ' is-reference' : ''), `${badge}<span class="step-title">${esc(l.title)}</span>`);
-      el.title = l.title + (l.shared ? ' — shared by ' + l.solutions.map((s) => solById[s].name).join(', ') : '');
+      el.title = l.title + (l.shared ? ' — ' + t('shared by {names}', { names: l.solutions.map((s) => solById[s].name).join(', ') }) : '');
       el.style.setProperty('--accent', l.shared ? ACCENT_SHARED : solById[l.solutions[0]].accent);
     }
     el.addEventListener('click', () => go(n.kind === 'root' ? (state.map ? '/' : '/map') : state.map && n.kind === 'solution' ? '/map/' + n.sol.id : pathFor(n)));
@@ -472,9 +494,9 @@
     guard: [-435, 470], rovo: [65, 470],
   };
   const MAP_BOXES = [
-    { id: 'jira-family', label: 'Jira product family', x0: -780, y0: -345, x1: -360, y1: 300 },
-    { id: 'others', label: 'Other solutions', x0: 10, y0: -362, x1: 390, y1: 352 },
-    { id: 'platform', label: 'Platform services · across the products', x0: -780, y0: 385, x1: 390, y1: 535, platform: true },
+    { id: 'jira-family', label: t('Jira product family'), x0: -780, y0: -345, x1: -360, y1: 300 },
+    { id: 'others', label: t('Other solutions'), x0: 10, y0: -362, x1: 390, y1: 352 },
+    { id: 'platform', label: t('Platform services · across the products'), x0: -780, y0: 385, x1: 390, y1: 535, platform: true },
   ];
   const MAP_BOX = { x0: -780, y0: -362, x1: 390, y1: 535 };
   const mapEdges = [], placedLabels = [];
@@ -515,11 +537,11 @@
       const rt = routeFor(e);
       const grp = document.createElementNS(NS, 'g');
       grp.setAttribute('class', 'int-edge' + ([e.a, e.b].sort().join() === 'assets,jira' ? ' int-quiet' : '') + (state.edge === edgeKey(e) ? ' is-active' : ''));
-      grp.setAttribute('tabindex', '0'); grp.setAttribute('role', 'link'); grp.setAttribute('aria-label', `${solById[e.a].name} and ${solById[e.b].name}: ${e.label}`);
+      grp.setAttribute('tabindex', '0'); grp.setAttribute('role', 'link'); grp.setAttribute('aria-label', t('{a} and {b}: {label}', { a: solById[e.a].name, b: solById[e.b].name, label: e.label }));
       const vis = document.createElementNS(NS, 'path'); vis.setAttribute('d', rt.d); vis.setAttribute('class', 'int-line');
       const hit = document.createElementNS(NS, 'path'); hit.setAttribute('d', rt.d); hit.setAttribute('class', 'int-hit');
       // the label sits where no other label is
-      const w = e.label.length * 7.4 + 14;
+      const w = e.label.length * (CJK ? 13 : 7.4) + 14;
       let pos = rt.at(0.5);
       for (const t of [0.5, 0.42, 0.58, 0.36, 0.64, 0.3, 0.7, 0.24, 0.76]) {
         const q = rt.at(t);
@@ -572,31 +594,31 @@
     const row = (x, self) => { const o = x.a === self ? x.b : x.a; return `<li><a href="#/map/${edgeKey(x)}"><span class="pair"><img src="${esc(solById[o].logo)}" alt="" width="26" height="26"></span><span class="int-li"><span class="int-li-name">${esc(solById[o].name)}</span><span class="int-li-meta">${esc(x.label)}</span></span></a></li>`; };
     let html;
     if (e) {
-      html = `<p class="eyebrow">Integration</p><h2 class="with-logo int-head">${pair(e, 34)}<span>${esc(solById[e.a].name)} ↔ ${esc(solById[e.b].name)}</span></h2>` +
+      html = `<p class="eyebrow">${esc(t('Integration'))}</p><h2 class="with-logo int-head">${pair(e, 34)}<span>${esc(solById[e.a].name)} ↔ ${esc(solById[e.b].name)}</span></h2>` +
         `<p class="tagline">${esc(e.label)}</p><div class="prose lead"><p>${esc(e.summary)}</p></div>` +
-        `<ul class="int-open"><li><a href="#/map/${e.a}">${esc(solById[e.a].name)}: everything it works with →</a></li><li><a href="#/map/${e.b}">${esc(solById[e.b].name)}: everything it works with →</a></li></ul>` +
+        `<ul class="int-open"><li><a href="#/map/${e.a}">${esc(t('{name}: everything it works with →', { name: solById[e.a].name }))}</a></li><li><a href="#/map/${e.b}">${esc(t('{name}: everything it works with →', { name: solById[e.b].name }))}</a></li></ul>` +
         refList(e.refs, 'Sources');
     } else if (ms) {
       const mine = EDGES.filter((x) => x.a === ms.id || x.b === ms.id);
       const direct = mine.filter((x) => !isPlat(x)), plat = mine.filter(isPlat);
-      html = `<p class="eyebrow">Works together with</p><h2 class="with-logo"><img src="${esc(ms.logo)}" alt="" width="36" height="36">${esc(ms.name)}</h2>` +
+      html = `<p class="eyebrow">${esc(t('Works together with'))}</p><h2 class="with-logo"><img src="${esc(ms.logo)}" alt="" width="36" height="36">${esc(ms.name)}</h2>` +
         (ms.tagline ? `<p class="tagline">${esc(ms.tagline)}</p>` : '') +
         (PLATFORM.includes(ms.id)
-          ? `<div class="prose lead"><p>${esc(ms.name)} works across the Atlassian products rather than through one connection. The solutions it covers:</p></div>`
+          ? `<div class="prose lead"><p>${esc(t('{name} works across the Atlassian products rather than through one connection. The solutions it covers:', { name: ms.name }))}</p></div>`
           : '') +
-        (direct.length ? `<h3 class="section-label">Native integrations <b class="count">${direct.length}</b></h3><ul class="int-list">${direct.map((x) => row(x, ms.id)).join('')}</ul>` : '') +
-        (plat.length ? `<h3 class="section-label">${PLATFORM.includes(ms.id) ? 'Covers' : 'Platform services'} <b class="count">${plat.length}</b></h3><ul class="int-list">${plat.map((x) => row(x, ms.id)).join('')}</ul>` : '') +
-        (!mine.length ? '<p class="dep-note">No documented integration with the other solutions in this map.</p>' : '') +
-        `<ul class="int-open"><li><a href="#/${ms.id}">Open ${esc(ms.name)} best practices →</a></li></ul>`;
+        (direct.length ? `<h3 class="section-label">${esc(t('Native integrations'))} <b class="count">${direct.length}</b></h3><ul class="int-list">${direct.map((x) => row(x, ms.id)).join('')}</ul>` : '') +
+        (plat.length ? `<h3 class="section-label">${esc(t(PLATFORM.includes(ms.id) ? 'Covers' : 'Platform services'))} <b class="count">${plat.length}</b></h3><ul class="int-list">${plat.map((x) => row(x, ms.id)).join('')}</ul>` : '') +
+        (!mine.length ? `<p class="dep-note">${esc(t('No documented integration with the other solutions in this map.'))}</p>` : '') +
+        `<ul class="int-open"><li><a href="#/${ms.id}">${esc(t('Open {name} best practices →', { name: ms.name }))}</a></li></ul>`;
     } else {
       const plat = (INTEG.platform || []).map((q) => `<li class="plat"><span class="plat-label">${esc(q.label)}</span><span class="plat-logos">${q.applies.filter((i) => solById[i]).map((i) => `<img src="${esc(solById[i].logo)}" alt="${esc(solById[i].name)}" title="${esc(solById[i].name)}" width="20" height="20">`).join('')}</span><span class="plat-text">${esc(q.summary)}</span>${refList(q.refs, 'Sources')}</li>`).join('');
-      html = `<p class="eyebrow">Atlassian</p><h2>What works together</h2>` +
-        `<div class="prose lead"><p>An application landscape of the native Atlassian solutions. A labelled line is a documented integration between two solutions. The platform band shows Guard and Rovo, which work across the products; the small badges on a box show what covers it.</p><p>Select a solution to see everything it works with, or select a line for what the integration does and where Atlassian documents it.</p></div>` +
-        (plat ? `<h3 class="section-label">Across the platform</h3><ul class="plat-list">${plat}</ul>` : '');
+      html = `<p class="eyebrow">Atlassian</p><h2>${esc(t('What works together'))}</h2>` +
+        `<div class="prose lead"><p>${esc(t('An application landscape of the native Atlassian solutions. A labelled line is a documented integration between two solutions. The platform band shows Guard and Rovo, which work across the products; the small badges on a box show what covers it.'))}</p><p>${esc(t('Select a solution to see everything it works with, or select a line for what the integration does and where Atlassian documents it.'))}</p></div>` +
+        (plat ? `<h3 class="section-label">${esc(t('Across the platform'))}</h3><ul class="plat-list">${plat}</ul>` : '');
     }
     panelScroll.innerHTML = html + `<p class="panel-contact">${contactHtml}</p>`;
     measurePanel(); sizePanel();
-    panelNav.innerHTML = `<a class="btn ghost" href="#/"><span>← Start</span></a>` + (e || ms ? `<a class="btn primary" href="#/map"><span>Whole map →</span></a>` : '');
+    panelNav.innerHTML = `<a class="btn ghost" href="#/"><span>${esc(t('← Start'))}</span></a>` + (e || ms ? `<a class="btn primary" href="#/map"><span>${esc(t('Whole map →'))}</span></a>` : '');
   }
 
   function render() {
@@ -669,12 +691,12 @@
       const st = stationNodes[sol.id];
       if (st && activeStation) {
         drawLink(sol.node, st, 'link-phase is-active', sol.accent);
-        linkLabel(sol.node, st, 'Apps');
+        linkLabel(sol.node, st, t('Apps'));
         st.apps.forEach((an) => drawLink(st, an, 'link-app' + (an === node ? ' is-active' : ''), sol.accent));
       }
       pns.forEach((pn, i) => {
         drawLink(pn.prev, pn, 'link-phase' + (i <= activeIdx ? ' is-active' : ''), sol.accent);
-        if (pn.prev === sol.node) linkLabel(sol.node, pn, 'Implementation');
+        if (pn.prev === sol.node) linkLabel(sol.node, pn, t('Implementation'));
         if (pn === activePhase) pn.leaves.forEach((l, i) => drawLink(pn.leaves.length > 9 && i >= Math.ceil(pn.leaves.length / 2) ? leafNodes[pn.leaves[i - Math.ceil(pn.leaves.length / 2)].id] : pn, leafNodes[l.id], 'link-leaf' + (l.shared ? ' link-shared' : '') + (leafNodes[l.id] === node ? ' is-active' : ''), sol.accent));
       });
     }
@@ -682,21 +704,21 @@
     stationSync(sol, activeStation, lead);
     renderCrumbs(sol, node);
     renderPanel(sol, node);
-    hint.textContent = state.map ? 'Select a solution or a connection' : node.kind === 'root' ? 'Select a solution to begin' : node.kind === 'solution' ? (stationNodes[sol.id] ? 'Select a phase or an app' : 'Select a phase') : node.kind === 'phase' ? 'Select a practice' : node.kind === 'station' ? 'Select an app' : '';
+    hint.textContent = t(state.map ? 'Select a solution or a connection' : node.kind === 'root' ? 'Select a solution to begin' : node.kind === 'solution' ? (stationNodes[sol.id] ? 'Select a phase or an app' : 'Select a phase') : node.kind === 'phase' ? 'Select a practice' : node.kind === 'station' ? 'Select an app' : '');
     hint.classList.toggle('show', state.map || node.kind === 'root' || node.kind === 'solution' || node.kind === 'phase' || node.kind === 'station');
-    document.title = (state.map ? 'Integrations · ' : node.kind === 'root' ? '' : title(node) + ' · ') + 'Atlassian Best Practices';
+    document.title = (state.map ? t('Integrations') + ' · ' : node.kind === 'root' ? '' : title(node) + ' · ') + t('Atlassian Best Practices');
     camera();
     panelScroll.scrollTop = 0;
   }
 
-  const title = (n) => (n.kind === 'solution' ? n.sol.name : n.kind === 'phase' ? n.phase.name : n.kind === 'station' ? 'Apps' : n.kind === 'app' ? n.app.name : n.leaf.title);
-  const short = (s, n = 30) => (s.length > n ? s.slice(0, n - 1) + '…' : s);
+  const title = (n) => (n.kind === 'solution' ? n.sol.name : n.kind === 'phase' ? n.phase.name : n.kind === 'station' ? t('Apps') : n.kind === 'app' ? n.app.name : n.leaf.title);
+  const short = (s, n = 30) => { if (CJK) n = Math.ceil(n * 0.6); return s.length > n ? s.slice(0, n - 1) + '…' : s; };
 
   function renderCrumbs(sol, node) {
-    const parts = ['<a href="#/">Start</a>'];
+    const parts = [`<a href="#/">${esc(t('Start'))}</a>`];
     if (state.map) {
       const e = state.edge && edgeByKey[state.edge], ms = state.edge && solById[state.edge];
-      parts.push(e || ms ? '<a href="#/map">Integration map</a>' : '<span aria-current="page">Integration map</span>');
+      parts.push(e || ms ? `<a href="#/map">${esc(t('Integration map'))}</a>` : `<span aria-current="page">${esc(t('Integration map'))}</span>`);
       if (e) parts.push(`<span aria-current="page">${esc(solById[e.a].name)} ↔ ${esc(solById[e.b].name)}</span>`);
       else if (ms) parts.push(`<span aria-current="page">${esc(ms.name)}</span>`);
     } else if (sol) {
@@ -717,7 +739,7 @@
 
   function relatedList(l, sol) {
     if (!l.related.length) return '';
-    return `<details class="fold"><summary><span>Related best practices</span><b class="count">${l.related.length}</b></summary><ul class="related">` + l.related.map((id) => {
+    return `<details class="fold"><summary><span>${esc(t('Related best practices'))}</span><b class="count">${l.related.length}</b></summary><ul class="related">` + l.related.map((id) => {
       const r = leafById[id];
       const s = sol && r.solutions.includes(sol.id) ? sol : solById[r.solutions[0]];
       return `<li><a href="#/${s.id}/${r.id}"><span class="rel-title">${esc(r.title)}</span><span class="rel-meta">${esc(names(r))} · ${esc(PHASES[phaseIdx[r.phase]].name)}</span></a></li>`;
@@ -725,12 +747,12 @@
   }
 
   const APP_NOTE = {
-    jira: 'The Jira cloud apps with the most installs on the Atlassian Marketplace: scripting and workflow tools, time tracking, test management, portfolio structure and reporting.',
-    jsm: 'The most installed Marketplace apps built for Jira Service Management: customer portal extensions, Microsoft 365 integration, status communication, reporting and chat.',
-    confluence: 'The Confluence cloud apps with the most installs on the Atlassian Marketplace: diagramming, tables and charts, PDF export, Markdown and document workflows.',
+    jira: t('The Jira cloud apps with the most installs on the Atlassian Marketplace: scripting and workflow tools, time tracking, test management, portfolio structure and reporting.'),
+    jsm: t('The most installed Marketplace apps built for Jira Service Management: customer portal extensions, Microsoft 365 integration, status communication, reporting and chat.'),
+    confluence: t('The Confluence cloud apps with the most installs on the Atlassian Marketplace: diagramming, tables and charts, PDF export, Markdown and document workflows.'),
   };
   const APPS_FETCHED = window.BP_DATA.appsFetched || UPDATED;
-  const appItem = (a, sol) => `<li><a href="#/${sol.id}/app-${a.id}">${a.logo ? `<img src="${esc(a.logo)}" alt="" width="28" height="28">` : '<span class="app-dot"></span>'}<span class="app-li-text"><span class="app-li-name">${esc(a.name)}</span><span class="app-li-meta">${esc(a.vendor)}${a.installs != null ? ' · ' + a.installs.toLocaleString('en-US') + ' installs' : ''}</span></span></a></li>`;
+  const appItem = (a, sol) => `<li><a href="#/${sol.id}/app-${a.id}">${a.logo ? `<img src="${esc(a.logo)}" alt="" width="28" height="28">` : '<span class="app-dot"></span>'}<span class="app-li-text"><span class="app-li-name">${esc(a.name)}</span><span class="app-li-meta">${esc(a.vendor)}${a.installs != null ? ' · ' + t('{n} installs', { n: a.installs.toLocaleString('en-US') }) : ''}</span></span></a></li>`;
 
   function renderPanel(sol, node) {
     if (state.map) { renderMapPanel(); return; }
@@ -744,50 +766,50 @@
       const groupsHtml = Object.values(phaseNodes[sol.id]).map((pn) =>
         `<li class="phase-group"><a class="phase-link" href="#/${pn.id}"><span class="num">${pn.phaseIndex + 1}</span><span>${esc(pn.phase.name)}</span></a>` +
         `<ul class="step-list">${pn.leaves.map((l) => itemLink(l, sol)).join('')}</ul></li>`).join('');
-      const dep = sol.dependsOn ? `<p class="dep-note">Depends on <a href="#/${sol.dependsOn}">${esc(solById[sol.dependsOn].name)}</a> for its core ITSM use: linking objects to requests, incidents, problems and changes.</p>` : '';
+      const dep = sol.dependsOn ? `<p class="dep-note">${t('Depends on {name} for its core ITSM use: linking objects to requests, incidents, problems and changes.', { name: `<a href="#/${sol.dependsOn}">${esc(solById[sol.dependsOn].name)}</a>` })}</p>` : '';
       const kids = SOLS.filter((s) => s.dependsOn === sol.id).map((s) => `<a href="#/${s.id}">${esc(s.name)}</a>`);
-      const used = kids.length ? `<p class="dep-note">Works together with ${kids.join(', ')}, which depends on it.</p>` : '';
+      const used = kids.length ? `<p class="dep-note">${t('Works together with {names}, which depends on it.', { names: kids.join(', ') })}</p>` : '';
       const lnk = (u, t) => (u ? `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)} ↗</a>` : esc(t));
-      const facts = `<dl class="facts"><dt>Launched</dt><dd>${lnk(sol.launchSrc, sol.launchedLabel)}</dd><dt>Adoption</dt><dd>${lnk(sol.adoptionSrc, sol.adoption)}</dd></dl>`;
-      html = `<p class="eyebrow">Solution</p><h2 class="with-logo"><img src="${esc(sol.logo)}" alt="" width="36" height="36">${esc(sol.name)}</h2>` + (sol.tagline ? `<p class="tagline">${esc(sol.tagline)}</p>` : '') + facts + dep + used +
+      const facts = `<dl class="facts"><dt>${esc(t('Launched'))}</dt><dd>${lnk(sol.launchSrc, sol.launchedLabel)}</dd><dt>${esc(t('Adoption'))}</dt><dd>${lnk(sol.adoptionSrc, sol.adoption)}</dd></dl>`;
+      html = `<p class="eyebrow">${esc(t('Solution'))}</p><h2 class="with-logo"><img src="${esc(sol.logo)}" alt="" width="36" height="36">${esc(sol.name)}</h2>` + (sol.tagline ? `<p class="tagline">${esc(sol.tagline)}</p>` : '') + facts + dep + used +
         `<div class="prose lead">${md(sol.intro)}</div>` +
-        `<h3 class="section-label">Implementation phases</h3><ol class="phase-list">${groupsHtml}</ol>` +
-        `<p class="legend"><span>⇄</span> shared with other solutions &nbsp; <span>i</span> reference</p>` +
-        (stationNodes[sol.id] ? `<details class="fold"><summary><span>Apps</span><b class="count">${stationNodes[sol.id].apps.length}</b></summary><p class="dep-note">The most installed Marketplace apps for ${esc(sol.name)}, connected to the <a href="#/${sol.id}/apps">Apps satellite</a>.</p><ul class="app-list">${stationNodes[sol.id].apps.map((an) => appItem(an.app, sol)).join('')}</ul></details>` : '') +
+        `<h3 class="section-label">${esc(t('Implementation phases'))}</h3><ol class="phase-list">${groupsHtml}</ol>` +
+        `<p class="legend"><span>⇄</span> ${esc(t('shared with other solutions'))} &nbsp; <span>i</span> ${esc(t('reference'))}</p>` +
+        (stationNodes[sol.id] ? `<details class="fold"><summary><span>${esc(t('Apps'))}</span><b class="count">${stationNodes[sol.id].apps.length}</b></summary><p class="dep-note">${t('The most installed Marketplace apps for {name}, connected to the {link}.', { name: esc(sol.name), link: `<a href="#/${sol.id}/apps">${esc(t('Apps satellite'))}</a>` })}</p><ul class="app-list">${stationNodes[sol.id].apps.map((an) => appItem(an.app, sol)).join('')}</ul></details>` : '') +
         refList(sol.refs, 'Product & framework sources') + refList(GENERAL, 'Foundations');
     } else if (node.kind === 'station') {
-      const note = APP_NOTE[sol.id] || 'Ranked by total installs on the Atlassian Marketplace (cloud).';
-      html = `<p class="eyebrow">${esc(sol.name)} · Satellite</p><h2>Apps</h2>` +
+      const note = APP_NOTE[sol.id] || t('Ranked by total installs on the Atlassian Marketplace (cloud).');
+      html = `<p class="eyebrow">${esc(sol.name)} · ${esc(t('Satellite'))}</p><h2>${esc(t('Apps'))}</h2>` +
         `<div class="prose lead"><p>${esc(note)}</p></div>` +
-        `<h3 class="section-label">Apps connected to this satellite</h3><ul class="app-list">${node.apps.map((an) => appItem(an.app, sol)).join('')}</ul>` +
-        `<p class="app-source">Listing data from the <a href="https://marketplace.atlassian.com" target="_blank" rel="noopener noreferrer">Atlassian Marketplace</a>, fetched ${esc(fmtDate(APPS_FETCHED))}. App names and logos are trademarks of their vendors.</p>`;
+        `<h3 class="section-label">${esc(t('Apps connected to this satellite'))}</h3><ul class="app-list">${node.apps.map((an) => appItem(an.app, sol)).join('')}</ul>` +
+        `<p class="app-source">${t('Listing data from the {link}, fetched {d}. App names and logos are trademarks of their vendors.', { link: '<a href="https://marketplace.atlassian.com" target="_blank" rel="noopener noreferrer">Atlassian Marketplace</a>', d: esc(fmtDate(APPS_FETCHED)) })}</p>`;
     } else if (node.kind === 'app') {
       const a = node.app;
       const host = (u) => { try { return new URL(u).hostname.replace(/^www\./, ''); } catch { return ''; } };
       const link = (type, u, label) => (u ? `<li><a href="${esc(safeUrl(u))}" target="_blank" rel="noopener noreferrer"><span class="ref-type">${esc(type)}</span><span class="ref-title">${esc(label)}</span><span class="ref-pub">${esc(host(u))} ↗</span></a></li>` : '');
-      const stats = [a.installs != null ? ['Installs', a.installs.toLocaleString('en-US')] : null, a.cloudFortified ? ['Security', 'Cloud Fortified'] : null].filter(Boolean);
-      html = `<p class="eyebrow">${esc(sol.name)} · Apps</p><h2 class="with-logo app-head">${a.logo ? `<img src="${esc(a.logo)}" alt="" width="44" height="44">` : ''}${esc(a.name)}</h2>` +
-        `<p class="app-vendor">by ${a.vendorUrl ? `<a href="${esc(safeUrl(a.vendorUrl))}" target="_blank" rel="noopener noreferrer">${esc(a.vendor)}</a>` : esc(a.vendor)}</p>` +
+      const stats = [a.installs != null ? [t('Installs'), a.installs.toLocaleString('en-US')] : null, a.cloudFortified ? [t('Security'), 'Cloud Fortified'] : null].filter(Boolean);
+      html = `<p class="eyebrow">${esc(sol.name)} · ${esc(t('Apps'))}</p><h2 class="with-logo app-head">${a.logo ? `<img src="${esc(a.logo)}" alt="" width="44" height="44">` : ''}${esc(a.name)}</h2>` +
+        `<p class="app-vendor">${t('by {vendor}', { vendor: a.vendorUrl ? `<a href="${esc(safeUrl(a.vendorUrl))}" target="_blank" rel="noopener noreferrer">${esc(a.vendor)}</a>` : esc(a.vendor) })}</p>` +
         `<div class="prose lead"><p>${esc(a.summary)}</p>${a.tagline && a.tagline !== a.summary ? `<p class="app-tag">${esc(a.tagline)}</p>` : ''}</div>` +
         (stats.length ? `<dl class="facts">${stats.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl>` : '') +
         (a.categories.length ? `<p class="app-cats">${a.categories.map((c) => `<span>${esc(c)}</span>`).join('')}</p>` : '') +
-        `<h3 class="section-label">Links</h3><ul class="refs app-links">` +
-        link('Marketplace', a.marketplaceUrl, 'Atlassian Marketplace listing') + link('Vendor', a.vendorUrl, 'Official vendor website') +
-        link('Docs', a.docsUrl, 'Technical documentation') + link('Support', a.supportUrl, 'Vendor support') + `</ul>` +
-        `<p class="app-source">Description and statistics are taken from the app's Atlassian Marketplace listing (fetched ${esc(fmtDate(APPS_FETCHED))}).</p>`;
+        `<h3 class="section-label">${esc(t('Links'))}</h3><ul class="refs app-links">` +
+        link(t('Marketplace'), a.marketplaceUrl, t('Atlassian Marketplace listing')) + link(t('Vendor'), a.vendorUrl, t('Official vendor website')) +
+        link(t('Docs'), a.docsUrl, t('Technical documentation')) + link(t('Support'), a.supportUrl, t('Vendor support')) + `</ul>` +
+        `<p class="app-source">${esc(t("Description and statistics are taken from the app's Atlassian Marketplace listing (fetched {d}).", { d: fmtDate(APPS_FETCHED) }))}</p>`;
     } else if (node.kind === 'phase') {
       const p = node.phase;
-      html = `<p class="eyebrow">${esc(sol.name)} · Phase ${node.phaseIndex + 1} of 5</p><h2>${esc(p.name)}</h2>` +
+      html = `<p class="eyebrow">${esc(sol.name)} · ${esc(t('Phase {n} of 5', { n: node.phaseIndex + 1 }))}</p><h2>${esc(p.name)}</h2>` +
         (p.summary ? `<div class="prose lead"><p>${esc(p.summary)}</p></div>` : '') +
-        `<h3 class="section-label">Best practices in this phase</h3><ul class="step-list">${node.leaves.map((l) => itemLink(l, sol)).join('')}</ul>` +
+        `<h3 class="section-label">${esc(t('Best practices in this phase'))}</h3><ul class="step-list">${node.leaves.map((l) => itemLink(l, sol)).join('')}</ul>` +
         refList(p.refs, 'Framework sources');
     } else {
       const l = node.leaf;
       const shared = l.shared
-        ? `<p class="shared-note">Shared practice · ${l.solutions.map((s) => `<a href="#/${s}/${l.id}">${esc(solById[s].name)}</a>`).join(' · ')}</p>` : '';
-      html = `<p class="eyebrow">${esc(sol.name)} · ${esc(PHASES[phaseIdx[l.phase]].name)}${l.kind === 'reference' ? ' · Reference' : ''}</p><h2>${esc(l.title)}</h2>` + shared +
-        (l.why ? `<div class="why"><span>Why it matters</span>${l.why.split('\n').map((t) => `<p>${esc(t)}</p>`).join('')}</div>` : '') +
-        `<div class="prose">${md(l.body) || '<p>No further details.</p>'}</div>` + relatedList(l, sol) + refList(l.refs);
+        ? `<p class="shared-note">${esc(t('Shared practice'))} · ${l.solutions.map((s) => `<a href="#/${s}/${l.id}">${esc(solById[s].name)}</a>`).join(' · ')}</p>` : '';
+      html = `<p class="eyebrow">${esc(sol.name)} · ${esc(PHASES[phaseIdx[l.phase]].name)}${l.kind === 'reference' ? ' · ' + esc(t('Reference')) : ''}</p><h2>${esc(l.title)}</h2>` + shared +
+        (l.why ? `<div class="why"><span>${esc(t('Why it matters'))}</span>${l.why.split('\n').map((x) => `<p>${esc(x)}</p>`).join('')}</div>` : '') +
+        `<div class="prose">${md(l.body) || `<p>${esc(t('No further details.'))}</p>`}</div>` + relatedList(l, sol) + refList(l.refs);
     }
     panelScroll.innerHTML = html + `<p class="panel-contact">${contactHtml}</p>`;
     measurePanel();
@@ -801,10 +823,10 @@
 
     const seq = sol.seq, idx = seq.indexOf(node);
     const prev = seq[idx - 1], next = seq[idx + 1];
-    const lbl = (n) => esc(n.kind === 'solution' ? 'Overview' : short(title(n), 42));
+    const lbl = (n) => esc(n.kind === 'solution' ? t('Overview') : short(title(n), 42));
     panelNav.innerHTML =
-      (prev ? `<a class="btn ghost" href="#${pathFor(prev, sol)}"><span>← ${lbl(prev)}</span></a>` : `<a class="btn ghost" href="#/"><span>← All solutions</span></a>`) +
-      (next ? `<a class="btn primary" href="#${pathFor(next, sol)}"><span>${lbl(next)} →</span></a>` : `<a class="btn primary" href="#/${sol.id}"><span>Finish · overview →</span></a>`);
+      (prev ? `<a class="btn ghost" href="#${pathFor(prev, sol)}"><span>← ${lbl(prev)}</span></a>` : `<a class="btn ghost" href="#/"><span>${esc(t('← All solutions'))}</span></a>`) +
+      (next ? `<a class="btn primary" href="#${pathFor(next, sol)}"><span>${lbl(next)} →</span></a>` : `<a class="btn primary" href="#/${sol.id}"><span>${esc(t('Finish · overview →'))}</span></a>`);
   }
 
   /* ---------- adaptive panel size ----------
@@ -894,7 +916,7 @@
   const themeBtn = $('#themeToggle');
   const setTheme = (night) => {
     if (night) document.documentElement.setAttribute('data-theme', 'night'); else document.documentElement.removeAttribute('data-theme');
-    themeBtn.setAttribute('aria-pressed', night); themeBtn.title = night ? 'Day mode' : 'Night mode';
+    themeBtn.setAttribute('aria-pressed', night); themeBtn.title = t(night ? 'Day mode' : 'Night mode');
     try { localStorage.setItem('bp-theme', night ? 'night' : 'day'); } catch { /* storage unavailable */ }
   };
   themeBtn.addEventListener('click', () => setTheme(document.documentElement.getAttribute('data-theme') !== 'night'));

@@ -1,0 +1,147 @@
+{
+ "statuspage-automate-with-care": {
+  "title": "Use A Hybrid Automation Approach",
+  "body": "Statuspage is a communication tool, not a monitoring tool, and Atlassian states it never recommends fully automating the page.\n\n- Keep incident messaging manual so a person adds context.\n- Automate selectively, for example component updates from monitors or publishing after an alert is acknowledged.\n- Choose supported integrations: Opsgenie, PagerDuty, VictorOps and xMatters can create incidents and update components.\n- Prefer an integration or the Manage API over email automation, which is less reliable.\n- Use third-party components for providers you depend on.",
+  "why": "Full automation can cause false positives and negatives, missing context and repeated flapping notifications."
+ },
+ "statuspage-secure-private-pages": {
+  "title": "Secure Private And Audience Pages",
+  "body": "If the page is not public, decide how viewers authenticate before inviting them.\n\n- Use SAML single sign-on for private pages, which Atlassian documents as a way to require login through your identity provider.\n- Consider IP allowlisting as an alternative; it is available for private pages on the Growth plan and higher.\n- Note that allowlisted viewers cannot use the API to get page information from other IP addresses.\n- Enter allowed IPs comma-separated; subnet slash notation is supported.\n- Remember audience-specific pages require unique credentials per user.",
+  "why": "Private status pages often describe internal or customer-specific impact, so access method is a security decision, not only a convenience."
+ },
+ "statuspage-communicate-early-and-often": {
+  "title": "Communicate Early, Often And Precisely",
+  "body": "Atlassian's incident communication tips set the tone for every update you publish.\n\n- Acknowledge the problem quickly, summarize known impact and promise further updates.\n- Address security or data-loss concerns if you can.\n- Post updates roughly every 30 minutes, or at the pace the situation needs, until resolved.\n- Use plain, honest language about what happened and who is affected.\n- Keep email, social and status page messages aligned, and own the problem even if another provider caused it.",
+  "why": "Regular, consistent updates keep customers informed and reduce uncertainty while the cause is still being investigated."
+ },
+ "statuspage-use-incident-lifecycle": {
+  "title": "Follow The Four Incident Statuses",
+  "body": "Create an incident when you need to communicate downtime, and move it through the defined statuses as the situation changes.\n\n- Name the incident after the overall issue, for example DB connectivity issues.\n- Use Investigating when symptoms are seen and the cause is unknown.\n- Use Identified once the root cause is found and a fix is in progress, then Monitoring once a fix is applied.\n- Mark Resolved when the root cause is eliminated.\n- Select affected components so component status and incident updates stay in sync.",
+  "why": "Consistent status meanings tell subscribers how far along the response is, and linked components keep the page accurate."
+ },
+ "statuspage-control-notifications": {
+  "title": "Control Who Gets Notified",
+  "body": "Know which events trigger which channel so you do not over-notify or silently skip someone.\n\n- Remember that only incidents notify subscribers; a component status change on its own does not email anyone.\n- Email is sent for every incident, maintenance and postmortem event.\n- SMS is limited: realtime incident created or resolved, and scheduled events created, in progress or resolved.\n- Webhook and Slack subscribers are triggered by every event, including component changes.\n- Use the notify choice on each incident or maintenance, which takes precedence over the table.",
+  "why": "The documented trigger table shows channels behave differently, so deliberate choices prevent surprises for subscribers."
+ },
+ "statuspage-schedule-maintenance-ahead": {
+  "title": "Schedule Maintenance With Automation",
+  "body": "Use scheduled maintenance to warn customers about planned downtime instead of posting ad hoc incidents.\n\n- Set the start time, duration (which can span days) and affected components.\n- Notify subscribers when the maintenance is created if you want early warning; email and SMS subscribers get a reminder 60 minutes before start.\n- Let the status move automatically to in progress and completed, with optional notifications.\n- Optionally set components to Under maintenance at the start and back to Operational at the end.\n- Remember completed maintenances cannot be reopened.",
+  "why": "Automatic transitions and reminders keep the page accurate without someone updating it at the exact start and end times."
+ },
+ "statuspage-show-system-metrics": {
+  "title": "Publish System Metrics Reliably",
+  "body": "System metrics show real performance data such as uptime or response time alongside incidents.\n\n- Send data via the Metrics API or add metrics from Pingdom, New Relic or Datadog.\n- Submit at least one data point every 5 minutes.\n- Expect points to snap to 30-second intervals; if several land close together, only the last is stored.\n- Backfill missing data up to 28 days in the past.\n- On audience-specific pages, control which users and groups see each metric.",
+  "why": "Atlassian presents metric transparency as a way to build customer trust and reduce inbound support requests, but gaps appear if data arrives late."
+ },
+ "statuspage-review-subscribers": {
+  "title": "Review Subscriber Health Regularly",
+  "body": "A status page only helps if notifications reach the right people, so check the subscriber base periodically.\n\n- Review quarantined subscribers, whose emails failed with a permanent delivery error.\n- Check SMS supported countries before relying on text messages.\n- Export subscribers in JSON or CSV for audit or backup.\n- Use page analytics and subscriber counts to see how the page is performing.\n- Enable component subscriptions (Business plan or higher) so people only get the incidents they care about.",
+  "why": "Delivery failures and unmanaged subscriptions quietly reduce the value of incident notifications."
+ },
+ "statuspage-protect-api-keys": {
+  "title": "Protect And Audit API Keys",
+  "body": "Integrations use the Manage API, whose keys carry full read and write power, so treat them as secrets.\n\n- Keep keys server-side and out of client code; a leaked key can make any API call on the page.\n- Remember there is no read-only key and no account-wide key.\n- Use a server-side proxy for private or trial pages, since CORS is not allowed there.\n- Plan for the Manage API limit of 60 requests per minute.\n- Note that keys remain active after the creating user loses access, so review them when staff leave.",
+  "why": "Keys outlive the people who created them and cannot be scoped, so periodic review is the only control available."
+ },
+ "statuspage-publish-postmortems": {
+  "title": "Publish Postmortems After Major Incidents",
+  "body": "Close out significant incidents with a postmortem so customers see what went wrong and what changes.\n\n- Write it from the Incidents tab using Write postmortem; it is only available after the incident is resolved.\n- Include an apology, a demonstration that you understand what happened, and your remediation plan.\n- Decide based on product importance and severity; postmortems are especially worthwhile for major outages.\n- Use the autosaved draft to review before clicking Publish.\n- Use GitHub Flavored Markdown and custom CSS if you want to adjust styling.",
+  "why": "Atlassian recommends these three elements to rebuild trust and show that lessons lead to concrete fixes."
+ },
+ "statuspage-retire-pages-safely": {
+  "title": "Retire Pages And Clean Up Safely",
+  "body": "When a page is no longer needed, remove it deliberately because deletion is permanent.\n\n- Cancel the page's subscription first.\n- Delete from Your page > Delete page and confirm; deletion completes within 60 days and the page is suspended meanwhile.\n- Expect product admins to be emailed at the request and again 24 hours and 1 hour before processing.\n- Cancel the request within the 60 days if it was a mistake.\n- Use backfill when keeping a page, since backfilled past incidents do not notify subscribers.",
+  "why": "The documentation calls page deletion irrecoverable, so the suspension window and notices are the safety net."
+ },
+ "jpd-start-from-discovery-template": {
+  "title": "Start From the Discovery Template",
+  "body": "Atlassian's quick start guide begins with creating a space from the product discovery template rather than building one from scratch.\n\n- Create the space from the Projects menu and choose the Product discovery template.\n- Pick a clear space name and scope, such as one product area or one team.\n- Add a handful of real ideas first, then adjust fields and views to fit them.\n- Follow the guide's order: roles, ideas, fields, insights, prioritization, roadmap, then connecting to Jira.\n- Treat the first weeks as a pilot and refine before inviting a wider audience.",
+  "why": "The template and the guided order give a working baseline, so configuration decisions are made against real ideas instead of guesses."
+ },
+ "jpd-assign-roles-deliberately": {
+  "title": "Assign Roles and Access Deliberately",
+  "body": "Space roles decide who needs a license and who can change fields, workflows and views, so set them before ideas pile up.\n\n- Keep administrators and creators to the people who run discovery; both must be licensed users.\n- Use contributors for stakeholders: they are unlicensed and can add comments, insights, votes and reactions.\n- Allow contributors to create ideas only if you want that, via Space settings > Features > Create ideas.\n- Choose the space access level on purpose: open gives everyone on the site the creator role, limited gives the contributor role, private restricts to added people.\n- Use custom roles for extra permissions such as publishing views.",
+  "why": "Only admins can edit fields, workflows and types, and access defaults differ sharply between open, limited and private spaces."
+ },
+ "jpd-define-idea-types": {
+  "title": "Define Idea Types Before Scaling",
+  "body": "Ideas are the basic unit of a space, and custom types let you separate different kinds of discovery work.\n\n- Define types that match how your team talks, such as user problem, opportunity, bet or solution.\n- Add types under Space settings > Types and workflows; this needs the Administer space permission.\n- Give each type the fields that matter to it, such as goals, team or impact.\n- Each type can have its own workflow of statuses and transitions.\n- Connection fields between types are a Premium feature and carry no built-in hierarchy; build the visual hierarchy with filters and grouping.",
+  "why": "Atlassian describes types and their fields as the structure of a space, and changing them later affects every view built on them."
+ },
+ "jpd-build-scoring-from-fields": {
+  "title": "Build a Scoring Model From Fields",
+  "body": "There are no dedicated impact or effort field types; you assemble scoring from standard fields and formulas.\n\n- Use Rating (1 to 5) or Slider (1 to 100) for impact, effort, confidence and risk.\n- Use a Number field for values such as reach in a RICE score.\n- Combine them in a Formula field, using Weighted Score, Roll-up or a custom expression.\n- Give Select and Multi-select options weights where a choice should carry a numeric value.\n- Document the meaning of each scale in the field description so scorers stay consistent.",
+  "why": "Scores are only comparable when everyone interprets the same fields the same way, and formulas keep the calculation visible and repeatable."
+ },
+ "jpd-use-global-fields-across-spaces": {
+  "title": "Use Global Fields Across Spaces",
+  "body": "When several spaces should score or categorize ideas the same way, a Jira admin can define a shared global field.\n\n- Create global fields from the Global fields page under Jira apps, then add them to chosen spaces.\n- Name, description and options stay identical in every space that uses the field.\n- Space admins can migrate existing values, but only between fields of the same type; formula fields cannot be migrated.\n- Vote fields cannot be global custom fields.\n- Contact affected space admins before deleting one: deletion removes the stored data in every space.",
+  "why": "A single definition keeps properties consistent across spaces and lets you update a field from one place."
+ },
+ "jpd-design-workflow-statuses": {
+  "title": "Design a Simple Idea Workflow",
+  "body": "A discovery workflow maps an idea from first capture to implementation using statuses, transitions and rules.\n\n- Edit it under Space settings > Workflow; you need creator permissions.\n- Keep statuses few and meaningful, then drag them into order in the diagram.\n- Transitions also become drop zones when cards move on the board view.\n- Use rules to restrict a transition or trigger an action; limits are 200 transitions per workflow and 10 rules per transition.\n- Save changes with Update workflow.",
+  "why": "Statuses drive board columns and filtering, so a small, agreed set keeps views readable and reviews short."
+ },
+ "jpd-template-idea-descriptions": {
+  "title": "Standardize Ideas With Description Templates",
+  "body": "Description templates make ideas consistent so they can be compared and reviewed quickly.\n\n- Open an idea and select Templates under the description field.\n- Start from the predefined templates, such as hypothesis testing and problem definition.\n- Create your own with +Create a template, giving it a title, content and short description.\n- Use one template per idea type or stage so authors know what to fill in.\n- Atlassian links Team Playbook plays for each template as inspiration.",
+  "why": "Consistent descriptions reduce back-and-forth when ideas are reviewed and merged."
+ },
+ "jpd-collect-insights-as-evidence": {
+  "title": "Collect Insights as Evidence",
+  "body": "Insights are pieces of user evidence that explain why an idea deserves priority.\n\n- Add insights from an idea's insights panel, the Chrome extension, or Slack and Teams.\n- Add a description, and a link to a Zendesk or Jira Service Management ticket or a Salesforce opportunity where relevant.\n- Rate each insight so its significance can be aggregated into a field.\n- Use labels to categorize, for example feedback from VIP customers.\n- Capture Confluence interview notes with the Chrome extension by selecting text and adding it to an idea.",
+  "why": "Ratings and linked data let prioritization rest on evidence rather than on who argued loudest."
+ },
+ "jpd-compare-ideas-in-matrix-view": {
+  "title": "Compare Ideas in the Matrix View",
+  "body": "The matrix view plots ideas against pairs of scores so trade-offs are visible at a glance.\n\n- Plot a pair such as effort level against business impact.\n- Look for ideas that score well on both axes.\n- Use it to narrow a large backlog to ideas that meet your criteria.\n- Keep a list view beside it for sorting, filtering and detail.\n- Use board and timeline views for roadmap conversations.",
+  "why": "Atlassian positions the matrix as a faster way to compare ideas than reading scores one idea at a time."
+ },
+ "jpd-link-ideas-to-delivery": {
+  "title": "Link Ideas to Jira Delivery Work",
+  "body": "The Delivery tab connects an idea to Jira work items so discovery and delivery stay in sync.\n\n- Open the idea, choose the Delivery tab, then Create work item or Link a Jira work item.\n- Optionally embed the idea's description and fields into the new work item.\n- You need to be a creator or admin in Jira Product Discovery, with matching Jira permissions.\n- Linked items drive the Delivery progress bar, based on item counts or story points per status.\n- Cross-site Cloud links work; connecting Data Center is a Premium feature.",
+  "why": "Progress shown on the idea removes manual status reporting between product and engineering."
+ },
+ "jpd-publish-views-with-care": {
+  "title": "Publish Views With Care",
+  "body": "Published views let stakeholders without a license or space access see a view through a link.\n\n- A site admin must first enable published views under Jira apps > Jira Product Discovery > Access; it is off by default.\n- Space admins can publish; give other creators the Publish a view permission through a custom role.\n- Use Share > Publish to choose which fields and description to show, and check with Preview.\n- Unpublish from the same menu; a green globe marks published views.\n- Views sorted, filtered or grouped by fields such as votes, insights or custom formulas cannot be published.",
+  "why": "Sharing is off by default and can reach the internet, so it needs an explicit admin decision and a deliberate choice of visible fields."
+ },
+ "jpd-track-delivery-progress": {
+  "title": "Track Delivery Progress on Ideas",
+  "body": "Delivery fields show how far linked Jira work has progressed, directly in your discovery views.\n\n- Add the Delivery status and Delivery progress system fields to list or board views.\n- Choose between counting work items per status or using story points per status.\n- Configure autofill dates so idea dates come from linked work items or Atlassian projects.\n- Use the timeline view to review dates against what is actually moving.\n- Review these fields in a regular product and engineering sync.",
+  "why": "The progress fields are calculated from linked work items, so they stay current without separate reporting."
+ },
+ "jpd-curate-roadmaps-for-audiences": {
+  "title": "Curate Roadmaps for Each Audience",
+  "body": "A roadmap brings ideas from one or more spaces into a single view for tracking initiatives.\n\n- Create separate roadmap views for different audiences rather than one view for all.\n- Filter ideas at roadmap level to exclude what a given audience should not see.\n- Set roadmap permissions to control who can edit and who can view.\n- Embed a JPD view in a Confluence page by pasting its URL.\n- Review and refresh shared views on a fixed cadence.",
+  "why": "Atlassian's roadmap documentation covers views and permissions specifically so one set of ideas can serve several audiences."
+ },
+ "jpd-merge-duplicate-ideas": {
+  "title": "Merge Duplicate Ideas Regularly",
+  "body": "Merging combines similar or duplicate ideas into one target idea so evidence is not split.\n\n- In the list view, select the ideas and choose Merge, or use the Merge option in an idea's side panel.\n- Choose the target idea, the content to merge, and which description and values to keep.\n- Merged ideas can be restored from the target idea's merged from section if a merge was wrong.\n- Schedule a periodic backlog grooming pass for duplicates.",
+  "why": "A single idea with consolidated evidence gives a truer picture of demand than several thin duplicates."
+ },
+ "jpd-archive-ideas-and-close-loop": {
+  "title": "Archive Finished Ideas, Close the Loop",
+  "body": "Archiving removes ideas from the active backlog without deleting them, keeping views focused.\n\n- Select ideas in a view and click Archive on the floating bar.\n- Restore later via the space name menu > View archived ideas.\n- Before archiving, record the outcome in a comment so contributors who followed the idea can see it.\n- Update or unpublish shared views that still show the idea.\n- Run a retrospective on shipped ideas using the Solution retrospective resources Atlassian links from the template page.",
+  "why": "Archiving is reversible, so it is a safe way to keep the backlog current while preserving history."
+ },
+ "loom-assess-security-and-compliance-fit": {
+  "title": "Assess Security and Compliance Fit",
+  "body": "Before rolling Loom out, confirm it fits your organization's compliance and data location requirements.\n\n- Download the Loom SOC 2 report from the Atlassian Trust portal and have security review it.\n- Note that Loom's help center states it is not HIPAA compliant, so keep regulated content out of scope.\n- Check where raw video, audio and transcript content is stored if you have data residency needs.\n- Remember that the pinned region is set when a workspace is provisioned and cannot be changed later.\n- Record any exclusions in your acceptable-use guidance.",
+  "why": "Residency is fixed at provisioning and some content types are out of scope, so these checks are cheapest before any videos exist."
+ },
+ "loom-plan-plans-roles-and-admins": {
+  "title": "Plan Plans, Roles and Admins",
+  "body": "Match plan and roles to the controls you need, and decide who administers the workspace.\n\n- Compare plans against role limits and the features you need, such as retention, downloads control and SSO.\n- Many controls are limited to Enterprise or Premium (Business+AI) and to Atlassian-managed workspaces.\n- Name at least two admins so one departure does not leave the workspace unmanaged.\n- If the workspace is integrated with Atlassian, expect user and billing management in Atlassian Administration.\n- Remember only admins can invite members, change roles and add integrations.",
+  "why": "Each workspace needs at least one admin, and Loom advises two; plan tier decides which governance features exist at all."
+ },
+ "loom-set-default-video-privacy": {
+  "title": "Set Default Video Privacy Deliberately",
+  "body": "Loom videos have three privacy levels, and the workspace default decides what new videos start with.\n\n- Know the levels: Public, Open to workspace, and Restricted.\n- On Business and Enterprise, admins set the workspace default under Workspace settings, Security, Access & viewing.\n- The documented default is Public unless an admin changes it, so choose on purpose.\n- Defaults apply to new videos only; existing videos keep their setting.\n- Decide whether to enable Slack embeds, which show titles and previews to everyone a video is shared with in Slack.",
+  "why": "The default is public unless changed and does not retroactively fix existing videos, so it is best set before adoption grows."
+ }
+}

@@ -13,6 +13,7 @@ Keys: `←` / `→` previous / next (depth-first through phases and practices), 
 - `content/apps.config.json` / `content/apps.json` — the Marketplace apps docked at each solution's "Apps" space station. `node scripts/fetch-apps.mjs` refreshes listing data (description, vendor, docs, installs) and logos (`img/apps/`) from the public Atlassian Marketplace API; the build embeds the result.
 - `content/refs/<solution>.json` — "why it matters", related links, extra text, new practices and references.
 - `content/refs/phases.json` — phase summaries and general framework references (PMI, ITIL, ISO, ...).
+- Languages (English, 简体中文, 日本語): the switcher in the top bar reloads the page with `js/lang-zh.js` / `js/lang-ja.js` (generated; `?lang=zh|ja|en` also works). Texts live in `content/i18n/`: `src/chunk-NN.json` (extracted English, `node scripts/i18n-extract.mjs 9`), `zh/` and `ja/` (translations, machine quality, native review recommended), `ui-zh.json` / `ui-ja.json` (interface strings keyed by English text). After editing English content run extract, translate changed entries, `node scripts/i18n-check.mjs all zh` (and `ja`), then `node scripts/i18n-build.mjs`. Reference titles, product names and URLs stay English.
 - `scripts/build-data.mjs` — phase assignment, the `SHARED` merge table and cross-links; writes `js/data.js`.
 
     node scripts/build-data.mjs

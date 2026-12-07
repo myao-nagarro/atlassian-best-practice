@@ -1,0 +1,167 @@
+{
+ "jira-4": {
+  "title": "Use Issue Types Consistently",
+  "body": "### Jira Software\n\n- Epic\n- Story\n- Task\n- Bug\n- Sub-task\n\n### Jira Work Management\n\n- Initiative\n- Project Task\n- Approval\n- Risk\n- Action Item\n\nAvoid creating issue types for every department.\n\nIssue types should represent work categories, not teams.",
+  "why": "Consistent issue types keep boards, filters and hierarchy predictable across spaces."
+ },
+ "jira-5": {
+  "title": "Establish a Hierarchy Strategy",
+  "body": "Example:\n\n```text\nInitiative\n   │\n   └── Epic\n          │\n          └── Story/Task\n                    │\n                    └── Sub-task\n```\n\nBenefits:\n\n- Portfolio reporting\n- Dependency visibility\n- Roadmap planning\n- Executive reporting",
+  "why": "Hierarchy enables roadmaps and cross-team planning in plans."
+ },
+ "jira-6": {
+  "title": "Minimize Custom Fields",
+  "body": "Common fields:\n\n- Priority\n- Component\n- Team\n- Target Release\n- Business Unit\n- Risk Rating\n\nAvoid:\n\n- Duplicate fields\n- Team-specific copies\n- Unused reporting fields\n\nReview custom fields quarterly.\n\nWhen filters reference fields, use the field ID so renaming a field does not break queries.",
+  "why": "Atlassian notes that unmanaged custom fields add admin burden and can affect performance."
+ },
+ "jira-7": {
+  "title": "Use Components and Labels Wisely",
+  "body": "### Components\n\nUse for:\n\n- Applications\n- Products\n- Services\n- Functional ownership\n\n### Labels\n\nUse for:\n\n- Temporary categorization\n- Ad-hoc grouping\n\nDo not use labels as permanent taxonomy.",
+  "why": "Components and labels support filtering and ownership; stable filters depend on consistent values."
+ },
+ "jira-9": {
+  "title": "Standardize Boards",
+  "body": "### Scrum Boards\n\nColumns:\n\n```text\nTo Do\nIn Progress\nReview\nDone\n```\n\n### Kanban Boards\n\nColumns:\n\n```text\nBacklog\nSelected\nIn Progress\nReview\nDone\n```\n\nLimit work-in-progress where appropriate.",
+  "why": "Atlassian contrasts scrum boards (time-boxed) with kanban boards (flow and WIP limits)."
+ },
+ "jira-14": {
+  "title": "Manage Agile at Scale Carefully",
+  "body": "When multiple delivery teams exist:\n\n- Standardize workflows\n- Standardize issue hierarchy\n- Standardize sprint cadence where practical\n- Introduce dependency management\n- Use shared reporting structures\n\nAvoid creating unique practices for every team.",
+  "why": "Plans, shared cadence and common structures coordinate teams without unique per-team setups."
+ },
+ "jira-refine-the-backlog-continuously": {
+  "title": "Refine the Backlog Continuously",
+  "body": "Treat the backlog as a living, ordered list rather than a dumping ground.\n\n- Rank items by value so the top of the list is always ready for the next sprint\n- Refine a little every sprint instead of one large session\n- Keep upcoming items small enough to finish well inside a sprint\n- Add acceptance criteria and an estimate before an item is pulled in\n- Prune or close items that nobody will ever schedule\n\n### Healthy backlog traits (DEEP)\n\n```text\nDetailed appropriately | Emergent | Estimated | Prioritized\n```\n\nUse filters such as \"unestimated items near the top\" to spot gaps quickly.",
+  "why": "Atlassian describes refinement as ongoing review, ranking and editing so items are ready before planning; a ranked, estimated top of the backlog makes sprint planning short and predictable."
+ },
+ "jira-set-sprint-goals-and-protect-scope": {
+  "title": "Set Sprint Goals, Protect Scope",
+  "body": "A sprint is a fixed time box with a single outcome the team commits to.\n\n- Write a sprint goal before selecting work\n- Pull items from a refined backlog only\n- Keep one active sprint per board unless parallel sprints are really needed\n- Return unfinished work to the backlog or next sprint instead of deleting it\n- Avoid adding unplanned work mid-sprint without removing something\n\n### Review at the end\n\n- Compare completed work with the goal, not only with the item count\n- Feed findings into the retrospective",
+  "why": "Atlassian frames sprints around a goal and a stable commitment; the Scrum Guide makes the Sprint Goal the anchor that keeps scope flexible but focus fixed."
+ },
+ "jira-define-done-together": {
+  "title": "Define Done Together",
+  "body": "A shared Definition of Done makes the final workflow status mean the same thing for everyone.\n\n- Agree the criteria with developers, testers, product owner and stakeholders\n- Keep the list short, verifiable and visible on the board or in Confluence\n- Map it to workflow conditions or validators only where it is stable\n- Revisit it in retrospectives as the team matures\n\nExample criteria:\n\n```text\nCode reviewed | Tests passing | Documented | Deployed to staging\n```\n\nDifferent issue types may carry different criteria, but avoid one definition per person.",
+  "why": "Atlassian presents the Definition of Done as criteria the whole team agrees on and keeps as a living document; it prevents ambiguous Done columns and inconsistent reporting."
+ },
+ "jira-write-resilient-jql-filters": {
+  "title": "Write Resilient JQL Filters",
+  "body": "Saved filters feed boards, dashboards and gadgets, so a broken filter breaks reporting.\n\n- Reference projects, users and custom fields by ID rather than by name\n- Use parentheses to make AND/OR precedence explicit\n- Quote values with spaces or special characters\n- Share filters with groups or spaces, not only privately\n- Give filters an owner and a clear name\n\n### Example\n\n```text\ncf[10042] = \"Platform\" AND project = 10001 AND statusCategory != Done\n```\n\nReview shared filters during platform health checks and remove duplicates.",
+  "why": "Atlassian warns that renaming a project, user or field breaks name-based filters and recommends IDs; filters are a shared dependency of dashboards and boards."
+ },
+ "jira-pilot-workflow-changes-safely": {
+  "title": "Pilot Workflow Changes Safely",
+  "body": "Workflows are never perfect on the first attempt, so change them deliberately.\n\n- Involve the people who use the workflow before designing it\n- Test in a separate space, copy or sandbox before touching production\n- Prefer native conditions and validators over app-dependent rules that stop working if the app is removed\n- Order transition rules intentionally\n- Communicate changes and release related edits together\n- Review the workflow after a few sprints and refine\n\nRecord each change with its reason in the change log.",
+  "why": "Atlassian recommends treating a workflow as something refined over time, involving users and testing outside the live team space before rollout."
+ },
+ "jira-link-work-to-code-with-keys": {
+  "title": "Link Work to Code Using Keys",
+  "body": "Connect Jira to Bitbucket or GitHub so delivery status updates itself.\n\n- Include the work item key (uppercase) in branch names, commits and pull request titles\n- Connect repositories at the site level and link them to spaces\n- Enable smart commits only where the team understands the commands\n- Show development information on boards and cards\n- Keep the default key format consistent across spaces\n\n```text\nfeature/ENG-123-login-timeout\nENG-123 #comment fixed timeout #time 1h\n```\n\nTraceability reduces manual status updates and supports release notes.",
+  "why": "Atlassian documents that keys in branches, commits and pull requests link development activity to work items, giving traceability without manual updates."
+ },
+ "jira-plan-releases-with-versions": {
+  "title": "Plan Releases with Versions",
+  "body": "Use releases (fix versions) to show what ships and when.\n\n- Create versions with consistent names and dates\n- Assign the fix version during refinement, not at the end\n- Use cross-space releases when several teams deliver one outcome\n- Keep release notes tied to the versions' items\n- Release or archive versions once shipped\n\n| Scope | Use |\n|-------|-----|\n| Single space | One team's delivery |\n| Cross-space | Coordinated multi-team release |",
+  "why": "Atlassian maps plan releases to fix versions and supports cross-space releases, which lets several teams track one release consistently."
+ },
+ "jira-use-plans-for-cross-team-roadmaps": {
+  "title": "Use Plans for Cross-Team Roadmaps",
+  "body": "When several teams share an outcome, plan them together instead of in spreadsheets.\n\n- Build a plan from shared filters or boards across spaces\n- Map dependencies explicitly between teams\n- Compare capacity (story points or hours) with scheduled work\n- Use scenarios to try changes without touching live data\n- Review the plan on a regular cadence with stakeholders\n\nNote: plans require a Premium or Enterprise subscription.",
+  "why": "Atlassian positions plans as cross-team planning of dates, capacity and dependencies on shared roadmaps, which supports the scaling advice in practice 14."
+ },
+ "jira-run-team-health-checks": {
+  "title": "Run Team Health Checks",
+  "body": "Metrics in Jira show output; health checks show why it changes.\n\n- Run a Health Monitor session periodically, especially when retrospectives feel stuck\n- Rate attributes with a simple green, yellow or red scale\n- Pick about three attributes to improve and assign owners\n- Track improvement actions as work items on the board\n- Compare results over time\n\nPair this with sprint reviews and velocity trends to discuss causes, not only numbers.",
+  "why": "Atlassian Team Playbook uses a short health check to surface team problems and drive a small improvement plan that ticket-level retrospectives often miss."
+ },
+ "jira-x1": {
+  "title": "Recommended Enterprise Architecture",
+  "body": "```text\nUsers\n  │\n  ▼\nJira Software / Jira Work Management\n  │\n ┌───────────────┬───────────────┬───────────────┐\n ▼               ▼               ▼\nAutomation    Confluence    Source Control\n  │                              │\n  ▼                              ▼\nNotifications                CI/CD\n  │\n  ▼\nPower BI / Atlassian Analytics\n```",
+  "why": "Atlassian documents Jira integrations with development tools and planning features that this architecture connects."
+ },
+ "jira-x2": {
+  "title": "Common Mistakes to Avoid",
+  "body": "1. Creating a workflow per team.\n2. Creating excessive custom fields.\n3. Excessive issue types.\n4. No project governance.\n5. Direct user permissions.\n6. Too many boards.\n7. Uncontrolled project creation.\n8. Poor naming conventions.\n9. No archival strategy.\n10. Reporting requirements defined too late.",
+  "why": "Atlassian admin guidance warns about over-broad permissions, unmanaged fields and untested workflow changes."
+ },
+ "jira-x3": {
+  "title": "Key Success Factors",
+  "body": "1. Governance before configuration.\n2. Standardization before customization.\n3. Simplicity before automation.\n4. Reporting by design.\n5. Consistent project templates.\n6. Controlled administration model.\n7. Regular platform health reviews.\n\nOrganizations that keep Jira simple generally achieve better user adoption, more reliable reporting, easier upgrades, and lower administration costs over time.",
+  "why": "Governance, simplicity and regular reviews match Atlassian recommendations for scaling Jira."
+ },
+ "jsm-1": {
+  "title": "Start with Service Design, Not Request Types",
+  "body": "Many implementations begin by creating portals and request types immediately.\n\n### Define\n\n| Level | Example |\n|---------|---------|\n| Service Provider | IT Services |\n| Service | End User Support |\n| Service Offering | Standard Workplace Support |\n| Request | Laptop Issue |\n\nThis follows ITIL 4 service hierarchy principles.\n\n**Outcome:** Better reporting, ownership, and scalability.",
+  "why": "Atlassian frames JSM around ITIL practices and a connected set of processes, so a service hierarchy comes before portal configuration. Starting from services gives incident, change and request data a common anchor."
+ },
+ "jsm-5": {
+  "title": "Standardize Request Types",
+  "body": "Create service catalogs before implementation.\n\n### Employee IT Service Catalog\n\n#### Access\n\n- New System Access\n- Modify Access\n- Remove Access\n\n#### Hardware\n\n- New Laptop\n- Replace Laptop\n- Mobile Device\n\n#### Software\n\n- Software Installation\n- License Request\n\n#### Support\n\n- Incident\n- Service Request\n\nA common target is **30–80 request types per service desk** instead of several hundred.",
+  "why": "Request types and tailored forms collect the needed details at intake and reduce back-and-forth. Atlassian also advises using request types to drive queues and routing."
+ },
+ "jsm-6": {
+  "title": "Implement SLAs Carefully",
+  "body": "Most organizations create too many SLAs.\n\nStart with:\n\n### Incident\n\n- First Response\n- Resolution Time\n\n### Service Request\n\n- Fulfillment Time\n\n### Major Incident\n\n- Acknowledgement Time\n- Resolution Time\n\n| Priority | First Response |\n|------------|---------------|\n| P1 | 15 min |\n| P2 | 1 hr |\n| P3 | 4 hr |\n| P4 | 1 business day |\n\nKeep SLA reporting understandable for management.",
+  "why": "SLAs and escalation rules work together: Atlassian suggests SLAs or automation that notify the escalation owner. Fewer, clearer SLAs make breach handling simple to act on."
+ },
+ "jsm-7": {
+  "title": "Use Queues, Not Custom Dashboards",
+  "body": "Agents live in queues.\n\n### Tier 1 Queue\n\n```JQL\nstatus = New\n```\n\n### My Team Queue\n\n```JQL\nassignee in membersOf(\"support-team\")\n```\n\n### Breaching Queue\n\n```JQL\n\"SLA\" = breached()\n```\n\nWell-designed queues improve productivity more than complex dashboards.\n\n### Scale tips\n- Limit queues to recent items (for example the last 14 days).\n- Use request types, components or labels set by automation instead of keyword queues.\n- Group queues by priority when several teams share a project.",
+  "why": "Atlassian advises several simple, personalized queues over one complex queue, with limited result sets and priority groups when teams share a project. This directly supports agent productivity."
+ },
+ "jsm-9": {
+  "title": "Keep Customer Portal Simple",
+  "body": "Rule:\n\n> If users need training to use the portal, it is too complicated.\n\nBest practice:\n\n### Portal Home\n\n- Hardware\n- Software\n- Access\n- Business Applications\n- Facilities\n- HR Services\n- Report an Issue\n\nUse 5–10 categories maximum.",
+  "why": "Atlassian stresses self-service with a customer service space, focused request types and a knowledge base. A simple portal reduces effort for requesters and agents."
+ },
+ "jsm-11": {
+  "title": "Use Separate Projects Strategically",
+  "body": "### One Shared Project\n\nUse when:\n\n- Shared support team\n- Same process\n- Same SLAs\n\n### Separate Projects\n\nUse when:\n\n- Different contract terms\n- Different SLAs\n- Different approval chains\n- Data segregation requirements\n\nDo not create a project per customer unless there is a clear security or contractual requirement.",
+  "why": "Atlassian advises a separate customer-facing space for external customers and careful access control. Segregation should follow contractual or security needs, not departmental structure."
+ },
+ "jsm-define-major-incident-criteria": {
+  "title": "Define Major Incident Criteria Early",
+  "body": "Atlassian describes major incidents as disruptions to core business operations that need an urgent, often all-hands response. Each organization sets its own threshold before the first outage.\n\n- Define the trigger, for example a critical service down or a set number of users affected.\n- Assign roles: incident manager, communications lead and responders.\n- Prepare communication templates and a status channel for stakeholders.\n- Link related customer requests to the major incident so updates reach everyone.\n- Rehearse with drills.\n\nCheck your plan tier: advanced incident features such as major incidents and post-incident reviews are available on higher plans.",
+  "why": "Atlassian says each organization defines its own major incident threshold and recommends templates and rehearsal. Agreed criteria prevent debate during an outage."
+ },
+ "jsm-run-blameless-post-incident-reviews": {
+  "title": "Run Blameless Post-Incident Reviews",
+  "body": "A review turns an incident into lasting improvement. Atlassian recommends blameless analysis and tracking follow-up through problem records.\n\n- Hold a review for every major incident, soon after resolution.\n- Consider all contributing factors, not only the immediate cause.\n- Record the timeline, impact and decisions made.\n- Create follow-up actions with owners and due dates.\n- Link actions to a problem record so progress and delivery of improvements can be measured.\n- Store lessons in the knowledge base for future responders.",
+  "why": "Atlassian notes a problem record lets teams track a review and measure whether service improvements are delivered. Blameless analysis surfaces systemic causes."
+ },
+ "jsm-manage-problems-and-known-errors": {
+  "title": "Manage Problems and Known Errors",
+  "body": "Problem management reduces recurrence by finding root causes rather than repeatedly closing the same incidents. Start from the default process and adapt it.\n\n- Prioritize problems affecting mission-critical services.\n- Follow the stages: detect, investigate, record a known error with a workaround, then resolve and close.\n- Link incidents to the problem so impact is visible.\n- Publish workarounds to agents, for example in a restricted knowledge space.\n- Keep root cause analysis broad and blameless.",
+  "why": "Atlassian defines a known error as a problem with a documented root cause and workaround, and recommends focusing first on critical services. Linked incidents show true impact."
+ },
+ "jsm-match-change-rigor-to-risk": {
+  "title": "Match Change Rigor to Risk",
+  "body": "Not every change deserves the same scrutiny. Atlassian advises understanding your risk tolerance and using incident data to decide where to focus.\n\n- Separate standard, normal and emergency changes.\n- Auto-approve proven standard changes with automation.\n- Use CAB or approver steps only for higher-risk normal changes.\n- Set time limits for reviews and send reviewer reminders.\n- Use the change calendar to avoid conflicts between scheduled changes.\n- Review trends and expand pre-approvals as confidence grows.\n\nSome change capabilities depend on plan tier.",
+  "why": "Atlassian recommends matching rigor to risk, using data and pre-approvals to speed low-risk changes without raising failure rates."
+ },
+ "jsm-define-escalation-paths": {
+  "title": "Define Explicit Escalation Paths",
+  "body": "Escalation should be a designed route, not an ad hoc message. Atlassian describes several mechanisms; pick one and apply it consistently.\n\n- Use an escalation field or label feeding a dedicated queue.\n- Add an Escalated status, or tier-specific statuses such as Escalated to Tier 2.\n- Notify the escalation owner through SLAs or automation.\n- Link work items for development teams rather than reassigning the request.\n- Document tier ownership in the RACI.",
+  "why": "Atlassian lists field, status, SLA and automation options for escalation. Choosing one pattern keeps queues, reporting and ownership consistent."
+ },
+ "jsm-plan-on-call-coverage": {
+  "title": "Plan On-Call Coverage Deliberately",
+  "body": "Reliable incident response depends on knowing who is reachable. Atlassian offers guidance on structuring on-call teams and schedules.\n\n- Create a separate team for each operational unit.\n- Organize schedules by time zone or region for follow-the-sun coverage.\n- Use a \"No one\" participant for periods without required coverage.\n- Use overrides for temporary replacements instead of editing the base rotation.\n- Connect escalation of serious incidents to the on-call tool so responders are alerted.",
+  "why": "Atlassian recommends team-per-unit schedules, regional rotations and overrides. This keeps coverage accurate and reduces missed alerts."
+ },
+ "jsm-tune-customer-notifications": {
+  "title": "Tune Customer Notifications",
+  "body": "Notifications are part of the customer experience and can create noise or compliance risk if left at defaults.\n\n- Customize templates with clear public-comment wording and a privacy footer.\n- Remember customers are notified only when the request has a request type and they are reporter, participant, organization member or approver.\n- Enable safe notification settings where sensitive data must not appear in email.\n- Review the notification log and suppressed addresses when delivery fails.\n- Keep internal and customer messages distinct.",
+  "why": "Atlassian documents who receives which notification and how to adapt templates and compliance settings. Deliberate configuration avoids confusion and data leakage."
+ },
+ "jsm-curate-knowledge-for-self-service": {
+  "title": "Curate Knowledge for Self-Service and AI",
+  "body": "Knowledge deflects requests only when it is findable and current. Atlassian notes the virtual service agent depends on knowledge base accuracy.\n\n- Link a Confluence space and keep it visible to all logged-in users.\n- Write articles in plain text; AI answers do not read images and handle tables poorly.\n- Create articles from resolved requests and review them regularly.\n- Define intents for frequent problems such as VPN or software access.\n- Offer an easy path to a human agent.",
+  "why": "Atlassian states AI answers rely on knowledge base quality and format. Current, well-structured articles improve deflection."
+ },
+ "jsm-x1": {
+  "title": "Recommended Enterprise Architecture",
+  "body": "```text\nJSM Portal\n     │\n     ▼\nCatalog Request\n     │\n     ▼\nJSM Project\n     │\n ┌───┼───┐\n ▼   ▼   ▼\nAssets\nAutomation\nKnowledge Base\n     │\n     ▼\nConfluence\n     │\n     ▼\nPower BI / Atlassian Analytics\n```",
+  "why": "Atlassian presents JSM as connected workflows for requests, incidents, problems, changes, assets and knowledge, which this architecture mirrors."
+ }
+}

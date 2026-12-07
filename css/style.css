@@ -36,6 +36,8 @@ button { font: inherit; color: inherit; }
 }
 .topbar > * { pointer-events: auto; }
 .brand { display: flex; align-items: center; gap: .7rem; text-decoration: none; font-size: .82rem; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-2); }
+.brand { flex: none; white-space: nowrap; }
+html:lang(ja) .brand, html:lang(zh-Hans) .brand { letter-spacing: .03em; }
 .brand-mark { width: 14px; height: 14px; border-radius: 50%; border: 1.5px solid var(--ink-3); position: relative; }
 .brand-mark::after { content: ""; position: absolute; inset: 3px; border-radius: 50%; background: var(--ink); }
 .crumbs { font-size: .82rem; color: var(--ink-3); display: flex; align-items: center; gap: .5rem; min-width: 0; white-space: nowrap; overflow: hidden; }
@@ -603,5 +605,12 @@ body:not([data-level="map"]) .map-cta { display: inline-flex; }
 .map-cta:hover i { transform: translateX(3px); }
 body:not([data-level="map"]) .map-cta + .theme-toggle { margin-left: .6rem; }
 .map-cta { flex: none; white-space: nowrap; }
+.lang { flex: none; display: inline-flex; margin-left: auto; margin-right: .6rem; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); overflow: hidden; }
+.lang button { font: inherit; font-size: .72rem; letter-spacing: .02em; padding: .32rem .62rem; border: 0; background: transparent; color: var(--ink-3); cursor: pointer; white-space: nowrap; transition: color .2s, background .2s; }
+.lang button:hover { color: var(--ink); }
+.lang button[aria-pressed="true"] { background: var(--ink); color: var(--bg); cursor: default; }
+.lang ~ .theme-toggle, .lang + .theme-toggle { margin-left: 0; }
+body:not([data-level="map"]) .map-cta ~ .lang { margin-left: .6rem; }
+@media (max-width: 640px) { .lang button { padding: .3rem .45rem; font-size: .68rem; } }
 .cta-short { display: none; }
 @media (max-width: 1100px) { .cta-long { display: none; } .cta-short { display: inline; } }

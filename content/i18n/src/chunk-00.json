@@ -1,0 +1,221 @@
+{
+ "meta": {
+  "phases": {
+   "initiation": {
+    "name": "Initiation",
+    "summary": "Initiation authorizes the work and decides whether it is worth doing. For an Atlassian rollout this means defining the operating model, governance, ownership and admin roles before configuring anything."
+   },
+   "planning": {
+    "name": "Planning",
+    "summary": "Planning defines scope and a course of action in more detail. For Atlassian tools this covers workflow, scheme and field design, service catalog and request types, naming conventions and information architecture."
+   },
+   "execution": {
+    "name": "Execution",
+    "summary": "Execution performs the planned work. For Atlassian tools this means configuring projects and spaces, building automation and integrations, training users and rolling out in phases with hypercare."
+   },
+   "monitoring": {
+    "name": "Monitoring & Controlling",
+    "summary": "Monitoring and controlling tracks, reviews and regulates progress and manages change continuously. For Atlassian tools this means dashboards, SLAs and KPIs, change control, governance reviews and oversight of integrations."
+   },
+   "closure": {
+    "name": "Closure",
+    "summary": "Closing formally wraps up the work with acceptance, handover and lessons learned. For Atlassian tools this means archiving projects and spaces, applying retention rules, managing lifecycle and running retrospectives."
+   }
+  },
+  "solutions": {
+   "jira": {
+    "subtitle": "Software & Work Management",
+    "tagline": "Plan, track and ship work for software and business teams",
+    "intro": "Successful Jira implementations are driven by process governance, data quality, and user adoption rather than complex configurations. Whether using Jira Software for product delivery or Jira Work Management (formerly Jira Core) for business teams, the goal should be to keep the platform simple, scalable, and maintainable.",
+    "launchedLabel": "2002",
+    "adoption": "125,000+ customers (Q1 FY26)"
+   },
+   "jsm": {
+    "subtitle": "Service design & operations",
+    "tagline": "Service desk, incident and change management for IT and business teams",
+    "intro": "For a Jira Service Management (JSM) Cloud implementation, the biggest differentiator between successful and failed projects is usually service design and governance, not the tool configuration itself.",
+    "launchedLabel": "Oct 2013 (as Jira Service Desk)",
+    "adoption": "65,000+ customers (Q1 FY26)"
+   },
+   "confluence": {
+    "subtitle": "Knowledge management",
+    "tagline": "A connected workspace for team knowledge, documents and decisions",
+    "intro": "A successful Confluence implementation is built around knowledge management, content governance, and user adoption. Confluence should serve as the organization's single source of truth, not simply as a document repository.",
+    "launchedLabel": "Mar 2004",
+    "adoption": "100,000+ customers (Q1 FY26)"
+   },
+   "rovo": {
+    "subtitle": "AI search, chat & agents",
+    "tagline": "AI search, chat and agents across Atlassian and connected apps",
+    "intro": "Rovo is Atlassian's AI layer for finding, understanding and acting on work across Atlassian and connected third-party apps. It combines AI-powered Search, Chat, and agents, with Rovo Studio for building agents and AI-powered automations. It respects existing permissions, so users only see content they can access. This page collects practices for enabling, governing, using and reviewing Rovo.",
+    "launchedLabel": "Oct 2024 (general availability)",
+    "adoption": "5 million+ monthly active users (Q2 FY26)"
+   },
+   "assets": {
+    "subtitle": "Asset & configuration management",
+    "tagline": "Track assets and configuration items, and how they relate",
+    "intro": "Assets is the asset, configuration management and CMDB app available in Jira Service Management Cloud, where objects described by attributes and references are organized into object schemas. It depends on Jira Service Management for its core ITSM use: linking objects to requests, incidents, problems and changes so agents can see what is affected. This page collects practices for planning, populating and maintaining a trustworthy repository.",
+    "launchedLabel": "2021 (as Insight in Jira Service Management; Mindville acquired 2020)",
+    "adoption": "No separate figure published (included with Jira Service Management Premium and Enterprise)"
+   },
+   "guard": {
+    "subtitle": "Identity & security",
+    "tagline": "Identity, access and data security controls for Atlassian cloud apps",
+    "intro": "Atlassian Guard is the identity, access and data security layer for Atlassian cloud apps. It was previously sold as Atlassian Access and now comes in Standard and Premium plans. A successful adoption means managed accounts sign in through your identity provider, policies are tested before enforcement, sensitive data has clear controls, and someone reviews audit logs and alerts on a schedule.",
+    "launchedLabel": "Jun 2018 (as Atlassian Access; renamed Atlassian Guard, announced May 2024)",
+    "adoption": "Over 80% of enterprise cloud customers use Guard (Atlassian product page, undated; no user count published)"
+   },
+   "statuspage": {
+    "subtitle": "Incident communication",
+    "tagline": "Incident communication tool that keeps users informed in real time during service incidents",
+    "intro": "Statuspage is Atlassian's tool for telling customers and staff about outages and planned maintenance through a hosted status page, subscriber notifications and an API. It does not monitor services itself. A successful adoption gives you a page that reflects your real components, a rehearsed incident workflow with templates, and a clear owner for every update.",
+    "launchedLabel": "2013 (founded; acquired by Atlassian July 2016)",
+    "adoption": "Atlassian states 'Trusted by thousands of companies' (product page, 2026); no exact figure published"
+   },
+   "jpd": {
+    "subtitle": "Product discovery & roadmaps",
+    "tagline": "Capture ideas, attach evidence, prioritize and roadmap, then link to Jira delivery",
+    "intro": "Jira Product Discovery is Atlassian's tool for product teams to capture ideas, attach evidence to them, prioritize with scoring fields and views, and link ideas to Jira work items for delivery. A successful adoption gives product, engineering and stakeholders one shared backlog of ideas, a consistent scoring approach, and delivery progress visible from the idea itself.",
+    "launchedLabel": "Open beta announced 2022; generally available June 2023 (GA announcement posted 8 June 2023)",
+    "adoption": "No general-availability customer count published; Atlassian cited thousands of customers (e.g. Canva, Cisco) during the beta (Unleash 2023)"
+   },
+   "loom": {
+    "subtitle": "Async video",
+    "tagline": "Video messaging to communicate complex work with simple visual recordings",
+    "intro": "Loom is Atlassian's asynchronous video messaging product: people record their screen and camera, share a link, and viewers react, comment and read transcripts. A successful adoption has clear admin ownership, deliberate privacy and retention defaults, identity controls tied to your directory, and video used inside the Jira, Confluence and Slack workflows where teams already work.",
+    "launchedLabel": "Launched June 2016 (company founded around 2015); Atlassian acquisition announced 12 October 2023",
+    "adoption": "25+ million registered users and 200,000+ paid customers, as stated in Atlassian's acquisition announcement (October 2023); no newer figure found"
+   },
+   "trello": {
+    "subtitle": "Visual boards",
+    "tagline": "Boards, lists and cards for organising and tracking work with a team",
+    "intro": "Trello is Atlassian's board-based work tool: work is organised as cards on lists on boards, and boards live in Workspaces that carry membership, permissions, automation and paid features. A successful adoption has a small number of well-structured Workspaces, clear visibility and guest rules, a governed set of Power-Ups and automations, and a habit of closing out boards and offboarding people when work ends.",
+    "launchedLabel": "Launched September 2011 at TechCrunch Disrupt by Fog Creek Software; acquisition by Atlassian announced January 2017",
+    "adoption": "Trello's Premium page states '+100 million users worldwide' (undated marketing figure); the last dated figure found was 19 million registered users at the January 2017 acquisition announcement"
+   },
+   "align": {
+    "subtitle": "Enterprise agility",
+    "tagline": "Enterprise execution layer linking strategy to team work for scaled agile organizations",
+    "intro": "Jira Align is Atlassian's enterprise planning and delivery tool for scaled agile organizations. It links strategy, portfolio and program planning to the work teams track in Jira, and supports frameworks such as SAFe. A successful adoption has a stable Jira connection, clear roles, a regular PI planning rhythm, and program reporting that leaders use to decide what to commit to next.",
+    "launchedLabel": "Atlassian closed its acquisition of AgileCraft in early April 2019 and announced the rebrand as Jira Align at Atlassian Summit 2019",
+    "adoption": "Atlassian publishes no Jira Align customer or user count; its product page lists named customers only"
+   }
+  },
+  "integrations": {
+   "jira-confluence": {
+    "label": "Link work and docs",
+    "summary": "Jira work items can link to Confluence pages, and Confluence pages can reference and list Jira work items, so requirements and delivery stay connected."
+   },
+   "jira-jsm": {
+    "label": "Escalate to developers",
+    "summary": "Service agents can create a linked work item or escalate a request to a development team's Jira space; the agent keeps the customer conversation and is updated when the developer resolves it."
+   },
+   "jsm-assets": {
+    "label": "Asset records on requests",
+    "summary": "Assets is the asset and configuration database in Jira Service Management; objects can be linked to work items such as incidents and requests."
+   },
+   "assets-jira": {
+    "label": "Assets in Jira work items",
+    "summary": "The Assets object field and the linked assets section let a Jira work item reference Assets objects, with the link visible from the object as well."
+   },
+   "jsm-statuspage": {
+    "label": "Incident status updates",
+    "summary": "Statuspage incidents and Jira Service Management alerts can be connected, and stakeholder updates can be posted to a status page directly from a JSM incident."
+   },
+   "jira-statuspage": {
+    "label": "Link incidents to Jira",
+    "summary": "Statuspage has a Jira integration that connects Statuspage incidents with Jira work."
+   },
+   "jira-jpd": {
+    "label": "Ideas to delivery work",
+    "summary": "From an idea's delivery panel you can create or link Jira epics and work items; a delivery progress bar shows their status back on the idea."
+   },
+   "jpd-confluence": {
+    "label": "Specs and research links",
+    "summary": "Confluence pages can be linked from ideas, and Confluence content can be used as insights and ideas in Jira Product Discovery."
+   },
+   "jira-align": {
+    "label": "Jira connector sync",
+    "summary": "Jira Align connects to Jira through a connector that maps Jira work types, such as epics to features, and syncs work between the two."
+   },
+   "jira-loom": {
+    "label": "Record video in work items",
+    "summary": "Loom videos can be recorded or pasted into Jira Cloud work items, descriptions and comments, and appear in the work item's attachments."
+   },
+   "confluence-loom": {
+    "label": "Record and embed video",
+    "summary": "Loom can record from the Confluence toolbar, and pasted Loom links embed in pages as Smart Links."
+   },
+   "jira-trello": {
+    "label": "Attach work items to cards",
+    "summary": "Jira work items can be attached to Trello cards, showing details and allowing status changes from the card. Note that the older Jira Power-Up is being retired in favour of this built-in integration."
+   },
+   "jsm-confluence": {
+    "label": "Knowledge base articles",
+    "summary": "A Confluence space, folder or pages can be linked as the knowledge base of a service project, so articles appear in the help center and search."
+   },
+   "rovo-jira": {
+    "label": "Rovo Chat and Search",
+    "summary": "Rovo Chat is available in Jira, and Rovo Search combines Jira results with other connected apps while respecting permissions."
+   },
+   "rovo-confluence": {
+    "label": "Rovo Chat and Search",
+    "summary": "Rovo Chat is available in Confluence, and Rovo Search includes Confluence content in its results."
+   },
+   "rovo-jsm": {
+    "label": "Rovo in service work",
+    "summary": "Rovo Chat is available in Jira Service Management, and JSM is listed among Rovo connectors."
+   },
+   "rovo-jpd": {
+    "label": "Rovo Chat in discovery",
+    "summary": "Rovo Chat is available in Jira Product Discovery."
+   },
+   "rovo-trello": {
+    "label": "Search Trello cards",
+    "summary": "Trello is listed as a Rovo connector so cards and tasks can be found through Rovo Search."
+   },
+   "guard-jira": {
+    "label": "SSO and data policies",
+    "summary": "Atlassian Guard Standard covers SAML SSO, data security policies and audit logs for Jira; Premium adds data classification."
+   },
+   "guard-confluence": {
+    "label": "SSO and data policies",
+    "summary": "Atlassian Guard covers SAML SSO, data security policies, audit logs and, on Premium, data classification and content scanning for Confluence."
+   },
+   "guard-jsm": {
+    "label": "SSO and data policies",
+    "summary": "Atlassian Guard Standard covers SAML SSO, data security policies and audit logs for Jira Service Management."
+   },
+   "guard-trello": {
+    "label": "Managed accounts and SSO",
+    "summary": "Atlassian Guard Standard lists Trello among the products where SAML SSO and security policies apply."
+   },
+   "guard-statuspage": {
+    "label": "SSO for Statuspage",
+    "summary": "Atlassian Guard Standard lists Statuspage among the products covered by SAML SSO and managed-user policies."
+   },
+   "guard-jpd": {
+    "label": "SSO for discovery",
+    "summary": "SAML SSO under Atlassian Guard Standard covers Jira Product Discovery."
+   },
+   "guard-align": {
+    "label": "SSO for Jira Align",
+    "summary": "SAML SSO under Atlassian Guard Standard covers Jira Align."
+   },
+   "guard-rovo": {
+    "label": "Mobile app policies",
+    "summary": "Guard Standard mobile app policies apply to the Rovo mobile app, alongside Jira Cloud and Confluence Cloud."
+   }
+  },
+  "platform": {
+   "rovo": {
+    "label": "AI across products",
+    "summary": "Rovo Chat is available in Jira, Jira Service Management, Jira Product Discovery and Confluence. Rovo Search combines results from Atlassian apps and connected third-party apps and respects existing permissions. Connectors list JSM and Trello, and Loom transcripts are searchable."
+   },
+   "guard-sso": {
+    "label": "Central identity and SSO",
+    "summary": "Atlassian Guard Standard SAML single sign-on applies to Jira, Jira Service Management, Jira Product Discovery, Jira Align, Confluence, Bitbucket, Trello and Statuspage. Data security policies and audit logs apply to Jira, Jira Service Management and Confluence only."
+   }
+  }
+ }
+}

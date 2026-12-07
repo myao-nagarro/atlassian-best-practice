@@ -1,0 +1,137 @@
+{
+ "assets-discover-devices-incrementally": {
+  "title": "Roll Out Discovery Incrementally",
+  "body": "Network discovery keeps hardware and software records fresh, but scans must be tuned.\n\n- Run one Discovery instance per network and begin with a few IP ranges spread across the day.\n- Widen ranges gradually and test the limits; very large ranges can exhaust memory.\n- Expect slower scans when ping is blocked, since each address is attempted.\n- Keep parallel scan threads to about two per CPU core.\n- Add agents for devices that are not always online, and a collector for remote networks.\n- Credentials are encrypted and cannot be migrated, so re-enter them on new instances.\n- Send results to Assets and reconcile them with other sources.",
+  "why": "Atlassian recommends starting small and expanding ranges and threads gradually, and notes agentless scans miss offline systems. Incremental rollout avoids overload and gaps."
+ },
+ "assets-link-objects-to-requests-incidents-changes": {
+  "title": "Link Objects to Requests and Changes",
+  "body": "Linking assets to work is what makes the CMDB useful in JSM: agents see what is affected before they act.\n\n- Create an Assets object custom field per object type you want to link and add it to the right screens and request types.\n- Adding an object creates a two-way link, so each object shows its connected work items for impact and root cause analysis.\n- Use AQL filters so the field offers only relevant objects (for example the requester's own devices).\n- Enable multiple objects only when needed; a field holds up to 200.\n- Use the field in forms, queues, SLAs and reports, and for incidents and changes.\n- Remember Jira issue permissions control edits to linked objects.",
+  "why": "Atlassian documents two-way links between objects and work items and recommends AQL filters and narrower object types to keep fields scalable. Linked data speeds triage and risk review."
+ },
+ "assets-watch-object-usage-and-growth": {
+  "title": "Monitor Object Usage and Growth",
+  "body": "Assets usage is metered by object count, so growth should be watched like any capacity metric.\n\n- After each schema or import change, check the count under Assets settings, App usage, or in Atlassian Administration under Usage, Meters.\n- Investigate sudden growth: duplicates from imports or over-granular object types often explain it.\n- Compare against the included allowance and your forecast, and set an owner for the review.\n- Remember attributes do not count separately, but fixed technical limits do not change with purchased capacity.\n- If the schema reflects what you truly need to track, raising the limit may be better than a redesign.",
+  "why": "Atlassian says to check object counts after schema changes and to fix structural causes before buying more capacity. Regular checks avoid cost and performance surprises."
+ },
+ "assets-audit-assets-access-regularly": {
+  "title": "Audit Schema Access Regularly",
+  "body": "Roles drift as people and groups change; review them on a schedule.\n\n- List who holds App admin and keep it to a small group.\n- Review schema manager and developer groups per schema, including groups added automatically.\n- Check object type overrides that unintentionally lower or raise access.\n- Review who owns import schedules, since a schedule is disabled when its owner loses permission.\n- Confirm that portal users have only the view access they need.\n- Record each review with date, reviewer and changes made.",
+  "why": "Atlassian documents implicit manager rights for App admin, automatic developer grants and type-level overrides. Periodic audits catch drift before it becomes a security or data risk."
+ },
+ "assets-measure-and-correct-data-quality": {
+  "title": "Measure and Correct Data Quality",
+  "body": "Aim for high accuracy rather than perfection; perfectionism often stalls CMDB projects. Measure it and fix causes.\n\n- Track completeness (owner, status, location filled), duplicates and stale records per object type.\n- Review cleansing rules and source priorities when data looks wrong; defaults exclude old or null keys and duplicate keys.\n- Compare Assets with discovery and other sources to find drift.\n- Create corrective actions and fix the source, not just the object.\n- Use automation rules to enforce standard formats.\n- Report the metrics to data owners monthly.",
+  "why": "Atlassian advises high but not perfect accuracy, corrective actions for errors and standard formats, and Data Manager adds cleansing and merge rules. Measurement shows where trust is eroding."
+ },
+ "assets-review-schema-and-capture-lessons": {
+  "title": "Review Schema and Capture Lessons",
+  "body": "At the end of a phase or project, clean up the model and record what you learned.\n\n- Check each object type: if nothing references it and nobody uses it, retire or merge it.\n- Fold near-duplicate types into one, and turn details that never need their own owner into attributes.\n- Review non-IT schemas such as vendors, contracts and locations too.\n- Update the documentation of types, attributes and relationships so newcomers can onboard.\n- Hold a retrospective on imports, ownership and data quality, and log changes to the backlog.\n- Feed findings into the next increment's scope.",
+  "why": "Atlassian recommends reviewing what you track, reusing types and documenting object types, attributes and relationships. A closing review keeps the schema lean and maintainable."
+ },
+ "guard-map-cloud-landscape": {
+  "title": "Map Your Cloud Landscape First",
+  "body": "Before turning on any control, know which apps hold which data and who administers them.\n\n- List the Atlassian cloud apps your teams use and rate how sensitive the data in each is.\n- Create an organization and verify your corporate domain so accounts on that domain become managed.\n- Use units where you need collaboration boundaries or delegated administration.\n- If you do not use an organization or units, limit sensitive sites, apps or repositories to a restricted set of users.\n- Record which controls you need and which plan (Standard or Premium) each one requires.",
+  "why": "Atlassian's own security guidance starts with understanding your landscape, and several controls only apply to managed accounts or a specific plan."
+ },
+ "guard-choose-plan-by-control": {
+  "title": "Choose The Plan By Control",
+  "body": "Guard features are split across Standard and Premium, so match your requirements to the plan before committing.\n\n- Standard covers SSO, user provisioning, API token management, authentication policies and data security controls.\n- Premium adds data classification, sensitive data detection, threat detection and extended audit logs.\n- Atlassian offers a 30-day trial under Atlassian Administration > Security, which can be used to validate fit.\n- Check individual control pages, because some (for example classification-level coverage) need Premium even when the base control is in Standard.\n- Note that IP allowlisting is tied to a Premium or Enterprise product plan, not to Guard.",
+  "why": "Documentation states plan requirements per feature, and buying the wrong tier is a common source of missing controls."
+ },
+ "guard-design-policy-tiers": {
+  "title": "Design Authentication Policy Tiers",
+  "body": "Plan separate authentication policies rather than one policy for everyone.\n\n- Every organization has a default policy; creating more than one needs Guard Standard, up to twenty policies.\n- Give bot and service accounts their own policy without password expiration and SSO.\n- Create stricter policies for people who access sensitive data.\n- Keep a separate policy for administrators so they can troubleshoot SSO or the identity provider integration.\n- Create a policy for users who are not in your identity provider and do not require SSO for them.",
+  "why": "Atlassian notes that enforcing SSO on users missing from the identity provider blocks their login, and that separate policies are how you avoid that."
+ },
+ "guard-plan-token-and-session-rules": {
+  "title": "Decide Session And Token Rules",
+  "body": "Settle session and API token rules in advance so they can be applied per policy.\n\n- Choose idle session duration, and fixed session expiration (Guard Standard) where needed.\n- Mobile session length can be set from 7 to 365 days.\n- Decide whether members may create user API tokens; user tokens expire after one year by default, or 1 to 365 days if you set it.\n- Passkey sign-in is blocked for managed users by default; decide per policy whether to allow it.\n- Plan to warn members before resetting sessions, since they are logged out within about ten minutes.",
+  "why": "These settings are configured per authentication policy and can disrupt users and integrations if changed without notice."
+ },
+ "guard-plan-data-controls": {
+  "title": "Plan Data Security Controls",
+  "body": "Decide which data protections you need and where they should apply.\n\n- Data security policies can prevent data export, public links, anonymous access and attachment downloads.\n- They can also block Marketplace and custom app access and Atlassian MCP server access.\n- With Premium, create classification levels and rules, then tie controls to them (for example block exports for confidential content).\n- Note the documented limits: Marketplace and custom apps can still export content, and browser print or save is not blocked.\n- Use overrides for specific apps or spaces instead of broad exceptions.",
+  "why": "Knowing a control's documented limits up front keeps expectations realistic and avoids a false sense of coverage."
+ },
+ "guard-sso-with-fallback-admin": {
+  "title": "Configure SSO With Fallback Admin",
+  "body": "Set up SAML SSO carefully so a misconfiguration cannot lock out administrators.\n\n- Verify your domains and link them to an identity provider directory in your organization.\n- Before configuring SAML, create a backup Atlassian account with site admin and organization admin access on a domain you do not verify.\n- Create a test authentication policy and enable SSO only for it after setup is complete.\n- Test with separate test accounts in the identity provider.\n- Apply the configuration organization-wide only after testing succeeds.\n- Once SSO is on, manage 2SV and password rules in the identity provider.",
+  "why": "Atlassian's SSO guide describes the fallback account as the way to keep access if SAML is misconfigured."
+ },
+ "guard-pilot-before-enforcing": {
+  "title": "Pilot Policies On A Small Group",
+  "body": "Roll out SSO and two-step verification in stages.\n\n- Test SSO or two-step verification on a small group before going company-wide.\n- Use a separate policy for the pilot accounts so the rest of the organization is unaffected.\n- Turn on individual two-step verification for high-privilege accounts first.\n- Enforce two-step verification organization-wide (Guard Standard) once the pilot works.\n- Consider blocking logins through Google, Microsoft, Apple and Slack accounts in policies that are not SSO-managed.",
+  "why": "Atlassian recommends this sequence explicitly because enforcement errors block real users from signing in."
+ },
+ "guard-scim-provisioning-safely": {
+  "title": "Set Up SCIM Provisioning Safely",
+  "body": "Automate user and group lifecycle from your identity provider with SCIM 2.0.\n\n- You need the Organization admin role and Guard Standard, with domains verified and linked to the directory.\n- Use test accounts and groups for the first sync so existing users do not lose app access.\n- Copy the SCIM base URL and API key at setup; they are not shown again.\n- New or regenerated SCIM API keys expire after one year, so record the expiry date.\n- Grant synced groups access to apps through App access on the site.\n- Group sync works for Jira and Confluence only, not yet Bitbucket or Trello.",
+  "why": "The setup page warns about both the one-time key display and first-sync access loss, which are the usual causes of failed rollouts."
+ },
+ "guard-roll-out-data-policies": {
+  "title": "Introduce Data Policies In Stages",
+  "body": "Treat information protection and data security policies as changes to be tuned, not switched on at once.\n\n- Build information protection policies (Premium) as drafts first; drafts are not enforced.\n- Define scope, choose detections such as credit card numbers or passwords, and decide between a violation for review or automatic redaction.\n- Run the policy in Monitored state so matches are logged without redaction, then tune it.\n- Move it to Active when it behaves as intended.\n- For export controls, test the results after adding overrides.",
+  "why": "Atlassian documents Draft and Monitored states precisely so admins can verify a policy before it changes user content."
+ },
+ "guard-ip-allowlist-without-lockout": {
+  "title": "Activate IP Allowlists Without Lockout",
+  "body": "IP allowlists restrict where users can reach your apps from, so activate them with care.\n\n- You need organization admin rights and a Premium or Enterprise plan.\n- Find the setting under Security > Device security > IP allowlists.\n- Confirm the allowlist includes your own IP or location before activating, or you lose access to admin settings.\n- Include your full organization IP ranges if you use Rovo, to avoid locking users out.\n- Remember Connect apps, some Forge apps and OAuth 2.0 (3LO) apps are exempt.",
+  "why": "The documentation lists lockout and exemption cases that determine whether the allowlist behaves as admins expect."
+ },
+ "guard-review-audit-logs": {
+  "title": "Review And Archive Audit Logs",
+  "body": "Audit logs record admin activity and some user actions, but they are not kept indefinitely.\n\n- Review Jira and Confluence audit logs regularly for suspicious activity.\n- Exports cover the past 180 days and a CSV holds up to 10,000 activities.\n- Export on a schedule if you need longer history, since the download link expires after one day.\n- Use the organizations REST API or webhooks to send activities to other tools.\n- Periodically audit who has access to data and remove access that is not needed.",
+  "why": "Retention and export limits mean evidence is lost unless someone saves it deliberately."
+ },
+ "guard-triage-detect-alerts": {
+  "title": "Triage Guard Detect Alerts",
+  "body": "Guard Detect (Premium) monitors the whole organization for suspicious activity and sensitive data.\n\n- Assign the Organization admin or Guard Detect admin role to those who investigate.\n- Read the alert description and actor details, then work through the recommended investigation steps.\n- Use the actor activity sidebar and actor profile to compare devices, locations and sessions.\n- Consider suspending the actor early, since it is temporary and easily reversed.\n- Set an alert status, or create a Jira issue to hand off remediation.\n- Alerts stay for 180 days, so send them to a SIEM or chat tool for longer retention.",
+  "why": "Atlassian's guidance is to decide whether behavior is truly suspicious before remediating, and to record the outcome."
+ },
+ "guard-watch-expiries-and-admin-rights": {
+  "title": "Track Key Expiry And Admin Rights",
+  "body": "Several Guard credentials expire and can silently break integrations.\n\n- Record the expiry date of each SCIM API key; new or regenerated keys expire after one year.\n- Review user API token expiry settings in each authentication policy, and expect expired tokens to fail.\n- Grant admin privileges only to people who need them.\n- Keep the fallback admin account and the administrator policy working by testing them occasionally.\n- Educate teams to use API tokens rather than passwords for REST API basic authentication.",
+  "why": "Expiry dates and admin sprawl are documented risks that are easy to miss without a recurring check."
+ },
+ "guard-offboard-through-idp": {
+  "title": "Offboard Users Through The IdP",
+  "body": "Leavers should be handled in the identity provider first so accounts are not recreated.\n\n- Deactivate provisioned users in the identity provider rather than in Atlassian Administration.\n- Deactivate when the person may return; the account is locked immediately and can be reactivated by an admin.\n- Delete only for permanent closure; the account is deactivated for 14 days and an organization admin can cancel within that window.\n- Remove the user from the identity provider before deleting, or the account is created again.\n- Deletion does not remove content; pages, issues and comments remain.",
+  "why": "Atlassian's deletion guidance warns that skipping the identity provider step lets the user log in again."
+ },
+ "guard-retire-policies-and-archive-evidence": {
+  "title": "Retire Policies And Archive Evidence",
+  "body": "When a pilot ends, a policy is replaced or a Guard feature is retired, leave a clean record.\n\n- Export the audit log for the period before removing or changing policies, since only 180 days are available.\n- Send open Guard Detect alerts to a tracked Jira issue or final status before changing roles.\n- Move members out of temporary test policies and delete pilot policies that are no longer needed.\n- Record SCIM key rotations and policy decisions for the next admin.\n- Review how the rollout went and note which controls caused user support requests.",
+  "why": "Alerts and audit entries expire on fixed schedules, so handover evidence has to be saved before cleanup."
+ },
+ "statuspage-choose-page-type": {
+  "title": "Choose The Right Page Type",
+  "body": "Decide who needs to see status before you build anything, because the page type controls who can view the page and subscribe.\n\n- Use a public page for anyone with an internet connection, such as external customers.\n- Use a private page when only people who can log in should see status, for example employees.\n- Use an audience-specific page to limit viewing and subscriptions to pre-specified users and groups, such as single-tenant customers or clusters.\n- Remember that audience-specific pages need a unique username and password per user.\n- Check plan requirements for the page type before committing.",
+  "why": "Page type is a structural choice that determines authentication and subscription behaviour, so settling it early avoids rebuilding the page later."
+ },
+ "statuspage-introduce-to-team": {
+  "title": "Introduce Statuspage To Your Team",
+  "body": "Incident response involves many roles, from DevOps to Customer Support, so announce the tool before the first incident.\n\n- Send an introduction email using Atlassian's template, adding why and how you are adopting it.\n- Position Statuspage as the single source of truth for incident communication.\n- Ask all staff to visit the page, click Subscribe and confirm the subscription.\n- Tell the incident response team to accept their invite and read the Getting Started guide.\n- Give people a reply address for access problems.",
+  "why": "Atlassian frames the tool as a way to let teams focus on fixing problems instead of coordinating across many channels, which only works if everyone knows it exists."
+ },
+ "statuspage-run-launch-checklist": {
+  "title": "Work Through The Launch Checklist",
+  "body": "Atlassian says most customers can launch a basic page in under 30 minutes, but the checklist covers more than components.\n\n- Create components with clear names and descriptions.\n- Brand the page and set up a custom domain.\n- Delete test incidents created during evaluation so customers are not confused by events that never happened.\n- Assign a page owner, give the right people management access and write an incident response plan.\n- Set up subscribers, then announce the page by email, in your app, footer or help center.",
+  "why": "The checklist ensures the page is credible and staffed on day one rather than discovered to be incomplete during a real outage."
+ },
+ "statuspage-model-components": {
+  "title": "Model Components Users Depend On",
+  "body": "Components are the parts of your service that users rely on, so design them around the user's view rather than your internal architecture.\n\n- Ask which product areas users depend on most, and include features with past outages or performance problems.\n- Use component groups for a second level of hierarchy.\n- Add short descriptions to complex components; they show on hover.\n- Pick from the five statuses: Operational, Partial outage, Degraded performance, Major outage, Under maintenance.\n- Consider third-party components, which update when the provider's page changes and can be overridden.",
+  "why": "Incidents and subscriptions are tied to components, so a clear component list determines how precise your updates and notifications can be."
+ },
+ "statuspage-create-incident-templates": {
+  "title": "Prepare Incident Templates In Advance",
+  "body": "Writing wording during an outage costs time, so prepare templates for the incidents you expect.\n\n- Create templates under Incidents > Templates; each has a name and a message.\n- Base them on incidents you see often, such as a recurring email provider outage.\n- Apply a template from Create incident using Apply template, then adjust the details.\n- Write the first message to acknowledge the problem, summarize known impact and promise further updates.\n- Review templates after real incidents and refine them.",
+  "why": "Atlassian recommends templates so common scenarios are fast to publish and communication stays consistent."
+ },
+ "statuspage-assign-page-roles": {
+  "title": "Assign Role-Based Page Permissions",
+  "body": "Give people only the Statuspage permissions their job needs, where your plan supports role-based access control.\n\n- Confirm the page is on a Business, Corporate, Enterprise or Audience Specific plan.\n- Use the three per-page roles: Manage incidents, Manage maintenances and Configure page.\n- Remember that a user with page access but no roles is read-only.\n- Assign roles through avatar > Users > Edit permissions.\n- Note that users invited via admin.atlassian.com receive all page and role permissions by default.",
+  "why": "Separating who can post incidents from who can change page configuration reduces the chance of accidental changes during an incident."
+ }
+}

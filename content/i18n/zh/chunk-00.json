@@ -1,0 +1,221 @@
+{
+ "meta": {
+  "phases": {
+   "initiation": {
+    "name": "启动",
+    "summary": "启动阶段批准工作并判断其是否值得开展。对于 Atlassian 的推行而言,这意味着在配置任何内容之前,先确定运营模式、治理、责任归属和管理员角色。"
+   },
+   "planning": {
+    "name": "规划",
+    "summary": "规划阶段更详细地定义范围和行动方案。对于 Atlassian 工具而言,这包括工作流、方案和字段设计、服务目录和请求类型、命名规范以及信息架构。"
+   },
+   "execution": {
+    "name": "执行",
+    "summary": "执行阶段完成已规划的工作。对于 Atlassian 工具而言,这意味着配置项目和空间、构建自动化和集成、培训用户,并分阶段推行且提供重点支持(hypercare)。"
+   },
+   "monitoring": {
+    "name": "监控",
+    "summary": "监控阶段持续跟踪、审查和调节进展,并管理变更。对于 Atlassian 工具而言,这意味着仪表板、SLA 和 KPI、变更控制、治理审查以及对集成的监督。"
+   },
+   "closure": {
+    "name": "收尾",
+    "summary": "收尾阶段通过验收、交接和经验总结正式结束工作。对于 Atlassian 工具而言,这意味着归档项目和空间、应用保留规则、管理生命周期以及开展回顾。"
+   }
+  },
+  "solutions": {
+   "jira": {
+    "subtitle": "软件与工作管理",
+    "tagline": "为软件团队和业务团队规划、跟踪并交付工作",
+    "intro": "成功的 Jira 实施取决于流程治理、数据质量和用户采用情况,而不是复杂的配置。无论是使用 Jira Software 进行产品交付,还是使用 Jira Work Management(原 Jira Core)服务业务团队,目标都应是让平台保持简单、可扩展且易于维护。",
+    "launchedLabel": "2002",
+    "adoption": "125,000+ 位客户(Q1 FY26)"
+   },
+   "jsm": {
+    "subtitle": "服务设计与运营",
+    "tagline": "面向 IT 团队和业务团队的服务台、事件与变更管理",
+    "intro": "对于 Jira Service Management(JSM)Cloud 的实施,成功项目与失败项目之间最大的差别通常在于服务设计和治理,而不是工具配置本身。",
+    "launchedLabel": "Oct 2013(当时名为 Jira Service Desk)",
+    "adoption": "65,000+ 位客户(Q1 FY26)"
+   },
+   "confluence": {
+    "subtitle": "知识管理",
+    "tagline": "用于团队知识、文档和决策的互联工作空间",
+    "intro": "成功的 Confluence 实施以知识管理、内容治理和用户采用情况为基础。Confluence 应成为组织唯一可信的信息来源,而不只是一个文档存放库。",
+    "launchedLabel": "Mar 2004",
+    "adoption": "100,000+ 位客户(Q1 FY26)"
+   },
+   "rovo": {
+    "subtitle": "AI 搜索、聊天与智能体",
+    "tagline": "覆盖 Atlassian 及已连接应用的 AI 搜索、聊天和智能体",
+    "intro": "Rovo 是 Atlassian 的 AI 层,用于在 Atlassian 及已连接的第三方应用中查找、理解工作并据此采取行动。它结合了由 AI 驱动的搜索、聊天和智能体,并提供 Rovo Studio 用于构建智能体和由 AI 驱动的自动化。Rovo 遵循现有权限,因此用户只能看到自己有权访问的内容。本页汇集了启用、治理、使用和审查 Rovo 的实践。",
+    "launchedLabel": "Oct 2024(正式发布)",
+    "adoption": "5 million+ 月活跃用户(Q2 FY26)"
+   },
+   "assets": {
+    "subtitle": "资产与配置管理",
+    "tagline": "跟踪资产和配置项,以及它们之间的关系",
+    "intro": "Assets 是 Jira Service Management Cloud 中提供的资产管理、配置管理和 CMDB 应用,其中由属性和引用描述的对象被组织在对象架构中。其核心 ITSM 用途依赖于 Jira Service Management:将对象与请求、事件、问题和变更关联,使客服人员能够看到受影响的内容。本页汇集了规划、填充和维护可信存储库的实践。",
+    "launchedLabel": "2021(在 Jira Service Management 中名为 Insight;2020 年收购 Mindville)",
+    "adoption": "未公布单独数据(包含在 Jira Service Management Premium 和 Enterprise 中)"
+   },
+   "guard": {
+    "subtitle": "身份与安全",
+    "tagline": "适用于 Atlassian 云应用的身份、访问和数据安全控制",
+    "intro": "Atlassian Guard 是适用于 Atlassian 云应用的身份、访问和数据安全层。它此前以 Atlassian Access 之名销售,现在提供 Standard 和 Premium 两种套餐。成功的采用意味着:受管账户通过您的身份提供商登录,策略在强制执行之前经过测试,敏感数据有明确的控制措施,并且有人按计划审查审计日志和警报。",
+    "launchedLabel": "Jun 2018(当时名为 Atlassian Access;更名为 Atlassian Guard,2024 年 5 月宣布)",
+    "adoption": "超过 80% 的企业云客户使用 Guard(Atlassian 产品页面,未注明日期;未公布用户数量)"
+   },
+   "statuspage": {
+    "subtitle": "事件沟通",
+    "tagline": "在服务事件期间实时让用户了解情况的事件沟通工具",
+    "intro": "Statuspage 是 Atlassian 的工具,通过托管的状态页面、订阅者通知和 API,向客户和员工通报故障和计划内维护。它本身不监控服务。成功的采用能为您带来:一个反映真实组件的页面、一套结合模板并经过演练的事件工作流,以及每次更新都有明确的负责人。",
+    "launchedLabel": "2013(创立;2016 年 7 月被 Atlassian 收购)",
+    "adoption": "Atlassian 表示“受到数千家公司的信赖”(产品页面,2026);未公布确切数字"
+   },
+   "jpd": {
+    "subtitle": "产品探索与路线图",
+    "tagline": "收集想法、附加证据、确定优先级并制定路线图,然后关联到 Jira 交付",
+    "intro": "Jira Product Discovery 是 Atlassian 面向产品团队的工具,用于收集想法、为其附加证据、通过评分字段和视图确定优先级,并将想法关联到 Jira 工作项以便交付。成功的采用能让产品、工程和相关方拥有一份共享的想法待办事项、一致的评分方法,并可直接从想法本身查看交付进展。",
+    "launchedLabel": "2022 年宣布公开测试;2023 年 6 月正式发布(正式发布公告发布于 2023 年 6 月 8 日)",
+    "adoption": "未公布正式发布后的客户数量;Atlassian 在测试期间提到有数千家客户(例如 Canva、Cisco)(Unleash 2023)"
+   },
+   "loom": {
+    "subtitle": "异步视频",
+    "tagline": "通过简单的可视化录制,用视频消息传达复杂的工作",
+    "intro": "Loom 是 Atlassian 的异步视频消息产品:用户录制屏幕和摄像头,分享链接,观看者可以做出反应、评论并阅读文字记录。成功的采用需要有明确的管理员责任归属、经过审慎考虑的隐私和保留默认设置、与您的目录绑定的身份控制,并让视频用于团队已在使用的 Jira、Confluence 和 Slack 工作流中。",
+    "launchedLabel": "2016 年 6 月发布(公司约于 2015 年创立);Atlassian 于 2023 年 10 月 12 日宣布收购",
+    "adoption": "25+ million 注册用户和 200,000+ 付费客户,出自 Atlassian 的收购公告(2023 年 10 月);未找到更新的数据"
+   },
+   "trello": {
+    "subtitle": "可视化看板",
+    "tagline": "用看板、列表和卡片与团队一起组织和跟踪工作",
+    "intro": "Trello 是 Atlassian 基于看板的工作工具:工作以卡片的形式组织在看板的列表上,而看板位于工作区(Workspace)中,工作区包含成员、权限、自动化和付费功能。成功的采用需要:数量不多且结构良好的工作区、清晰的可见性和访客规则、一套受治理的 Power-Up 和自动化,以及在工作结束时关闭看板并让人员离开的习惯。",
+    "launchedLabel": "2011 年 9 月由 Fog Creek Software 在 TechCrunch Disrupt 上发布;Atlassian 于 2017 年 1 月宣布收购",
+    "adoption": "Trello 的 Premium 页面称“+100 million 全球用户”(未注明日期的营销数字);找到的最后一个带日期的数字是 2017 年 1 月收购公告时的 19 million 注册用户"
+   },
+   "align": {
+    "subtitle": "企业敏捷",
+    "tagline": "为规模化敏捷组织将战略与团队工作连接起来的企业执行层",
+    "intro": "Jira Align 是 Atlassian 面向规模化敏捷组织的企业级规划与交付工具。它将战略、组合和项目集规划与团队在 Jira 中跟踪的工作联系起来,并支持 SAFe 等框架。成功的采用需要:稳定的 Jira 连接、清晰的角色、定期的 PI 规划节奏,以及供领导者决定下一步投入内容的项目集报告。",
+    "launchedLabel": "Atlassian 于 2019 年 4 月初完成对 AgileCraft 的收购,并在 Atlassian Summit 2019 上宣布更名为 Jira Align",
+    "adoption": "Atlassian 未公布 Jira Align 的客户或用户数量;其产品页面仅列出具名客户"
+   }
+  },
+  "integrations": {
+   "jira-confluence": {
+    "label": "关联工作与文档",
+    "summary": "Jira 工作项可以关联到 Confluence 页面,Confluence 页面也可以引用并列出 Jira 工作项,使需求与交付保持关联。"
+   },
+   "jira-jsm": {
+    "label": "升级给开发人员",
+    "summary": "服务客服人员可以创建关联的工作项,或将请求升级到开发团队的 Jira 空间;客服人员继续负责与客户的沟通,并在开发人员解决问题后收到更新。"
+   },
+   "jsm-assets": {
+    "label": "请求上的资产记录",
+    "summary": "Assets 是 Jira Service Management 中的资产和配置数据库;对象可以与事件和请求等工作项关联。"
+   },
+   "assets-jira": {
+    "label": "Jira 工作项中的 Assets",
+    "summary": "借助 Assets 对象字段和关联资产部分,Jira 工作项可以引用 Assets 对象,并且在对象一侧也能看到该关联。"
+   },
+   "jsm-statuspage": {
+    "label": "事件状态更新",
+    "summary": "Statuspage 事件可以与 Jira Service Management 警报连接,并且可以直接从 JSM 事件向状态页面发布相关方更新。"
+   },
+   "jira-statuspage": {
+    "label": "将事件关联到 Jira",
+    "summary": "Statuspage 提供 Jira 集成,可将 Statuspage 事件与 Jira 工作关联起来。"
+   },
+   "jira-jpd": {
+    "label": "从想法到交付工作",
+    "summary": "在想法的交付面板中,您可以创建或关联 Jira 史诗和工作项;交付进度条会在想法上显示它们的状态。"
+   },
+   "jpd-confluence": {
+    "label": "规格与研究链接",
+    "summary": "可以从想法关联到 Confluence 页面,Confluence 内容也可以在 Jira Product Discovery 中用作洞察和想法。"
+   },
+   "jira-align": {
+    "label": "Jira 连接器同步",
+    "summary": "Jira Align 通过连接器与 Jira 连接,该连接器映射 Jira 工作类型(例如将史诗映射为特性),并在两者之间同步工作。"
+   },
+   "jira-loom": {
+    "label": "在工作项中录制视频",
+    "summary": "Loom 视频可以录制或粘贴到 Jira Cloud 的工作项、描述和评论中,并显示在工作项的附件中。"
+   },
+   "confluence-loom": {
+    "label": "录制并嵌入视频",
+    "summary": "Loom 可以从 Confluence 工具栏进行录制,粘贴的 Loom 链接会作为智能链接(Smart Links)嵌入页面。"
+   },
+   "jira-trello": {
+    "label": "将工作项附加到卡片",
+    "summary": "Jira 工作项可以附加到 Trello 卡片,在卡片上显示详细信息并允许更改状态。请注意,旧版 Jira Power-Up 正在被停用,由这一内置集成取代。"
+   },
+   "jsm-confluence": {
+    "label": "知识库文章",
+    "summary": "可以将 Confluence 空间、文件夹或页面关联为服务项目的知识库,使文章出现在帮助中心和搜索中。"
+   },
+   "rovo-jira": {
+    "label": "Rovo 聊天与搜索",
+    "summary": "Rovo 聊天可在 Jira 中使用,Rovo 搜索将 Jira 结果与其他已连接应用的结果合并,同时遵循权限。"
+   },
+   "rovo-confluence": {
+    "label": "Rovo 聊天与搜索",
+    "summary": "Rovo 聊天可在 Confluence 中使用,Rovo 搜索的结果包含 Confluence 内容。"
+   },
+   "rovo-jsm": {
+    "label": "服务工作中的 Rovo",
+    "summary": "Rovo 聊天可在 Jira Service Management 中使用,JSM 也列在 Rovo 连接器中。"
+   },
+   "rovo-jpd": {
+    "label": "探索中的 Rovo 聊天",
+    "summary": "Rovo 聊天可在 Jira Product Discovery 中使用。"
+   },
+   "rovo-trello": {
+    "label": "搜索 Trello 卡片",
+    "summary": "Trello 被列为 Rovo 连接器,因此可以通过 Rovo 搜索找到卡片和任务。"
+   },
+   "guard-jira": {
+    "label": "SSO 与数据策略",
+    "summary": "Atlassian Guard Standard 为 Jira 提供 SAML SSO、数据安全策略和审计日志;Premium 另外提供数据分类。"
+   },
+   "guard-confluence": {
+    "label": "SSO 与数据策略",
+    "summary": "Atlassian Guard 为 Confluence 提供 SAML SSO、数据安全策略、审计日志,在 Premium 上还提供数据分类和内容扫描。"
+   },
+   "guard-jsm": {
+    "label": "SSO 与数据策略",
+    "summary": "Atlassian Guard Standard 为 Jira Service Management 提供 SAML SSO、数据安全策略和审计日志。"
+   },
+   "guard-trello": {
+    "label": "受管账户与 SSO",
+    "summary": "Atlassian Guard Standard 将 Trello 列在适用 SAML SSO 和安全策略的产品中。"
+   },
+   "guard-statuspage": {
+    "label": "Statuspage 的 SSO",
+    "summary": "Atlassian Guard Standard 将 Statuspage 列在 SAML SSO 和受管用户策略所涵盖的产品中。"
+   },
+   "guard-jpd": {
+    "label": "探索工具的 SSO",
+    "summary": "Atlassian Guard Standard 下的 SAML SSO 涵盖 Jira Product Discovery。"
+   },
+   "guard-align": {
+    "label": "Jira Align 的 SSO",
+    "summary": "Atlassian Guard Standard 下的 SAML SSO 涵盖 Jira Align。"
+   },
+   "guard-rovo": {
+    "label": "移动应用策略",
+    "summary": "Guard Standard 的移动应用策略适用于 Rovo 移动应用,以及 Jira Cloud 和 Confluence Cloud。"
+   }
+  },
+  "platform": {
+   "rovo": {
+    "label": "跨产品的 AI",
+    "summary": "Rovo 聊天可在 Jira、Jira Service Management、Jira Product Discovery 和 Confluence 中使用。Rovo 搜索合并来自 Atlassian 应用和已连接第三方应用的结果,并遵循现有权限。连接器列表中包含 JSM 和 Trello,Loom 的文字记录也可以被搜索。"
+   },
+   "guard-sso": {
+    "label": "集中身份与 SSO",
+    "summary": "Atlassian Guard Standard 的 SAML 单点登录适用于 Jira、Jira Service Management、Jira Product Discovery、Jira Align、Confluence、Bitbucket、Trello 和 Statuspage。数据安全策略和审计日志仅适用于 Jira、Jira Service Management 和 Confluence。"
+   }
+  }
+ }
+}

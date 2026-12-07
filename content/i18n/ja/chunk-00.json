@@ -1,0 +1,221 @@
+{
+ "meta": {
+  "phases": {
+   "initiation": {
+    "name": "立ち上げ",
+    "summary": "立ち上げでは、作業を承認し、取り組む価値があるかどうかを判断します。Atlassian の展開では、何かを設定する前に、運用モデル、ガバナンス、責任の所在、管理者ロールを定義することを意味します。"
+   },
+   "planning": {
+    "name": "計画",
+    "summary": "計画では、スコープと進め方をより詳細に定義します。Atlassian ツールでは、ワークフロー、スキーム、フィールドの設計、サービスカタログとリクエストタイプ、命名規則、情報アーキテクチャが対象になります。"
+   },
+   "execution": {
+    "name": "実行",
+    "summary": "実行では、計画した作業を行います。Atlassian ツールでは、プロジェクトとスペースの設定、自動化と連携の構築、ユーザーのトレーニング、ハイパーケアを伴う段階的な展開を意味します。"
+   },
+   "monitoring": {
+    "name": "監視・コントロール",
+    "summary": "監視・コントロールでは、進捗を追跡、レビュー、調整し、変更を継続的に管理します。Atlassian ツールでは、ダッシュボード、SLA と KPI、変更管理、ガバナンスレビュー、連携の監督を意味します。"
+   },
+   "closure": {
+    "name": "終結",
+    "summary": "終結では、受け入れ、引き継ぎ、教訓の整理を通じて作業を正式に完了します。Atlassian ツールでは、プロジェクトとスペースのアーカイブ、保持ルールの適用、ライフサイクルの管理、振り返りの実施を意味します。"
+   }
+  },
+  "solutions": {
+   "jira": {
+    "subtitle": "ソフトウェア・ワークマネジメント",
+    "tagline": "ソフトウェアチームとビジネスチームの作業を計画、追跡、提供します",
+    "intro": "Jira の導入が成功するかどうかは、複雑な設定ではなく、プロセスのガバナンス、データ品質、ユーザーの導入状況によって決まります。プロダクト開発に Jira Software を使う場合でも、ビジネスチーム向けに Jira Work Management(旧 Jira Core)を使う場合でも、プラットフォームをシンプルで拡張しやすく、保守しやすい状態に保つことが目標です。",
+    "launchedLabel": "2002",
+    "adoption": "125,000+ 社の顧客(Q1 FY26)"
+   },
+   "jsm": {
+    "subtitle": "サービス設計と運用",
+    "tagline": "IT チームとビジネスチーム向けのサービスデスク、インシデント管理、変更管理",
+    "intro": "Jira Service Management(JSM)Cloud の導入では、成功するプロジェクトと失敗するプロジェクトを分ける最大の要因は、多くの場合ツールの設定そのものではなく、サービス設計とガバナンスです。",
+    "launchedLabel": "Oct 2013(Jira Service Desk として)",
+    "adoption": "65,000+ 社の顧客(Q1 FY26)"
+   },
+   "confluence": {
+    "subtitle": "ナレッジマネジメント",
+    "tagline": "チームの知識、ドキュメント、意思決定をつなぐワークスペース",
+    "intro": "Confluence の導入が成功するかどうかは、ナレッジマネジメント、コンテンツのガバナンス、ユーザーの導入状況にかかっています。Confluence は単なるドキュメントの保管場所ではなく、組織の信頼できる唯一の情報源として機能させる必要があります。",
+    "launchedLabel": "Mar 2004",
+    "adoption": "100,000+ 社の顧客(Q1 FY26)"
+   },
+   "rovo": {
+    "subtitle": "AI 検索、チャット、エージェント",
+    "tagline": "Atlassian と連携アプリ全体にわたる AI 検索、チャット、エージェント",
+    "intro": "Rovo は、Atlassian と連携したサードパーティアプリにまたがって、作業を見つけ、理解し、実行するための Atlassian の AI レイヤーです。AI を活用した検索、チャット、エージェントを組み合わせ、エージェントや AI を活用した自動化を構築するための Rovo Studio も備えています。既存の権限を尊重するため、ユーザーはアクセスできるコンテンツのみを見ることができます。このページでは、Rovo の有効化、ガバナンス、利用、レビューに関するプラクティスをまとめています。",
+    "launchedLabel": "Oct 2024(一般提供開始)",
+    "adoption": "5 million+ 人の月間アクティブユーザー(Q2 FY26)"
+   },
+   "assets": {
+    "subtitle": "資産・構成管理",
+    "tagline": "資産と構成アイテム、およびそれらの関係を追跡します",
+    "intro": "Assets は、Jira Service Management Cloud で利用できる資産管理、構成管理、CMDB のアプリです。属性と参照で記述されたオブジェクトをオブジェクトスキーマに整理します。中核となる ITSM での用途は Jira Service Management に依存しており、オブジェクトをリクエスト、インシデント、問題、変更にリンクすることで、エージェントが影響を受けるものを確認できます。このページでは、信頼できるリポジトリの計画、登録、維持に関するプラクティスをまとめています。",
+    "launchedLabel": "2021(Jira Service Management の Insight として。2020 年に Mindville を買収)",
+    "adoption": "個別の数値は公表されていません(Jira Service Management Premium および Enterprise に含まれます)"
+   },
+   "guard": {
+    "subtitle": "ID とセキュリティ",
+    "tagline": "Atlassian クラウドアプリ向けの ID、アクセス、データセキュリティの制御",
+    "intro": "Atlassian Guard は、Atlassian クラウドアプリ向けの ID、アクセス、データセキュリティのレイヤーです。以前は Atlassian Access として販売されており、現在は Standard と Premium のプランがあります。導入が成功した状態とは、管理対象アカウントが ID プロバイダー経由でサインインし、ポリシーが適用前にテストされ、機密データに明確な制御があり、誰かが定期的に監査ログとアラートを確認している状態を指します。",
+    "launchedLabel": "Jun 2018(Atlassian Access として。Atlassian Guard への名称変更は 2024 年 5 月に発表)",
+    "adoption": "エンタープライズのクラウド顧客の 80% 超が Guard を利用(Atlassian の製品ページ、日付なし。ユーザー数は公表されていません)"
+   },
+   "statuspage": {
+    "subtitle": "インシデントコミュニケーション",
+    "tagline": "サービスインシデントの発生中に、ユーザーへリアルタイムで状況を知らせるインシデントコミュニケーションツール",
+    "intro": "Statuspage は、ホスティングされたステータスページ、購読者への通知、API を通じて、障害や計画メンテナンスを顧客やスタッフに伝えるための Atlassian のツールです。サービス自体の監視は行いません。導入が成功すると、実際のコンポーネントを反映したページ、テンプレートを使って事前に練習したインシデントワークフロー、すべての更新に対する明確な担当者が整います。",
+    "launchedLabel": "2013(創業。2016 年 7 月に Atlassian が買収)",
+    "adoption": "Atlassian は「数千社に信頼されています」と述べています(製品ページ、2026)。正確な数値は公表されていません"
+   },
+   "jpd": {
+    "subtitle": "プロダクトディスカバリーとロードマップ",
+    "tagline": "アイデアを集め、根拠を添付し、優先順位を付けてロードマップ化し、Jira のデリバリーにリンクします",
+    "intro": "Jira Product Discovery は、プロダクトチームがアイデアを集め、根拠を添付し、スコアリングフィールドとビューで優先順位を付け、アイデアを Jira の作業項目にリンクしてデリバリーにつなげるための Atlassian のツールです。導入が成功すると、プロダクト、エンジニアリング、ステークホルダーが、アイデアの共通のバックログ、一貫したスコアリングの方法を持ち、アイデア自体からデリバリーの進捗を確認できるようになります。",
+    "launchedLabel": "オープンベータを 2022 年に発表。2023 年 6 月に一般提供開始(一般提供開始の発表は 2023 年 6 月 8 日に投稿)",
+    "adoption": "一般提供開始後の顧客数は公表されていません。Atlassian はベータ期間中に数千社の顧客(例: Canva、Cisco)に言及しました(Unleash 2023)"
+   },
+   "loom": {
+    "subtitle": "非同期ビデオ",
+    "tagline": "シンプルな映像の録画で、複雑な作業を伝えるビデオメッセージ",
+    "intro": "Loom は、Atlassian の非同期ビデオメッセージ製品です。画面とカメラを録画してリンクを共有すると、視聴者はリアクションやコメントをしたり、文字起こしを読んだりできます。導入が成功すると、管理者の責任の所在が明確で、プライバシーと保持の既定値が意図的に設定され、ディレクトリと連動した ID 制御があり、チームがすでに作業している Jira、Confluence、Slack のワークフローの中でビデオが使われます。",
+    "launchedLabel": "2016 年 6 月に提供開始(会社の創業は 2015 年頃)。Atlassian による買収は 2023 年 10 月 12 日に発表",
+    "adoption": "25+ million 人の登録ユーザーと 200,000+ 社の有料顧客(Atlassian の買収発表による、2023 年 10 月)。より新しい数値は見つかっていません"
+   },
+   "trello": {
+    "subtitle": "ビジュアルボード",
+    "tagline": "チームで作業を整理し追跡するためのボード、リスト、カード",
+    "intro": "Trello は、ボードを中心とした Atlassian のワークツールです。作業はボード上のリストにあるカードとして整理され、ボードはメンバーシップ、権限、自動化、有料機能を持つワークスペース(Workspace)に置かれます。導入が成功すると、適切に構成された少数のワークスペース、明確な公開範囲とゲストのルール、管理された Power-Up と自動化のセット、作業の終了時にボードを完了させメンバーを外す習慣が整います。",
+    "launchedLabel": "2011 年 9 月に Fog Creek Software が TechCrunch Disrupt で提供開始。Atlassian による買収は 2017 年 1 月に発表",
+    "adoption": "Trello の Premium ページには「+100 million 人のユーザーが世界中に」とあります(日付のないマーケティング上の数値)。日付のある最新の数値は、2017 年 1 月の買収発表時の 19 million 人の登録ユーザーでした"
+   },
+   "align": {
+    "subtitle": "エンタープライズアジリティ",
+    "tagline": "大規模アジャイル組織向けに、戦略とチームの作業をつなぐエンタープライズの実行レイヤー",
+    "intro": "Jira Align は、大規模アジャイル組織向けの Atlassian のエンタープライズ計画・デリバリーツールです。戦略、ポートフォリオ、プログラムの計画を、チームが Jira で追跡している作業にリンクし、SAFe などのフレームワークをサポートします。導入が成功すると、安定した Jira 接続、明確なロール、定期的な PI プランニングのリズム、そして次に何にコミットするかをリーダーが判断するために使うプログラムレポートが整います。",
+    "launchedLabel": "Atlassian は 2019 年 4 月上旬に AgileCraft の買収を完了し、Atlassian Summit 2019 で Jira Align へのブランド変更を発表",
+    "adoption": "Atlassian は Jira Align の顧客数やユーザー数を公表していません。製品ページには社名を挙げた顧客のみが掲載されています"
+   }
+  },
+  "integrations": {
+   "jira-confluence": {
+    "label": "作業とドキュメントのリンク",
+    "summary": "Jira の作業項目は Confluence のページにリンクでき、Confluence のページは Jira の作業項目を参照して一覧表示できます。これにより、要件とデリバリーがつながったままになります。"
+   },
+   "jira-jsm": {
+    "label": "開発者へのエスカレーション",
+    "summary": "サービスエージェントは、リンクされた作業項目を作成したり、リクエストを開発チームの Jira スペースにエスカレーションしたりできます。エージェントは顧客とのやり取りを引き続き担当し、開発者が解決すると更新を受け取ります。"
+   },
+   "jsm-assets": {
+    "label": "リクエストへの資産レコード",
+    "summary": "Assets は Jira Service Management の資産・構成データベースです。オブジェクトは、インシデントやリクエストなどの作業項目にリンクできます。"
+   },
+   "assets-jira": {
+    "label": "Jira 作業項目内の Assets",
+    "summary": "Assets オブジェクトフィールドとリンクされた資産セクションにより、Jira の作業項目から Assets オブジェクトを参照でき、そのリンクはオブジェクト側からも確認できます。"
+   },
+   "jsm-statuspage": {
+    "label": "インシデントのステータス更新",
+    "summary": "Statuspage のインシデントと Jira Service Management のアラートを接続でき、ステークホルダー向けの更新を JSM のインシデントから直接ステータスページに投稿できます。"
+   },
+   "jira-statuspage": {
+    "label": "インシデントと Jira のリンク",
+    "summary": "Statuspage には Jira 連携があり、Statuspage のインシデントを Jira の作業に接続します。"
+   },
+   "jira-jpd": {
+    "label": "アイデアからデリバリー作業へ",
+    "summary": "アイデアのデリバリーパネルから、Jira のエピックや作業項目を作成またはリンクできます。デリバリーの進捗バーが、そのステータスをアイデア上に表示します。"
+   },
+   "jpd-confluence": {
+    "label": "仕様とリサーチへのリンク",
+    "summary": "アイデアから Confluence のページにリンクでき、Confluence のコンテンツは Jira Product Discovery でインサイトやアイデアとして利用できます。"
+   },
+   "jira-align": {
+    "label": "Jira コネクタの同期",
+    "summary": "Jira Align は、Jira の作業タイプ(たとえばエピックからフィーチャー)をマッピングするコネクタを通じて Jira に接続し、両者の間で作業を同期します。"
+   },
+   "jira-loom": {
+    "label": "作業項目内でのビデオ録画",
+    "summary": "Loom のビデオは、Jira Cloud の作業項目、説明、コメントに録画または貼り付けでき、作業項目の添付ファイルにも表示されます。"
+   },
+   "confluence-loom": {
+    "label": "ビデオの録画と埋め込み",
+    "summary": "Loom は Confluence のツールバーから録画でき、貼り付けた Loom のリンクはスマートリンク(Smart Links)としてページに埋め込まれます。"
+   },
+   "jira-trello": {
+    "label": "作業項目のカードへの添付",
+    "summary": "Jira の作業項目を Trello のカードに添付すると、カード上で詳細を表示し、ステータスを変更できます。なお、従来の Jira Power-Up は、この組み込みの連携に置き換えられる形で廃止が進められています。"
+   },
+   "jsm-confluence": {
+    "label": "ナレッジベース記事",
+    "summary": "Confluence のスペース、フォルダー、ページをサービスプロジェクトのナレッジベースとしてリンクでき、記事はヘルプセンターと検索に表示されます。"
+   },
+   "rovo-jira": {
+    "label": "Rovo チャットと検索",
+    "summary": "Rovo チャットは Jira で利用でき、Rovo 検索は権限を尊重しながら、Jira の結果を他の連携アプリの結果と組み合わせます。"
+   },
+   "rovo-confluence": {
+    "label": "Rovo チャットと検索",
+    "summary": "Rovo チャットは Confluence で利用でき、Rovo 検索の結果には Confluence のコンテンツが含まれます。"
+   },
+   "rovo-jsm": {
+    "label": "サービス業務での Rovo",
+    "summary": "Rovo チャットは Jira Service Management で利用でき、JSM は Rovo のコネクタの一覧に含まれています。"
+   },
+   "rovo-jpd": {
+    "label": "ディスカバリーでの Rovo チャット",
+    "summary": "Rovo チャットは Jira Product Discovery で利用できます。"
+   },
+   "rovo-trello": {
+    "label": "Trello カードの検索",
+    "summary": "Trello は Rovo のコネクタとして一覧に含まれており、Rovo 検索でカードやタスクを見つけられます。"
+   },
+   "guard-jira": {
+    "label": "SSO とデータポリシー",
+    "summary": "Atlassian Guard Standard は、Jira に対して SAML SSO、データセキュリティポリシー、監査ログを提供します。Premium ではデータ分類が加わります。"
+   },
+   "guard-confluence": {
+    "label": "SSO とデータポリシー",
+    "summary": "Atlassian Guard は、Confluence に対して SAML SSO、データセキュリティポリシー、監査ログを提供し、Premium ではデータ分類とコンテンツスキャンも提供します。"
+   },
+   "guard-jsm": {
+    "label": "SSO とデータポリシー",
+    "summary": "Atlassian Guard Standard は、Jira Service Management に対して SAML SSO、データセキュリティポリシー、監査ログを提供します。"
+   },
+   "guard-trello": {
+    "label": "管理対象アカウントと SSO",
+    "summary": "Atlassian Guard Standard は、SAML SSO とセキュリティポリシーが適用される製品として Trello を挙げています。"
+   },
+   "guard-statuspage": {
+    "label": "Statuspage の SSO",
+    "summary": "Atlassian Guard Standard は、SAML SSO と管理対象ユーザーのポリシーの対象製品として Statuspage を挙げています。"
+   },
+   "guard-jpd": {
+    "label": "ディスカバリーの SSO",
+    "summary": "Atlassian Guard Standard の SAML SSO は Jira Product Discovery を対象としています。"
+   },
+   "guard-align": {
+    "label": "Jira Align の SSO",
+    "summary": "Atlassian Guard Standard の SAML SSO は Jira Align を対象としています。"
+   },
+   "guard-rovo": {
+    "label": "モバイルアプリのポリシー",
+    "summary": "Guard Standard のモバイルアプリポリシーは、Jira Cloud と Confluence Cloud に加えて、Rovo のモバイルアプリにも適用されます。"
+   }
+  },
+  "platform": {
+   "rovo": {
+    "label": "製品をまたぐ AI",
+    "summary": "Rovo チャットは、Jira、Jira Service Management、Jira Product Discovery、Confluence で利用できます。Rovo 検索は、Atlassian アプリと連携したサードパーティアプリの結果を組み合わせ、既存の権限を尊重します。コネクタの一覧には JSM と Trello が含まれ、Loom の文字起こしも検索できます。"
+   },
+   "guard-sso": {
+    "label": "一元的な ID と SSO",
+    "summary": "Atlassian Guard Standard の SAML シングルサインオンは、Jira、Jira Service Management、Jira Product Discovery、Jira Align、Confluence、Bitbucket、Trello、Statuspage に適用されます。データセキュリティポリシーと監査ログは、Jira、Jira Service Management、Confluence にのみ適用されます。"
+   }
+  }
+ }
+}
